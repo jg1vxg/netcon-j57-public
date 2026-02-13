@@ -1,0 +1,182 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-012-9hsnh@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: d053130d8ed3968eecaea7cc1a582370922ec95b887a4a06689ae7a0b5819fc3
+Trace ID: e851d2b9f99b5c708bf2e06ac7c52c27
+nc_kaz-012-9hsnh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== FIXING RT-02 =====
+2
+
+
+RT-02#enable
+RT-02#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-02(config)#interface GigabitEthernet4
+RT-02(config-if)#no ip ospf cost
+RT-02(config-if)#exit
+RT-02(config)#router ospf 57
+RT-02(config-router)#redistribute bgp 65002 subnets metric 1 metric-type 1
+RT-02(config-router)#end
+RT-02#show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.23.3, 08:39:52, GigabitEthernet3
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.23.3, 08:39:52, GigabitEthernet3
+      4.0.0.0/32 is subnetted, 1 subnets
+O        4.4.4.4 [110/2] via 10.0.24.4, 00:00:05, GigabitEthernet4
+      10.0.0.0/8 is variably subnetted, 8 subnets, 2 masks
+ --More--         
+RT-02#xit
+% Bad IP address or host name% Unknown command or computer name, or unable to find computer address
+RT-02#
+
+===== FIXING RT-03 =====
+3
+% 3 is not an open connection
+RT-02#enable
+RT-02#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-02(config)#interface GigabitEthernet4
+RT-02(config-if)#ip ospf cost 100
+RT-02(config-if)#end
+RT-02#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.23.3, 08:41:00, GigabitEthernet3
+      2.0.0.0/32 is subnetted, 1 subnets
+C        2.2.2.2 is directly connected, Loopback0
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.23.3, 08:41:00, GigabitEthernet3
+      4.0.0.0/32 is subnetted, 1 subnets
+ --More--         
+RT-02#xit
+% Bad IP address or host name% Unknown command or computer name, or unable to find computer address
+RT-02#
+
+===== VERIFY RT-04 =====
+4
+% 4 is not an open connection
+RT-02#terminal length 0
+RT-02#show ip route 192.168.10.0
+Routing entry for 192.168.10.0/24
+  Known via "bgp 65002", distance 20, metric 20
+  Tag 65001, type external
+  Redistributing via ospf 57
+  Advertised by ospf 57 metric 1 metric-type 1 subnets
+  Last update from 10.0.12.1 08:41:55 ago
+  Routing Descriptor Blocks:
+  * 10.0.12.1, from 10.0.12.1, 08:41:55 ago
+      opaque_ptr 0x7D4AEB9A8600 
+      Route metric is 20, traffic share count is 1
+      AS Hops 1
+      Route tag 65001
+      MPLS label: none
+RT-02#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.23.3, 08:42:25, GigabitEthernet3
+      2.0.0.0/32 is subnetted, 1 subnets
+C        2.2.2.2 is directly connected, Loopback0
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.23.3, 08:42:25, GigabitEthernet3
+      4.0.0.0/32 is subnetted, 1 subnets
+O        4.4.4.4 [110/3] via 10.0.23.3, 00:01:27, GigabitEthernet3
+      10.0.0.0/8 is variably subnetted, 8 subnets, 2 masks
+C        10.0.12.0/24 is directly connected, GigabitEthernet2
+L        10.0.12.2/32 is directly connected, GigabitEthernet2
+O        10.0.13.0/24 [110/2] via 10.0.23.3, 08:42:25, GigabitEthernet3
+C        10.0.23.0/24 is directly connected, GigabitEthernet3
+L        10.0.23.2/32 is directly connected, GigabitEthernet3
+C        10.0.24.0/24 is directly connected, GigabitEthernet4
+L        10.0.24.2/32 is directly connected, GigabitEthernet4
+O        10.0.34.0/24 [110/2] via 10.0.23.3, 08:42:25, GigabitEthernet3
+B     192.168.10.0/24 [20/20] via 10.0.12.1, 08:42:11
+O     192.168.20.0/24 [110/3] via 10.0.23.3, 00:01:27, GigabitEthernet3
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== PING TEST =====
+5
+[?2004hSV-01:~# ping -c 5 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+From 10.0.34.4 icmp_seq=1 Packet filtered
+From 10.0.34.4 icmp_seq=2 Packet filtered
+From 10.0.34.4 icmp_seq=3 Packet filtered
+From 10.0.34.4 icmp_seq=4 Packet filtered
+From 10.0.34.4 icmp_seq=5 Packet filtered
+
+--- 192.168.20.200 ping statistics ---
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4005ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,7 @@
+{
+  "command": "ssh nc_kaz-010-dpt42@203.0.113.1 -p 2222",
+  "user": "nc_kaz-010-dpt42",
+  "host": "203.0.113.1",
+  "port": "2222",
+  "password": "P@ssw0rd"
+}

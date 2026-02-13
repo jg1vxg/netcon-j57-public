@@ -1,0 +1,11 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+Session ID: 20b019774802d3a9495344d2378e0fefccebdd2416189d3ea4f58cce6f1d52fb
+Trace ID: 6c45b1589f03111e07d4b74e14a3f8ff
+nc_kaz-006-wbqpd@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-02
+     2: SV-01
+     0: (exit)
+Your select: 
+Your select: 

@@ -1,0 +1,126 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-012-9hsnh@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 7a80b3a94aa45869e8eec39644b3a9676fb8e4dfc3b07c5a251c35f1efcbaaf5
+Trace ID: 1e785b1d67b839f7657ede5700f75063
+nc_kaz-012-9hsnh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== FIXING RT-02 OSPF COST =====
+2
+
+
+RT-02#enable
+RT-02#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-02(config)#interface GigabitEthernet4
+RT-02(config-if)#ip ospf cost 100
+RT-02(config-if)#end
+RT-02#show ip route 192.168.20.0
+Routing entry for 192.168.20.0/24
+  Known via "ospf 57", distance 110, metric 3, type intra area
+  Redistributing via bgp 65002
+  Advertised by bgp 65002 match internal external 1 & 2
+  Last update from 10.0.23.3 on GigabitEthernet3, 00:00:02 ago
+  Routing Descriptor Blocks:
+  * 10.0.23.3, from 4.4.4.4, 00:00:02 ago, via GigabitEthernet3
+      Route metric is 3, traffic share count is 1
+RT-02#show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.23.3, 08:35:55, GigabitEthernet3
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.23.3, 08:35:55, GigabitEthernet3
+      4.0.0.0/32 is subnetted, 1 subnets
+O        4.4.4.4 [110/3] via 10.0.23.3, 00:00:03, GigabitEthernet3
+      10.0.0.0/8 is variably subnetted, 8 subnets, 2 masks
+ --More--         
+RT-02#how ip bgp
+       ^
+% Invalid input detected at '^' marker.
+
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== VERIFY RT-01 =====
+1
+
+
+RT-01>terminal length 0
+RT-01>show ip route 192.168.20.0
+Routing entry for 192.168.20.0/24
+  Known via "bgp 65001", distance 20, metric 3
+  Tag 65002, type external
+  Last update from 10.0.12.2 00:00:58 ago
+  Routing Descriptor Blocks:
+  * 10.0.12.2, from 10.0.12.2, 00:00:58 ago
+      opaque_ptr 0x76C5B572E560 
+      Route metric is 3, traffic share count is 1
+      AS Hops 1
+      Route tag 65002
+      MPLS label: none
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== PING TEST =====
+5
+[?2004hSV-01:~# ping -c 5 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+From 10.0.34.4 icmp_seq=1 Packet filtered
+From 10.0.34.4 icmp_seq=2 Packet filtered
+From 10.0.34.4 icmp_seq=3 Packet filtered
+From 10.0.34.4 icmp_seq=4 Packet filtered
+From 10.0.34.4 icmp_seq=5 Packet filtered
+
+--- 192.168.20.200 ping statistics ---
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4006ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

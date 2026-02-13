@@ -1,0 +1,696 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 2c5ccda78d03a26d17bfd61fe5357bc6276c08fbb195a7cf2a009be4395ab7c4
+Trace ID: 171159ed0e8e6b95fcd968836b1cb993
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 3
+root@RT-02> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-02> show configuration | no-more 
+## Last commit: 2026-02-11 02:04:37 UTC by root
+version 20230616.051920_builder.r1345402;
+system {
+    root-authentication {
+        encrypted-password "$6$lB5c6$Zeud8c6IhCTE6hnZxXBl3ZMZTC2hOx9pxxYUWTHKW1oC32SATWLMH2EXarxWS5k685qMggUfFur1lq.o4p4cg1"; ## SECRET-DATA
+    }
+    services {
+        ssh {
+            root-login allow;
+        }
+        netconf {
+            ssh;
+        }
+    }
+}
+interfaces {
+    eth1 {
+        unit 0 {
+            family inet {
+                address 172.16.20.1/24;
+            }
+        }
+    }
+    eth2 {
+        unit 0 {
+            family inet {
+                address 192.168.20.254/24;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 2.2.2.2/32;
+            }
+        }
+    }
+}
+policy-options {
+    prefix-list ALL_ROUTE {
+        0.0.0.0/0;
+    }
+    policy-statement EXPORT_ALL {
+        term 1 {
+            from {
+                route-filter 0.0.0.0/0 orlonger;
+            }
+            then accept;
+        }
+    }
+    policy-statement ROV {
+        term valid {
+            from {
+                protocol bgp;
+                validation-database valid;
+            }
+            then {
+                local-preference 200;
+                validation-state valid;
+                accept;
+            }
+        }
+        term invalid {
+            from {
+                protocol bgp;
+                validation-database invalid;
+            }
+            then {
+                local-preference 50;
+                validation-state invalid;
+                reject;
+            }
+        }
+        term unknown {
+            from {
+                protocol bgp;
+                validation-database unknown;
+            }
+            then {
+                local-preference 100;
+                validation-state unknown;
+                accept;
+            }
+        }
+    }
+}
+routing-options {
+    router-id 2.2.2.2;
+    autonomous-system 65200;
+    validation {
+        group rpki-client {
+            session 172.16.40.1 {
+                refresh-time 120;
+                hold-time 240;
+                record-lifetime 360;
+                port 3323;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        group eBGP {
+            type external;
+            import ROV;
+            export EXPORT_ALL;
+            peer-as 65400;
+            neighbor 172.16.20.2;
+        }
+    }
+}
+
+root@RT-02> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 1 Peers: 1 Down peers: 0
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       6          4          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+172.16.20.2           65400        169        167       0       0     1:14:06 Establ
+  inet.0: 4/6/6/0
+
+root@RT-02> show route 
+
+inet.0: 11 destinations, 13 routes (11 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+2.2.2.2/32         *[Direct/0] 01:14:16
+                    >  via lo0.0
+4.4.4.4/32         *[BGP/170] 01:14:07, localpref 100
+                      AS path: 65400 I, validation-state: unknown
+                    >  to 172.16.20.2 via eth1
+100.64.0.0/10      *[Direct/0] 01:14:17
+                    >  via eth0
+                    [BGP/170] 01:14:07, localpref 100
+                      AS path: 65400 I, validation-state: unknown
+                    >  to 172.16.20.2 via eth1
+100.64.0.26/32     *[Local/0] 01:14:17
+                       Local via eth0
+172.16.10.0/24     *[BGP/170] 01:14:07, localpref 100
+                      AS path: 65400 I, validation-state: unknown
+                    >  to 172.16.20.2 via eth1
+172.16.20.0/24     *[Direct/0] 01:14:17
+                    >  via eth1
+                    [BGP/170] 01:14:07, localpref 100
+                      AS path: 65400 I, validation-state: unknown
+                    >  to 172.16.20.2 via eth1
+172.16.20.1/32     *[Local/0] 01:14:17
+                       Local via eth1
+172.16.30.0/24     *[BGP/170] 01:14:07, localpref 100
+                      AS path: 65400 I, validation-state: unknown
+                    >  to 172.16.20.2 via eth1
+172.16.40.0/24     *[BGP/170] 01:14:07, localpref 100
+                      AS path: 65400 I, validation-state: unknown
+                    >  to 172.16.20.2 via eth1
+192.168.20.0/24    *[Direct/0] 01:14:17
+                    >  via eth2
+192.168.20.254/32  *[Local/0] 01:14:17
+                       Local via eth2
+
+inet6.0: 14 destinations, 15 routes (14 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+::/96              *[Direct/0] 01:14:17
+                    >  via sit0
+                    [Direct/0] 01:14:17
+                    >  via sit0
+::100.64.0.26/128  *[Local/0] 01:14:17
+                       Local via sit0
+::127.0.0.1/128    *[Local/0] 01:14:17
+                       Local via sit0
+fe80::1/128        *[Direct/0] 01:14:17
+                    >  via lo
+fe80::6440:1a/128  *[Local/0] 01:14:17
+                       Local via gre0
+fe80::7f00:1/128   *[Local/0] 01:14:17
+                       Local via gre0
+fe80::288e:d0ff:fe2b:b36a/128
+                   *[Local/0] 01:14:17
+                       Local via ip6tnl0
+fe80::a006:ffff:fea1:89a9/128
+                   *[Local/0] 01:14:17
+                       Local via eth0
+fe80::a8c1:abff:fe1a:4708/128
+                   *[Local/0] 01:14:17
+                       Local via eth2
+fe80::a8c1:abff:fe5e:87ee/128
+                   *[Local/0] 01:14:17
+                       Local via eth1
+fe80::aca5:edff:fe40:cbaa/128
+                   *[Local/0] 01:14:17
+                       Local via lsi
+fe80::d42c:adff:fe5d:cda6/128
+                   *[Local/0] 01:14:17
+                       Local via lo0.0
+fe80::f41b:96ff:fe04:5bd1/128
+                   *[Local/0] 01:14:16
+                       Local via irb
+ff02::2/128        *[INET6/0] 01:14:17
+                       MultiRecv
+
+root@RT-02> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 4
+root@RT-03> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-03> show configuration | no-more 
+## Last commit: 2026-02-11 02:04:36 UTC by root
+version 20230616.051920_builder.r1345402;
+system {
+    root-authentication {
+        encrypted-password "$6$lB5c6$Zeud8c6IhCTE6hnZxXBl3ZMZTC2hOx9pxxYUWTHKW1oC32SATWLMH2EXarxWS5k685qMggUfFur1lq.o4p4cg1"; ## SECRET-DATA
+    }
+    services {
+        ssh {
+            root-login allow;
+        }
+        netconf {
+            ssh;
+        }
+    }
+}
+interfaces {
+    eth1 {
+        unit 0 {
+            family inet {
+                address 172.16.30.1/24;
+            }
+        }
+    }
+    eth2 {
+        unit 0 {
+            family inet {
+                address 192.168.30.254/24;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 3.3.3.3/32;
+            }
+        }
+    }
+}
+policy-options {
+    prefix-list ALL_ROUTE {
+        0.0.0.0/0;
+    }
+    policy-statement EXPORT_ALL {
+        term 1 {
+            from {
+                route-filter 0.0.0.0/0 orlonger;
+            }
+            then accept;
+        }
+    }
+    policy-statement ROV {
+        term valid {
+            from {
+                protocol bgp;
+                validation-database valid;
+            }
+            then {
+                local-preference 200;
+                validation-state valid;
+                accept;
+            }
+        }
+        term invalid {
+            from {
+                protocol bgp;
+                validation-database invalid;
+            }
+            then {
+                local-preference 50;
+                validation-state invalid;
+                reject;
+            }
+        }
+        term unknown {
+            from {
+                protocol bgp;
+                validation-database unknown;
+            }
+            then {
+                local-preference 100;
+                validation-state unknown;
+                accept;
+            }
+        }
+    }
+}
+routing-options {
+    router-id 3.3.3.3;
+    autonomous-system 65300;
+    validation {
+        group rpki-client {
+            session 172.16.40.1 {
+                refresh-time 120;
+                hold-time 240;
+                record-lifetime 360;
+                port 3323;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        group eBGP {
+            type external;
+            import ROV;
+            export EXPORT_ALL;
+            peer-as 65400;
+            neighbor 172.16.30.2;
+        }
+    }
+}
+
+root@RT-03> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 1 Peers: 1 Down peers: 1
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       0          0          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+172.16.30.2           65400          0          0       0       0     1:14:23 Idle (LicenseFailure) 
+
+root@RT-03> show route 
+
+inet.0: 7 destinations, 7 routes (7 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+3.3.3.3/32         *[Direct/0] 01:14:23
+                    >  via lo0.0
+100.64.0.0/10      *[Direct/0] 01:14:24
+                    >  via eth0
+100.64.0.24/32     *[Local/0] 01:14:24
+                       Local via eth0
+172.16.30.0/24     *[Direct/0] 01:14:24
+                    >  via eth1
+172.16.30.1/32     *[Local/0] 01:14:24
+                       Local via eth1
+192.168.30.0/24    *[Direct/0] 01:14:24
+                    >  via eth2
+192.168.30.254/32  *[Local/0] 01:14:24
+                       Local via eth2
+
+inet6.0: 14 destinations, 15 routes (14 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+::/96              *[Direct/0] 01:14:24
+                    >  via sit0
+                    [Direct/0] 01:14:24
+                    >  via sit0
+::100.64.0.24/128  *[Local/0] 01:14:24
+                       Local via sit0
+::127.0.0.1/128    *[Local/0] 01:14:24
+                       Local via sit0
+fe80::1/128        *[Direct/0] 01:14:24
+                    >  via lo
+fe80::6440:18/128  *[Local/0] 01:14:24
+                       Local via gre0
+fe80::7f00:1/128   *[Local/0] 01:14:24
+                       Local via gre0
+fe80::d2:abff:fe01:e30d/128
+                   *[Local/0] 01:14:24
+                       Local via eth0
+fe80::30ac:16ff:fe39:ef07/128
+                   *[Local/0] 01:14:24
+                       Local via ip6tnl0
+fe80::a8c1:abff:fe27:47f3/128
+                   *[Local/0] 01:14:24
+                       Local via eth2
+fe80::a8c1:abff:fead:b7e/128
+                   *[Local/0] 01:14:24
+                       Local via eth1
+fe80::b83b:60ff:fee1:ee78/128
+                   *[Local/0] 01:14:23
+                       Local via irb
+fe80::dc5d:48ff:fe0f:8b22/128
+                   *[Local/0] 01:14:24
+                       Local via lo0.0
+fe80::e018:8aff:feae:9135/128
+                   *[Local/0] 01:14:24
+                       Local via lsi
+ff02::2/128        *[INET6/0] 01:14:24
+                       MultiRecv
+
+root@RT-03> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 5
+root@RT-04> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-04> show configuration | no-more 
+## Last commit: 2026-02-11 02:04:37 UTC by root
+version 20230616.051920_builder.r1345402;
+system {
+    root-authentication {
+        encrypted-password "$6$lB5c6$Zeud8c6IhCTE6hnZxXBl3ZMZTC2hOx9pxxYUWTHKW1oC32SATWLMH2EXarxWS5k685qMggUfFur1lq.o4p4cg1"; ## SECRET-DATA
+    }
+    services {
+        ssh {
+            root-login allow;
+        }
+        netconf {
+            ssh;
+        }
+    }
+}
+interfaces {
+    eth1 {
+        unit 0 {
+            family inet {
+                address 172.16.10.2/24;
+            }
+        }
+    }
+    eth2 {
+        unit 0 {
+            family inet {
+                address 172.16.20.2/24;
+            }
+        }
+    }
+    eth3 {
+        unit 0 {
+            family inet {
+                address 172.16.30.2/24;
+            }
+        }
+    }
+    eth4 {
+        unit 0 {
+            family inet {
+                address 172.16.40.2/24;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 4.4.4.4/32;
+            }
+        }
+    }
+}
+policy-options {
+    prefix-list ALL_ROUTE {
+        0.0.0.0/0;
+    }
+    policy-statement EXPORT_ALL {
+        term 1 {
+            from {
+                route-filter 0.0.0.0/0 orlonger;
+            }
+            then accept;
+        }
+    }
+    policy-statement ROV {
+        term valid {
+            from {
+                protocol bgp;
+                validation-database valid;
+            }
+            then {
+                local-preference 200;
+                validation-state valid;
+                accept;
+            }
+        }
+        term invalid {
+            from {
+                protocol bgp;
+                validation-database invalid;
+            }
+            then {
+                local-preference 50;
+                validation-state invalid;
+                reject;
+            }
+        }
+        term unknown {
+            from {
+                protocol bgp;
+                validation-database unknown;
+            }
+            then {
+                local-preference 100;
+                validation-state unknown;
+                accept;
+            }
+        }
+    }
+}
+routing-options {
+    router-id 4.4.4.4;
+    autonomous-system 65400;
+    validation {
+        group rpki-client {
+            session 172.16.40.1 {
+                refresh-time 120;
+                hold-time 240;
+                record-lifetime 360;
+                port 3323;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        group AS65100 {
+            type external;
+            import ROV;
+            export EXPORT_ALL;
+            peer-as 65100;
+            neighbor 172.16.10.1;
+        }
+        group AS65200 {
+            type external;
+            import ROV;
+            export EXPORT_ALL;
+            peer-as 65200;
+            neighbor 172.16.20.1;
+        }
+        group AS65300 {
+            type external;
+            import ROV;
+            export EXPORT_ALL;
+            peer-as 65300;
+            neighbor 172.16.30.1;
+        }
+    }
+}
+
+root@RT-04> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 3 Peers: 3 Down peers: 2
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       4          2          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+172.16.10.1           65100          2          0       0       0     1:14:29 Active
+172.16.20.1           65200        169        168       0       0     1:14:19 Establ
+  inet.0: 2/4/4/0
+172.16.30.1           65300          2          0       0       0     1:14:29 Active
+
+root@RT-04> show route 
+
+inet.0: 13 destinations, 15 routes (13 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+2.2.2.2/32         *[BGP/170] 01:14:20, localpref 100
+                      AS path: 65200 I, validation-state: unknown
+                    >  to 172.16.20.1 via eth2
+4.4.4.4/32         *[Direct/0] 01:14:29
+                    >  via lo0.0
+100.64.0.0/10      *[Direct/0] 01:14:30
+                    >  via eth0
+                    [BGP/170] 01:14:20, localpref 100
+                      AS path: 65200 I, validation-state: unknown
+                    >  to 172.16.20.1 via eth2
+100.64.0.27/32     *[Local/0] 01:14:30
+                       Local via eth0
+172.16.10.0/24     *[Direct/0] 01:14:30
+                    >  via eth1
+172.16.10.2/32     *[Local/0] 01:14:30
+                       Local via eth1
+172.16.20.0/24     *[Direct/0] 01:14:30
+                    >  via eth2
+                    [BGP/170] 01:14:20, localpref 100
+                      AS path: 65200 I, validation-state: unknown
+                    >  to 172.16.20.1 via eth2
+172.16.20.2/32     *[Local/0] 01:14:30
+                       Local via eth2
+172.16.30.0/24     *[Direct/0] 01:14:30
+                    >  via eth3
+172.16.30.2/32     *[Local/0] 01:14:30
+                       Local via eth3
+172.16.40.0/24     *[Direct/0] 01:14:30
+                    >  via eth4
+172.16.40.2/32     *[Local/0] 01:14:30
+                       Local via eth4
+192.168.20.0/24    *[BGP/170] 01:14:20, localpref 100
+                      AS path: 65200 I, validation-state: unknown
+                    >  to 172.16.20.1 via eth2
+
+inet6.0: 16 destinations, 17 routes (16 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+::/96              *[Direct/0] 01:14:30
+                    >  via sit0
+                    [Direct/0] 01:14:30
+                    >  via sit0
+::100.64.0.27/128  *[Local/0] 01:14:30
+                       Local via sit0
+::127.0.0.1/128    *[Local/0] 01:14:30
+                       Local via sit0
+fe80::1/128        *[Direct/0] 01:14:30
+                    >  via lo
+fe80::6440:1b/128  *[Local/0] 01:14:30
+                       Local via gre0
+fe80::7f00:1/128   *[Local/0] 01:14:30
+                       Local via gre0
+fe80::c7b:12ff:fea7:938e/128
+                   *[Local/0] 01:14:30
+                       Local via lo0.0
+fe80::2cbb:d5ff:fe35:773d/128
+                   *[Local/0] 01:14:30
+                       Local via eth0
+fe80::340c:c2ff:fead:8a17/128
+                   *[Local/0] 01:14:30
+                       Local via lsi
+fe80::a8c1:abff:fe6d:1e54/128
+                   *[Local/0] 01:14:30
+                       Local via eth1
+fe80::a8c1:abff:fe71:3cfb/128
+                   *[Local/0] 01:14:30
+                       Local via eth4
+fe80::a8c1:abff:feaf:fbf7/128
+                   *[Local/0] 01:14:30
+                       Local via eth3
+fe80::a8c1:abff:feea:e5ef/128
+                   *[Local/0] 01:14:30
+                       Local via eth2
+fe80::a8d0:dbff:fea7:24a8/128
+                   *[Local/0] 01:14:30
+                       Local via ip6tnl0
+fe80::d4e7:e6ff:fef2:eecb/128
+                   *[Local/0] 01:14:29
+                       Local via irb
+ff02::2/128        *[INET6/0] 01:14:30
+                       MultiRecv
+
+root@RT-04> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

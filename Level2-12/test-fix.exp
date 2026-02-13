@@ -1,0 +1,57 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# First test: try radtest from auth to see if RADIUS works with the expected username/password
+send "radtest mab-0242ac1000c8 mab 192.168.20.10 0 netcon123 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Also test with just the MAC
+send "radtest 0242ac1000c8 0242ac1000c8 192.168.20.10 0 netcon123 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check if radtest includes Message-Authenticator by default
+send "which radtest\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "which eapol_test\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check if hostapd supports macaddr_acl with wired driver
+# Let's just try modifying the config and restart
+send "cp /etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf.bak\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Add macaddr_acl=2 which tells hostapd to check MAC via RADIUS
+send "echo '' >> /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "echo '# Enable RADIUS MAC checking' >> /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "echo 'macaddr_acl=2' >> /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Terminate current hostapd and restart
+send "hostapd_cli -i br0 terminate 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd -B -dd /etc/hostapd/hostapd.conf 2>&1 | tail -30\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 3
+send "hostapd_cli -i br0 status 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

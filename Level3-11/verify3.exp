@@ -1,0 +1,190 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Clear everything
+# RT-L-01
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "clear mac address-table dynamic\r"
+expect "#"
+send "clear arp-cache vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# RT-L-02
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "clear mac address-table dynamic\r"
+expect "#"
+send "clear arp-cache vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# RT-L-03
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "clear mac address-table dynamic\r"
+expect "#"
+send "clear arp-cache vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# RT-L-04
+send "4\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "clear mac address-table dynamic\r"
+expect "#"
+send "clear arp-cache vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Clear ARP on all SVs
+send "7\r"
+expect "#"
+send "ip neigh flush all\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "8\r"
+expect "#"
+send "ip neigh flush all\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "9\r"
+expect "#"
+send "ip neigh flush all\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "10\r"
+expect "#"
+send "ip neigh flush all\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Wait for things to settle
+sleep 3
+
+# === KEY TEST: SV-01 to SV-02 without prior traffic ===
+send "7\r"
+expect "#"
+send "ping -c 5 192.168.20.2\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 10
+
+# === SV-01 to SV-04 ===
+send "ping -c 5 192.168.20.4\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 10
+
+# Check GW MAC
+send "ip neigh show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check GW MAC on SV-02
+send "8\r"
+expect "#"
+send "ping -c 3 192.168.20.254\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+send "ip neigh show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check GW MAC on SV-03
+send "9\r"
+expect "#"
+send "ping -c 3 192.168.10.254\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+send "ip neigh show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check GW MAC on SV-04
+send "10\r"
+expect "#"
+send "ping -c 3 192.168.20.254\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+send "ip neigh show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

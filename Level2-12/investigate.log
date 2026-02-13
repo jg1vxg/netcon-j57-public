@@ -1,0 +1,94 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+Session ID: 55763905be0a78bea5a08e174bbf8cfa71f27cfad3bb423cc950cf75c1c848cc
+Trace ID: f804362c2bb6e24b228e22f5b64ed78a
+nc_shi-001-cd5wg@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 
+Your select: 1
+[?2004hroot@auth:/# hostname
+[?2004lauth
+[?2004hroot@auth:/# whoami
+[?2004lroot
+[?2004hroot@auth:/# cat /etc/os-release 2>/dev/null || uname -a
+[?2004lPRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 2
+[?2004hroot@gw:/# hostname
+[?2004lgw
+[?2004hroot@gw:/# whoami
+[?2004lroot
+[?2004hroot@gw:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 3
+[?2004hroot@iot:/# hostname
+[?2004liot
+[?2004hroot@iot:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 4
+[?2004hroot@pc:/# hostname
+[?2004lpc
+[?2004hroot@pc:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 5
+[?2004hroot@radius:/# hostname
+[?2004lradius
+[?2004hroot@radius:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

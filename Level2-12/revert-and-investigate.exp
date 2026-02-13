@@ -1,0 +1,55 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Revert to original config
+send "killall -9 hostapd 2>/dev/null; rm -f /var/run/hostapd/br0\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Write original config back (without macaddr_acl)
+send "cat > /etc/hostapd/hostapd.conf << 'CONFEOF'\n# hostapd wired 802.1X authenticator\nctrl_interface=/var/run/hostapd\nctrl_interface_group=0\n\nlogger_syslog=-1\nlogger_stdout=-1\nlogger_syslog_level=2\nlogger_stdout_level=2\n\ndriver=wired\nieee8021x=1\nuse_pae_group_addr=1\n\ninterface=br0\n\nown_ip_addr=192.168.20.2\nnas_identifier=netcon-auth\n\nauth_server_addr=192.168.20.10\nauth_server_port=1812\nauth_server_shared_secret=netcon123\n\nacct_server_addr=192.168.20.10\nacct_server_port=1813\nacct_server_shared_secret=netcon123\nCONFEOF\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Start hostapd with debug
+send "hostapd -B -f /tmp/hostapd-debug2.log -dd /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 3
+# Check status
+send "hostapd_cli -i br0 status 2>&1 | grep num_sta\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Now look for OTHER services/scripts that might handle MAB
+send "ls -la /usr/local/ 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ls -la /opt/ 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "systemctl list-units --all 2>/dev/null | head -30\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check for any running processes
+send "ls /proc/*/cmdline 2>/dev/null | while read f; do cat \"$f\" 2>/dev/null | tr '\\0' ' '; echo; done | grep -v '\\[\\|/proc/self'\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check for ebtables or nftables rules that might block IoT
+send "nft list ruleset 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ebtables -L 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check bridge forwarding
+send "bridge fdb show 2>/dev/null | head -20\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

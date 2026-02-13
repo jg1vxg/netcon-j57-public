@@ -1,0 +1,228 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 0b23734417848235839fa0fb62dc78f7307a9f649b66e39a30ad4b7cc2b3c2db
+Trace ID: 78f6bfdac950be437b23291289269045
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show interfaces Vxlan1 counters
+! Counters not supported on Vx1
+RT-L-01#show vlan
+VLAN  Name                             Status    Ports
+----- -------------------------------- --------- -------------------------------
+1     default                          active    
+10    VLAN10                           active    Cpu, Et3, Vx1
+
+RT-L-01#show ip interface vrf l3vni-3000
+Vlan10 is up, line protocol is up (connected)
+  Internet address is virtual 192.168.10.254/24
+  Broadcast address is 255.255.255.255
+  IPv4 interface forwarding: enabled
+  IPv6 interface forwarding: none
+  Proxy-ARP is disabled
+  Local Proxy-ARP is disabled
+  Gratuitous ARP is ignored
+  ARP aging timeout is 14400 seconds
+  IP MTU 1500 bytes
+  VPN Routing/Forwarding "l3vni-3000"
+Vlan4097 is up, line protocol is up (connected)
+  No Internet protocol address assigned
+  IPv4 interface forwarding: enabled
+  IPv6 interface forwarding: none
+  IP MTU 9164 bytes
+  VPN Routing/Forwarding "l3vni-3000"
+RT-L-01#show ip interface Vlan10
+Vlan10 is up, line protocol is up (connected)
+  Internet address is virtual 192.168.10.254/24
+  Broadcast address is 255.255.255.255
+  IPv4 interface forwarding: enabled
+  IPv6 interface forwarding: none
+  Proxy-ARP is disabled
+  Local Proxy-ARP is disabled
+  Gratuitous ARP is ignored
+  ARP aging timeout is 14400 seconds
+  IP MTU 1500 bytes
+  VPN Routing/Forwarding "l3vni-3000"
+RT-L-01#show bgp evpn route-type mac-ip detail
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+BGP routing table entry for mac-ip aabb.cc10.1001, Route Distinguisher: 10.1.254.21:1010
+ Paths: 1 available
+  Local
+    - from - (0.0.0.0)
+      Origin IGP, metric -, localpref -, weight 0, tag 0, valid, local, best
+      Extended Community: Route-Target-AS:10:1010 TunnelEncap:tunnelTypeVxlan
+      VNI: 1010 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.1001 192.168.10.1, Route Distinguisher: 10.1.254.21:1010
+ Paths: 1 available
+  Local
+    - from - (0.0.0.0)
+      Origin IGP, metric -, localpref -, weight 0, tag 0, valid, local, best
+      Extended Community: Route-Target-AS:10:1010 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan
+      VNI: 1010 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.1003, Route Distinguisher: 10.1.254.23:1010
+ Paths: 2 available
+  65100 65203
+    10.1.254.23 from 10.1.254.12 (10.1.254.12)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Extended Community: Route-Target-AS:10:1010 TunnelEncap:tunnelTypeVxlan
+      VNI: 1010 ESI: 0000:0000:0000:0000:0000
+  65100 65203
+    10.1.254.23 from 10.1.254.11 (10.1.254.11)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP, ECMP contributor
+      Extended Community: Route-Target-AS:10:1010 TunnelEncap:tunnelTypeVxlan
+      VNI: 1010 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.1003 192.168.10.3, Route Distinguisher: 10.1.254.23:1010
+ Paths: 2 available
+  65100 65203
+    10.1.254.23 from 10.1.254.12 (10.1.254.12)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Extended Community: Route-Target-AS:10:1010 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan EvpnRouterMac:00:1c:73:0a:f6:b0
+      VNI: 1010 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+  65100 65203
+    10.1.254.23 from 10.1.254.11 (10.1.254.11)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP, ECMP contributor
+      Extended Community: Route-Target-AS:10:1010 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan EvpnRouterMac:00:1c:73:0a:f6:b0
+      VNI: 1010 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.2002, Route Distinguisher: 10.1.254.22:1020
+ Paths: 2 available
+  65100 65202
+    10.1.254.22 from 10.1.254.12 (10.1.254.12)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 TunnelEncap:tunnelTypeVxlan
+      VNI: 1020 ESI: 0000:0000:0000:0000:0000
+  65100 65202
+    10.1.254.22 from 10.1.254.11 (10.1.254.11)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 TunnelEncap:tunnelTypeVxlan
+      VNI: 1020 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.2002 192.168.20.2, Route Distinguisher: 10.1.254.22:1020
+ Paths: 2 available
+  65100 65202
+    10.1.254.22 from 10.1.254.12 (10.1.254.12)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan EvpnRouterMac:00:1c:73:57:b3:d4
+      VNI: 1020 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+  65100 65202
+    10.1.254.22 from 10.1.254.11 (10.1.254.11)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan EvpnRouterMac:00:1c:73:57:b3:d4
+      VNI: 1020 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.2004, Route Distinguisher: 10.1.254.24:1020
+ Paths: 2 available
+  65100 65204
+    10.1.254.24 from 10.1.254.11 (10.1.254.11)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 TunnelEncap:tunnelTypeVxlan
+      VNI: 1020 ESI: 0000:0000:0000:0000:0000
+  65100 65204
+    10.1.254.24 from 10.1.254.12 (10.1.254.12)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 TunnelEncap:tunnelTypeVxlan
+      VNI: 1020 ESI: 0000:0000:0000:0000:0000
+BGP routing table entry for mac-ip aabb.cc10.2004 192.168.20.4, Route Distinguisher: 10.1.254.24:1020
+ Paths: 2 available
+  65100 65204
+    10.1.254.24 from 10.1.254.11 (10.1.254.11)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan EvpnRouterMac:00:1c:73:71:91:2f
+      VNI: 1020 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+  65100 65204
+    10.1.254.24 from 10.1.254.12 (10.1.254.12)
+      Origin IGP, metric -, localpref 100, weight 0, tag 0, valid, external, ECMP, ECMP contributor
+      Extended Community: Route-Target-AS:20:1020 Route-Target-AS:3000:30 TunnelEncap:tunnelTypeVxlan EvpnRouterMac:00:1c:73:71:91:2f
+      VNI: 1020 L3 VNI: 3000 ESI: 0000:0000:0000:0000:0000
+RT-L-01#show running-config section vxlan
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 1010
+   vxlan vrf l3vni-3000 vni 3000
+RT-L-01#show vxlan config-sanity
+RT-L-01#show ip route vrf l3vni-3000 192.168.20.2/32
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ B E      192.168.20.2/32 [200/0]
+           via VTEP 10.1.254.22 VNI 3000 router-mac 00:1c:73:57:b3:d4 local-interface Vxlan1
+
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 2
+RT-L-02>enable
+RT-L-02#terminal length 0
+Pagination disabled.
+RT-L-02#ping vrf l3vni-3000 192.168.10.1 source 192.168.20.254
+PING 192.168.10.1 (192.168.10.1) from 192.168.20.254 : 72(100) bytes of data.
+
+--- 192.168.10.1 ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 40ms
+
+RT-L-02#show vxlan config-sanity
+RT-L-02#show vlan
+VLAN  Name                             Status    Ports
+----- -------------------------------- --------- -------------------------------
+1     default                          active    
+20    VLAN20                           active    Cpu, Et3, Vx1
+
+RT-L-02#disable
+RT-L-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,78 @@
+#!/usr/bin/expect -f
+set timeout 15
+set host "203.0.113.1"
+set port "2222"
+set user "nc_enk-004-vdst4"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-5/verify-all.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# Check Spine-01 BGP summary
+send "7\r"
+expect ">"
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn route-type mac-ip\r"
+expect "#"
+sleep 1
+send "logout\r"
+expect "Your select:"
+sleep 1
+
+# Check SV-01 pings
+send "4\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+send "ping -c 3 192.168.20.2\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 5
+send "ping -c 3 192.168.30.2\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 5
+send "ping6 -c 3 2001:db8:cafe:c02::2\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 5
+send "ping6 -c 3 2001:db8:cafe:c03::2\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 5
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

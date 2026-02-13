@@ -1,0 +1,144 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 385f44cc8d6aa8cdb98fb2b679312cf8e2aedfa1b1d6373967e0d0e32db90440
+Trace ID: 6af732b500739ceef16094a6352e7225
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#servicein
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#profile unit MAINT_UNIT
+RT-02(config-profile-unit-MAINT_UNIT)#?
+  on-boot  Configuration to be used while entering maintenance on boot
+  ----------------------------------------
+  comment  Up to 240 characters, comment for this mode
+  default  Set a command to its defaults
+  exit     Leave Maintenance Unit profile configuration mode
+  no       Disable the command that follows
+  show     Display details of switch operation
+  !!       Append to comment
+
+RT-02(config-profile-unit-MAINT_UNIT)#
+RT-02(config-profile-unit-MAINT_UNIT)#on-boot ?
+  duration  Time to stay in maintenance mode
+
+RT-02(config-profile-unit-MAINT_UNIT)#on-boot 
+unit System
+% Incomplete command
+RT-02(config-profile-unit-MAINT_UNIT)#exit
+profile unit MAINT_UNIT
+RT-02(config-maintenance)#unit System
+exit
+RT-02(config-builtin-unit-System)#profile unit MAINT_UNIT
+exit
+RT-02(config-builtin-unit-System)#exit
+end
+RT-02(config-maintenance)#exit
+
+===== RT-02 SHOW RUNNING-CONFIG SECTION MAINTENANCE =====
+show running-config section maintenance
+RT-02(config)#end
+
+===== RT-02 SHOW RUNNING-CONFIG ALL SECTION MAINTENANCE =====
+show running-config all section maintenance
+RT-02#show running-config section maintenance
+serviceout
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   profile unit MAINT_UNIT
+   !
+   unit System
+      profile unit MAINT_UNIT
+RT-02#show running-config all section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   profile unit MAINT_UNIT
+      no on-boot
+   !
+   unit System
+      profile unit MAINT_UNIT
+      no quiesce
+router bgp 65002
+   maintenance receiver route-map default local-preference 0
+   address-family evpn
+      no designated-forwarder election candidate maintenance excluded
+      no designated-forwarder election maintenance local hold-time
+RT-02#serviceout
+RT-02#
+===== RT-02 SHOW MAINTENANCE UNIT System =====
+
+===== RT-02 BGP DETAIL =====
+show maintenance unit System
+Unit Name: System
+   Origin: Built-in
+   Status: Entering Maintenance
+   Unit Profile: MAINT_UNIT
+   Time Since Last State Change: 0:00:04 ago
+   Bgp Groups: 
+     AllBgpNeighborVrf-default
+   Interface Groups: 
+     AllEthernetInterface
+   History: 
+    2026-02-11 00:23:48  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:04 ago
+    2026-02-11 00:23:44  old state: 'maintenanceModeExit' to new state: 'active' 0:00:08 ago
+    2026-02-11 00:23:44  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:00:08 ago
+    2026-02-11 00:23:01  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:51 ago
+    2026-02-11 00:22:57  old state: 'maintenanceModeExit' to new state: 'active' 0:00:55 ago
+    2026-02-11 00:22:57  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:00:55 ago
+    2026-02-11 00:22:16  old state: 'active' to new state: 'maintenanceModeEnter' 0:01:36 ago
+    2026-02-11 00:22:12  old state: 'maintenanceModeExit' to new state: 'active' 0:01:39 ago
+    2026-02-11 00:22:12  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:01:39 ago
+    2026-02-11 00:21:29  old state: 'active' to new state: 'maintenanceModeEnter' 0:02:23 ago
+    2026-02-11 00:18:24  old state: 'maintenanceModeExit' to new state: 'active' 0:05:27 ago
+    2026-02-11 00:18:24  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:05:27 ago
+
+RT-02#show ip bgp detail
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65002
+BGP routing table entry for 10.1.0.0/24
+ Paths: 1 available
+  65001
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:22:49 ago, valid, external, best
+      Rx SAFI: Unicast
+BGP routing table entry for 10.2.0.0/24
+ Paths: 1 available
+  65004
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:22:49 ago, valid, external, best
+      Rx SAFI: Unicast
+RT-02#servicein
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

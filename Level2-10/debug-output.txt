@@ -1,0 +1,623 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-012-9hsnh@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 0990c8606589638e4571c708d1c3d6e7ae01fa348d1a54264b4f0a307d422abe
+Trace ID: 8538ecd5ca06f62cd586c97a7be36fa4
+nc_kaz-012-9hsnh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-01 ACL CHECK =====
+1
+
+
+RT-01>terminal length 0
+RT-01>show ip interface GigabitEthernet2
+GigabitEthernet2 is up, line protocol is up
+  Internet address is 192.168.10.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-01>show ip interface GigabitEthernet3
+GigabitEthernet3 is up, line protocol is up
+  Internet address is 10.0.12.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-01>show ip interface GigabitEthernet4
+GigabitEthernet4 is up, line protocol is up
+  Internet address is 10.0.13.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is To_R3
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  Output features: Access List
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-01>show ip interface GigabitEthernet5
+GigabitEthernet5 is up, line protocol is up
+  Internet address is 10.0.14.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-04 CHECK =====
+4
+
+
+RT-04>terminal length 0
+RT-04>show ip route 192.168.10.0
+Routing entry for 192.168.10.0/24
+  Known via "ospf 57", distance 110, metric 3, type extern 1
+  Last update from 10.0.34.3 on GigabitEthernet4, 08:33:36 ago
+  Routing Descriptor Blocks:
+  * 10.0.34.3, from 1.1.1.1, 08:33:36 ago, via GigabitEthernet4
+      Route metric is 3, traffic share count is 1
+RT-04>show arp
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.14.4               -   aac1.ab60.639a  ARPA   GigabitEthernet2
+Internet  10.0.24.2              31   aac1.abbc.dee4  ARPA   GigabitEthernet3
+Internet  10.0.24.4               -   aac1.abba.c53c  ARPA   GigabitEthernet3
+Internet  10.0.34.3               8   aac1.ab7f.bb56  ARPA   GigabitEthernet4
+Internet  10.0.34.4               -   aac1.ab42.16fb  ARPA   GigabitEthernet4
+Internet  192.168.20.4            -   aac1.abb3.70f6  ARPA   GigabitEthernet5
+RT-04>show ip interface GigabitEthernet2
+GigabitEthernet2 is up, line protocol is up
+  Internet address is 10.0.14.4/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-04>show ip interface GigabitEthernet3
+GigabitEthernet3 is up, line protocol is up
+  Internet address is 10.0.24.4/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: uRPF, MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP verify source reachable-via RX
+   5 verification drops
+   0 suppressed verification drops
+   0 verification drop-rate
+  IP Clear Dont Fragment is disabled
+RT-04>show ip interface GigabitEthernet4
+GigabitEthernet4 is up, line protocol is up
+  Internet address is 10.0.34.4/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is From_R3
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: Access List, MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-04>show ip interface GigabitEthernet5
+GigabitEthernet5 is up, line protocol is up
+  Internet address is 192.168.20.4/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-04>show ip access-lists
+Standard IP access list SSH_IN
+    10 deny   192.168.0.0, wildcard bits 0.0.255.255
+    20 deny   10.0.12.0, wildcard bits 0.0.0.255
+    30 deny   10.0.13.0, wildcard bits 0.0.0.255
+    40 deny   10.0.14.0, wildcard bits 0.0.0.255
+    50 deny   10.0.23.0, wildcard bits 0.0.0.255
+    60 deny   10.0.24.0, wildcard bits 0.0.0.255
+    70 deny   10.0.34.0, wildcard bits 0.0.0.255
+    80 deny   1.1.1.1
+    90 deny   2.2.2.2
+    100 deny   3.3.3.3
+    110 deny   4.4.4.4
+    120 permit any (6 matches)
+Extended IP access list From_R3
+    10 deny icmp any any
+    20 permit ip any any (3352 matches)
+Extended IP access list meraki-fqdn-dns
+RT-04>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-02 CHECK =====
+2
+
+
+
+RT-02#enable
+RT-02#terminal length 0
+RT-02#show ip route 192.168.10.0
+Routing entry for 192.168.10.0/24
+  Known via "bgp 65002", distance 20, metric 20
+  Tag 65001, type external
+  Last update from 10.0.12.1 08:35:44 ago
+  Routing Descriptor Blocks:
+  * 10.0.12.1, from 10.0.12.1, 08:35:44 ago
+      opaque_ptr 0x7D4AEB9A8600 
+      Route metric is 20, traffic share count is 1
+      AS Hops 1
+      Route tag 65001
+      MPLS label: none
+RT-02#show ip route 192.168.20.0
+Routing entry for 192.168.20.0/24
+  Known via "ospf 57", distance 110, metric 3, type intra area
+  Redistributing via bgp 65002
+  Advertised by bgp 65002 match internal external 1 & 2
+  Last update from 10.0.23.3 on GigabitEthernet3, 00:00:07 ago
+  Routing Descriptor Blocks:
+  * 10.0.23.3, from 4.4.4.4, 00:00:07 ago, via GigabitEthernet3
+      Route metric is 3, traffic share count is 1
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-03 CHECK =====
+3
+
+
+RT-03#enable
+RT-03#terminal length 0
+RT-03#show ip access-lists
+Extended IP access list meraki-fqdn-dns
+RT-03#show ip interface GigabitEthernet2
+GigabitEthernet2 is up, line protocol is up
+  Internet address is 10.0.13.3/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-03#show ip interface GigabitEthernet3
+GigabitEthernet3 is up, line protocol is up
+  Internet address is 10.0.23.3/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-03#show ip interface GigabitEthernet4
+GigabitEthernet4 is up, line protocol is up
+  Internet address is 10.0.34.3/24
+  Broadcast address is 255.255.255.255
+  Address determined by configuration file
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Multicast reserved groups joined: 224.0.0.5 224.0.0.6
+  Outgoing Common access list is not set 
+  Outgoing access list is not set
+  Inbound Common access list is not set 
+  Inbound  access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is enabled
+  IP Flow switching is disabled
+  IP CEF switching is enabled
+  IP CEF switching turbo vector
+  IP Null turbo vector
+  Associated unicast routing topologies:
+        Topology "base", operation state is UP
+  IP multicast fast switching is enabled
+  IP multicast distributed fast switching is disabled
+  IP route-cache flags are Fast, CEF
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  IPv4 WCCP Redirect outbound is disabled
+  IPv4 WCCP Redirect inbound is disabled
+  IPv4 WCCP Redirect exclude is disabled
+  IP Clear Dont Fragment is disabled
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

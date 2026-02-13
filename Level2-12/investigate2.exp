@@ -1,0 +1,110 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-12/investigate2.log
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Connect to AUTH (node 1) - the only node we can modify
+send "1\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd configuration
+send "find / -name 'hostapd*' -type f 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/hostapd/hostapd.conf 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if hostapd is running
+send "ps aux | grep hostapd\r"
+expect -re {\$|#}
+sleep 1
+
+# Check FreeRADIUS configuration files
+send "find /etc/freeradius/ /etc/raddb/ -type f 2>/dev/null | head -50\r"
+expect -re {\$|#}
+sleep 1
+
+# Check FreeRADIUS main config
+send "cat /etc/freeradius/3.0/radiusd.conf 2>/dev/null | head -100\r"
+expect -re {\$|#}
+sleep 1
+
+# Check clients.conf
+send "cat /etc/freeradius/3.0/clients.conf 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check sites-enabled
+send "ls -la /etc/freeradius/3.0/sites-enabled/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/sites-enabled/default 2>/dev/null\r"
+expect -re {\$|#}
+sleep 2
+
+# Check mods-enabled
+send "ls -la /etc/freeradius/3.0/mods-enabled/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check users file / authorize file
+send "cat /etc/freeradius/3.0/mods-config/files/authorize 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/users 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check policy.d
+send "ls -la /etc/freeradius/3.0/policy.d/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check FreeRADIUS log
+send "cat /var/log/freeradius/radius.log 2>/dev/null | tail -50\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if freeradius is running
+send "ps aux | grep -i radius\r"
+expect -re {\$|#}
+sleep 1
+
+# Check network interfaces
+send "ip addr\r"
+expect -re {\$|#}
+sleep 1
+
+# Check IP routing
+send "ip route\r"
+expect -re {\$|#}
+sleep 1
+
+# Check what services are installed
+send "systemctl list-units --type=service --state=running 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check iptables/nftables
+send "iptables -L -n 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "nft list ruleset 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

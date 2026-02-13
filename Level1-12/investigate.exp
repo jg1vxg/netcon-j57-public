@@ -1,0 +1,65 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_tan-001-9pf6z@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === RR1 ===
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config | section router bgp\r"
+expect "#"
+send "show bgp vpnv4 unicast all\r"
+expect "#"
+send "show bgp vpnv4 unicast all summary\r"
+expect "#"
+send "show bgp vpnv4 unicast neighbors 1.1.1.1 routes\r"
+expect "#"
+send "show bgp vpnv4 unicast neighbors 2.2.2.2 advertised-routes\r"
+expect "#"
+send "show bgp vpnv4 unicast neighbors 1.1.1.1 advertised-routes\r"
+expect "#"
+send "show ip bgp vpnv4 all neighbors\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-01 ===
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show bgp vpnv4 unicast all\r"
+expect "#"
+send "show ip vrf\r"
+expect "#"
+send "show ip vrf detail\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-02 ===
+send "3\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show bgp vpnv4 unicast all\r"
+expect "#"
+send "show ip vrf\r"
+expect "#"
+send "show ip vrf detail\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

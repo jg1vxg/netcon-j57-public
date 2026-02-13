@@ -1,0 +1,54 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: c82de05c9e6b2b71163256bcfa6303d7d3f77c46458167e462e90f5242dd87d2
+Trace ID: f44d176c6afca02f0f78e41f01bb1b08
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 3
+RT-L-03>enable
+RT-L-03#terminal length 0
+Pagination disabled.
+RT-L-03#configure terminal
+RT-L-03(config)#interface Vlan10
+RT-L-03(config-if-Vl10)#no ip address 192.168.10.254/24
+RT-L-03(config-if-Vl10)#ip address virtual 192.168.10.254/24
+RT-L-03(config-if-Vl10)#end
+RT-L-03#write memory
+Copy completed successfully.
+RT-L-03#show ip virtual-router
+IP virtual router is configured with MAC address: aabb.cc00.0254
+IP virtual router address subnet routes not enabled
+MAC address advertisement interval: 30 seconds
+No interface with virtual IP address
+RT-L-03#show running-config section interface Vlan10
+interface Vlan10
+   vrf l3vni-3000
+   ip address virtual 192.168.10.254/24
+RT-L-03#disable
+RT-L-03>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

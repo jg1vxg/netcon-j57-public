@@ -1,0 +1,139 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 3a5f780fcb02f7bf5d12646c2f82f77b39141d4e5218e2e76639ea11d3cb2aa5
+Trace ID: 106c8134e48357e2043e7f7c755872f0
+nc_nag-005-fzt9z@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 2
+Last login: Wed Feb 11 03:07:15 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#terminal length 0
+Wed Feb 11 03:08:49.849 UTC
+RP/0/RP0/CPU0:RT-02#show bgp ipv4 unicast summary
+Wed Feb 11 03:08:49.909 UTC
+BGP router identifier 2.2.2.2, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 10
+BGP main routing table version 10
+BGP NSR Initial initsync version 7 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer     bRIB/RIB     LabelVer    ImportVer    SendTblVer   StandbyVer
+Speaker           10            10            10            10            10             0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65100     857     857           10    0    0 14:14:02          1
+3.3.3.3           0 65100    1891    1711           10    0    0 14:14:04          1
+192.168.24.2      0 65200    1897    1711           10    0    0 14:14:01          1
+
+RP/0/RP0/CPU0:RT-02#show bgp ipv4 unicast 192.168.200.0/24
+Wed Feb 11 03:08:50.024 UTC
+BGP routing table entry for 192.168.200.0/24
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                  7            7
+Last Modified: Feb 10 12:55:47.092 for 14:13:02
+Paths: (2 available, best #2)
+  Advertised IPv4 Unicast paths to peers (in unique update groups):
+    3.3.3.3         1.1.1.1         
+  Path #1: Received by speaker 0
+  Not advertised to any peer
+  65200
+    3.3.3.3 (metric 1) from 3.3.3.3 (3.3.3.3)
+      Origin IGP, localpref 100, valid, internal
+      Received Path ID 0, Local Path ID 0, version 0
+  Path #2: Received by speaker 0
+  Advertised IPv4 Unicast paths to peers (in unique update groups):
+    3.3.3.3         1.1.1.1         
+  65200
+    192.168.24.2 from 192.168.24.2 (4.4.4.4)
+      Origin IGP, localpref 100, valid, external, best, group-best
+      Received Path ID 0, Local Path ID 1, version 7
+      Origin-AS validity: (disabled)
+show running-config router bgp
+show ip route bgp
+show running-config router ospf
+RP/0/RP0/CPU0:RT-02#show running-config router bgp
+Wed Feb 11 03:08:50.084 UTC
+show ip route ospf
+router bgp 65100
+ bgp router-id 2.2.2.2
+ address-family ipv4 unicast
+ !
+ neighbor 1.1.1.1
+  remote-as 65100
+  update-source Loopback0
+  address-family ipv4 unicast
+   next-hop-self
+  !
+ !
+ neighbor 3.3.3.3
+  remote-as 65100
+  update-source Loopback0
+  address-family ipv4 unicast
+   next-hop-self
+  !
+ !
+ neighbor 192.168.24.2
+  remote-as 65200
+  address-family ipv4 unicast
+   route-policy AS65200-IN in
+   route-policy AS65200-OUT out
+  !
+ !
+!
+
+RP/0/RP0/CPU0:RT-02#show ip route bgp
+Wed Feb 11 03:08:50.296 UTC
+exit
+
+B    192.168.100.0/24 [200/0] via 1.1.1.1, 14:13:02
+B    192.168.200.0/24 [20/0] via 192.168.24.2, 14:13:02
+RP/0/RP0/CPU0:RT-02#show running-config router ospf
+Wed Feb 11 03:08:50.383 UTC
+router ospf 1
+ router-id 2.2.2.2
+ area 0
+  interface Loopback0
+  !
+  interface GigabitEthernet0/0/0/1
+   network point-to-point
+  !
+  interface GigabitEthernet0/0/0/2
+   network point-to-point
+  !
+ !
+!
+
+RP/0/RP0/CPU0:RT-02#show ip route ospf
+Wed Feb 11 03:08:50.578 UTC
+
+O    1.1.1.1/32 [110/2] via 10.0.0.1, 14:14:03, GigabitEthernet0/0/0/1
+O    3.3.3.3/32 [110/1] via 10.0.0.6, 14:14:14, GigabitEthernet0/0/0/2
+O    10.0.0.8/30 [110/2] via 10.0.0.1, 14:14:03, GigabitEthernet0/0/0/1
+                 [110/2] via 10.0.0.6, 14:14:03, GigabitEthernet0/0/0/2
+RP/0/RP0/CPU0:RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 

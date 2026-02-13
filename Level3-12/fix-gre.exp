@@ -1,0 +1,179 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend Level3-12/fix-gre.log
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-009-r8rjk@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+expect "Your select:"
+
+send "1\r"
+expect "#"
+sleep 1
+
+send "enable\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Show current config for reference
+send "show running-config\r"
+expect "#"
+sleep 2
+
+send "configure terminal\r"
+expect "(config)#"
+sleep 1
+
+# Add static route to 3.3.3.3 (GRE tunnel destination) via RT-02
+send "ip route 3.3.3.3 255.255.255.255 10.0.12.2\r"
+expect "(config)#"
+sleep 1
+
+# Create GRE tunnel interface
+send "interface Tunnel0\r"
+expect "(config-if)#"
+sleep 1
+
+send "ip unnumbered Loopback0\r"
+expect "(config-if)#"
+sleep 1
+
+send "tunnel source GigabitEthernet3\r"
+expect "(config-if)#"
+sleep 1
+
+send "tunnel destination 3.3.3.3\r"
+expect "(config-if)#"
+sleep 1
+
+send "no shutdown\r"
+expect "(config-if)#"
+sleep 1
+
+send "exit\r"
+expect "(config)#"
+sleep 1
+
+# Add route for NTCN (78.84.67.78) via tunnel
+send "ip route 78.84.67.78 255.255.255.255 Tunnel0\r"
+expect "(config)#"
+sleep 1
+
+# Fix the direct BGP peer AS
+send "router bgp 65001\r"
+expect "(config-router)#"
+sleep 1
+
+# Fix direct peer to correct AS
+send "no neighbor 10.0.12.2\r"
+expect "(config-router)#"
+sleep 1
+
+send "neighbor 10.0.12.2 remote-as 65002\r"
+expect "(config-router)#"
+sleep 1
+
+# Add NTCN neighbor - try AS 65004 first (RT-04's AS, since NTCN might be behind RT-04)
+send "neighbor 78.84.67.78 remote-as 65004\r"
+expect "(config-router)#"
+sleep 1
+
+send "neighbor 78.84.67.78 update-source Loopback0\r"
+expect "(config-router)#"
+sleep 1
+
+send "neighbor 78.84.67.78 ebgp-multihop 255\r"
+expect "(config-router)#"
+sleep 1
+
+send "end\r"
+expect "#"
+sleep 1
+
+send "write memory\r"
+expect "#"
+sleep 2
+
+# Check tunnel interface
+send "show ip interface brief | include Tunnel\r"
+expect "#"
+sleep 1
+
+send "ping 78.84.67.78 source Loopback0\r"
+expect {
+    "!" { }
+    "." { }
+    "#" { }
+}
+expect "#"
+sleep 1
+
+# Wait for BGP to establish
+puts "\n=== Waiting 30 seconds for BGP convergence ===\n"
+sleep 30
+
+send "show ip bgp summary\r"
+expect "#"
+sleep 1
+
+send "show ip bgp neighbors 78.84.67.78 | include state|reset|Notification|AS|hold|Established\r"
+expect "#"
+sleep 1
+
+# If wrong AS, the notification will tell us the correct one
+send "show ip bgp neighbors 78.84.67.78 | include Bad|wrong AS\r"
+expect "#"
+sleep 1
+
+# Wait more
+puts "\n=== Waiting 30 more seconds ===\n"
+sleep 30
+
+send "show ip bgp summary\r"
+expect "#"
+sleep 1
+
+send "show ip bgp\r"
+expect "#"
+sleep 1
+
+send "show ip route bgp\r"
+expect "#"
+sleep 1
+
+# Check all neighbor details
+send "show ip bgp neighbors 78.84.67.78\r"
+expect "#"
+sleep 2
+
+# Exit
+send "exit\r"
+expect "Your select:"
+
+# Test from SV-01
+send "2\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "ping -c 5 192.168.20.200\r"
+expect {
+    "\\$" { }
+    "#" { }
+    timeout { }
+}
+sleep 10
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

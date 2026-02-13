@@ -1,0 +1,126 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-006-nt48s"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-8/investigate-output.txt
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+
+# === RT-01 ===
+puts "\n\n====== RT-01 ======\n"
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-02 ===
+puts "\n\n====== RT-02 ======\n"
+send "2\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-03 ===
+puts "\n\n====== RT-03 ======\n"
+send "3\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-04 ===
+puts "\n\n====== RT-04 ======\n"
+send "4\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-05 ===
+puts "\n\n====== RT-05 ======\n"
+send "5\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === RT-06 ===
+puts "\n\n====== RT-06 ======\n"
+send "6\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

@@ -1,0 +1,26 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+Session ID: 7c298f0b4f7e17c7a500587f435594d486bbc82b65fd2e9fcfb1949f053ee6e4
+Trace ID: 31ade1b7a83af0bb5411856858b0df16
+nc_inu-002-sczs4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+environment cli-engine type basic
+info network-instance default protocols bgp | as-text
+show network-instance default protocols bgp neighbor
+info routing-policy | as-text
+info interface ethernet-1/1 | as-text
+quit
+2
+environment cli-engine type basic
+info network-instance default protocols bgp | as-text
+show network-instance default protocols bgp neighbor
+info routing-policy | as-text
+info interface ethernet-1/1 | as-text
+quit
+0

@@ -1,0 +1,49 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-008-ccrsn@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# SV-01 traceroute
+send "4\r"
+sleep 1
+expect -re {[#>$]}
+send "traceroute -n -w 2 192.168.20.200\r"
+sleep 15
+expect -re {[#>$]}
+send "exit\r"
+expect "Your select:"
+
+# RT-01 check ICMP filter
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip access-lists\r"
+expect "#"
+send "show ip ospf database\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# RT-02 check forwarding
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip access-lists\r"
+expect "#"
+send "show ip ospf database\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

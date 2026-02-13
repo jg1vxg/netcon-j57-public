@@ -1,0 +1,44 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+expect {
+    "password:" { send "P@ssw0rd\r" }
+    "Password:" { send "P@ssw0rd\r" }
+}
+expect "Your select:"
+
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+
+send "interface Ethernet3\r"
+expect "#"
+send "lacp timer ?\r"
+expect "#"
+sleep 1
+send "lacp timer fast\r"
+expect "#"
+sleep 1
+send "end\r"
+expect "#"
+
+# Check result
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "show running-config interfaces Ethernet3\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

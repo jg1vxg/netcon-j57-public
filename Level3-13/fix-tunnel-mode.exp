@@ -1,0 +1,116 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-13/fix-tunnel-mode-output.txt
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-010-dpt42@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Go to RT-03
+send "3\r"
+expect "#"
+sleep 1
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Fix tunnel mode from ipv6 to gre ipv6
+send "conf t\r"
+expect "(config)#"
+send "interface tunnel0\r"
+expect "(config-if)#"
+send "tunnel mode gre ipv6\r"
+expect "(config-if)#"
+send "exit\r"
+expect "(config)#"
+send "end\r"
+expect "#"
+sleep 5
+
+# Verify tunnel is still up
+send "show interfaces tunnel0 | include protocol\r"
+expect "#"
+sleep 1
+
+# Test ping through tunnel
+send "ping 13.13.13.1\r"
+expect "#"
+sleep 5
+
+# Wait for OSPF adjacency
+sleep 15
+
+# Check OSPF neighbor on tunnel
+send "show ip ospf neighbor\r"
+expect "#"
+sleep 1
+
+# Check routes
+send "show ip route\r"
+expect "#"
+sleep 1
+
+send "show ip route ospf\r"
+expect "#"
+sleep 1
+
+send "show ip bgp\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check RT-01
+send "1\r"
+expect ">"
+sleep 1
+send "terminal length 0\r"
+expect ">"
+sleep 1
+send "show ip route\r"
+expect ">"
+sleep 1
+send "show ip route 2.2.2.2\r"
+expect ">"
+sleep 1
+send "show ip bgp summary\r"
+expect ">"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check RT-02
+send "2\r"
+expect ">"
+sleep 1
+send "show ip route 1.1.1.1\r"
+expect ">"
+sleep 1
+send "show ip bgp summary\r"
+expect ">"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Test from SV-01
+send "5\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ping -c 5 192.168.20.200\r"
+expect {
+    timeout { }
+    "#" { }
+    "\\$" { }
+}
+sleep 10
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

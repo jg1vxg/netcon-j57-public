@@ -1,0 +1,53 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "which hostapd\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ps aux\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ip addr\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ls /etc/hostapd/\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ls /etc/\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "dpkg -l | grep -i 802\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "dpkg -l | grep -i hostap\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "dpkg -l | grep -i wpa\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "find / -name '*.conf' 2>/dev/null | grep -i 'hostap\\|802\\|wpa\\|eap\\|radius\\|dot1x\\|mab'\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "systemctl list-units --type=service | grep -i 'run\\|hostap\\|wpa\\|radius\\|eap\\|auth'\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/nftables.conf 2>/dev/null || echo 'no nftables'\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "iptables -L -n 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

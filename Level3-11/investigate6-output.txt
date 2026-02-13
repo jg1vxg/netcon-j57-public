@@ -1,0 +1,166 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: e6421fa135edfe241d4956d2b088c6958fdc1ededa2e0c020b619f30e638af6f
+Trace ID: bb5fbef1bfb9ef9a8087d9d9744e9bb0
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show arp vrf l3vni-3000
+Address         Age (sec)  Hardware Addr   Interface
+192.168.10.1      0:05:17  aabb.cc10.1001  Vlan10, Ethernet3
+192.168.10.3            -  aabb.cc10.1003  Vlan10, Vxlan1
+RT-L-01#bash
+
+Arista Networks EOS shell
+
+]0;root@RT-L-01:/[?2004h[root@RT-L-01 /]# sudo ip netns list
+[?2004lns-l3vni-3000 (id: 5)
+ns-MGMT (id: 4)
+default
+]0;root@RT-L-01:/[?2004h[root@RT-L-01 /]# ip route show
+[?2004lblackhole 0.0.0.0/8 proto gated scope nowhere 
+10.1.254.11 via 127.254.254.1 dev fwd0 proto gated 
+10.1.254.12 via 127.254.254.1 dev fwd0 proto gated 
+10.1.254.22 via 127.254.254.1 dev fwd0 proto gated 
+10.1.254.23 via 127.254.254.1 dev fwd0 proto gated 
+10.1.254.24 via 127.254.254.1 dev fwd0 proto gated 
+blackhole 127.0.0.0/8 proto gated scope nowhere 
+127.254.254.1 dev fwd0 proto gated scope link metric 1024 
+]0;root@RT-L-01:/[?2004h[root@RT-L-01 /]# exit
+[?2004llogout
+RT-L-01#show mac address-table
+          Mac Address Table
+------------------------------------------------------------------
+
+Vlan    Mac Address       Type        Ports      Moves   Last Move
+----    -----------       ----        -----      -----   ---------
+   1    aabb.cc00.0254    STATIC      Cpu
+  10    aabb.cc00.0254    STATIC      Cpu
+  10    aabb.cc10.1001    DYNAMIC     Et3        1       0:05:23 ago
+  10    aabb.cc10.1003    DYNAMIC     Vx1        1       0:04:35 ago
+Total Mac Addresses for this criterion: 4
+
+          Multicast Mac Address Table
+------------------------------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       ----        -----
+Total Mac Addresses for this criterion: 0
+RT-L-01#clear arp-cache vrf l3vni-3000
+RT-L-01#bash
+
+Arista Networks EOS shell
+
+]0;root@RT-L-01:/[?2004h[root@RT-L-01 /]# sudo ip netns exec ns-l3vni-3000 ip route show
+[?2004lblackhole 0.0.0.0/8 proto gated scope nowhere 
+blackhole 127.0.0.0/8 proto gated scope nowhere 
+127.254.254.1 dev fwd0 proto gated scope link metric 1024 
+192.168.10.0/24 dev vlan10 proto kernel scope link src 192.168.10.254 
+192.168.10.3 via 127.254.254.1 dev fwd0 proto gated 
+192.168.20.2 via 127.254.254.1 dev fwd0 proto gated 
+192.168.20.4 via 127.254.254.1 dev fwd0 proto gated 
+]0;root@RT-L-01:/[?2004h[root@RT-L-01 /]# sudo ip netns exec ns-l3vni-3000 ip neigh show
+[?2004l192.168.10.3 dev vlan10 lladdr aa:bb:cc:10:10:03 PERMANENT
+]0;root@RT-L-01:/[?2004h[root@RT-L-01 /]# exit
+[?2004llogout
+RT-L-01#show vxlan config-sanity detail
+Category                            Result 
+---------------------------------- --------
+Local VTEP Configuration Check        OK   
+  Loopback IP Address                 OK   
+  VLAN-VNI Map                        OK   
+  Flood List                          OK   
+  Routing                             OK   
+  VNI VRF ACL                         OK   
+  Decap VRF-VNI Map                   OK   
+  VRF-VNI Dynamic VLAN                OK   
+Remote VTEP Configuration Check       OK   
+  Remote VTEP                         OK   
+Platform Dependent Check              OK   
+  VXLAN Bridging                      OK   
+  VXLAN Routing                       OK   
+CVX Configuration Check               OK   
+  CVX Server                          OK   
+MLAG Configuration Check              OK   
+  Peer VTEP IP                        OK   
+  MLAG VTEP IP                        OK   
+  Peer VLAN-VNI                       OK   
+  Virtual VTEP IP                     OK   
+  MLAG Inactive State                 OK   
+
+Detail                                            
+--------------------------------------------------
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+Not in controller client mode                     
+Run 'show mlag config-sanity' to verify MLAG config
+MLAG peer is not connected                        
+                                                  
+                                                  
+                                                  
+                                                  
+
+RT-L-01#show bgp evpn route-type ip-prefix detail
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+RT-L-01#show ip bgp vrf l3vni-3000
+BGP routing table information for VRF l3vni-3000
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        -                     -       -          -       0       i
+ * >Ec    192.168.10.3/32        10.1.254.23           0       -          100     0       65100 65203 i
+ *  ec    192.168.10.3/32        10.1.254.23           0       -          100     0       65100 65203 i
+ * >Ec    192.168.20.2/32        10.1.254.22           0       -          100     0       65100 65202 i
+ *  ec    192.168.20.2/32        10.1.254.22           0       -          100     0       65100 65202 i
+ * >Ec    192.168.20.4/32        10.1.254.24           0       -          100     0       65100 65204 i
+ *  ec    192.168.20.4/32        10.1.254.24           0       -          100     0       65100 65204 i
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

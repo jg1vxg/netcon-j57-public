@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re {---(RUNNING|CANDIDATE)}
+sleep 1
+
+send "environment cli-engine type basic\r"
+expect "#"
+sleep 1
+
+send "info network-instance default protocols bgp\r"
+expect "#"
+sleep 2
+
+send "show network-instance default protocols bgp neighbor\r"
+expect "#"
+sleep 2
+
+send "show network-instance default protocols bgp summary\r"
+expect "#"
+sleep 1
+
+send "show interface ethernet-1/1*\r"
+expect "#"
+sleep 1
+
+send "info network-instance default\r"
+expect "#"
+sleep 2
+
+send "info routing-policy\r"
+expect "#"
+sleep 1
+
+send "quit\r"
+expect eof

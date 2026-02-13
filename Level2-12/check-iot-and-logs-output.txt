@@ -1,0 +1,143 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: cd075e7d638612fd3f351605760f2f68743162e725b8a7190daaf1de2be09888
+Trace ID: d244009c80be0348890348340e48111c
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 3
+[?2004hroot@iot:/# ip addr
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 1e7b:4d92:9094::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1345: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 32:5d:f5:27:47:97 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.29/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1352: eth1@if1353: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether 02:42:ac:10:00:c8 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.200/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe1d:7125/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004hroot@iot:/# ip route
+[?2004ldefault via 192.168.10.1 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.29 
+192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.200 
+[?2004hroot@iot:/# ping -c 2 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+From 192.168.10.200 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.200 icmp_seq=2 Destination Host Unreachable
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1004ms
+pipe 2
+[?2004hroot@iot:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 5
+[?2004hroot@radius:/# cat /var/log/freeradius/radius.log 2>/dev/null | tail -30
+[?2004lTue Feb 10 12:50:27 2026 : Info: Starting - reading configuration files ...
+Tue Feb 10 12:50:27 2026 : Info: Debugger not attached
+Tue Feb 10 12:50:27 2026 : Info: systemd watchdog is disabled
+Tue Feb 10 12:50:28 2026 : Info: Loaded virtual server <default>
+Tue Feb 10 12:50:28 2026 : Warning: Ignoring "sql" (see raddb/mods-available/README.rst)
+Tue Feb 10 12:50:28 2026 : Warning: Ignoring "ldap" (see raddb/mods-available/README.rst)
+Tue Feb 10 12:50:28 2026 : Info: Loaded virtual server default
+Tue Feb 10 12:50:28 2026 : Info:  # Skipping contents of 'if' as it is always 'false' -- /etc/freeradius/3.0/sites-enabled/inner-tunnel:336
+Tue Feb 10 12:50:28 2026 : Info: Loaded virtual server inner-tunnel
+Tue Feb 10 12:50:28 2026 : Info: Ready to process requests
+[?2004hroot@radius:/# journalctl -u freeradius --no-pager -n 30 2>/dev/null
+[?2004l[?2004hroot@radius:/# freeradius -v 2>&1 | head -5
+[?2004lradiusd: FreeRADIUS Version 3.2.1, for host x86_64-pc-linux-gnu, built on Aug 18 2023 at 22:26:34
+FreeRADIUS Version 3.2.1
+Copyright (C) 1999-2022 The FreeRADIUS server project and contributors
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE
+[?2004hroot@radius:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 4
+[?2004hroot@pc:/# ip addr
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr de95:5a6:f55a::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1342: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 66:c4:83:b7:96:6a brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.26/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1347: eth1@if1346: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether 02:42:ac:10:00:64 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.100/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fec0:3782/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004hroot@pc:/# ping -c 2 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=0.131 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=0.061 ms
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1023ms
+rtt min/avg/max/mdev = 0.061/0.096/0.131/0.035 ms
+[?2004hroot@pc:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

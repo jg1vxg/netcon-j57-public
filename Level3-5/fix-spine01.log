@@ -1,0 +1,65 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_enk-004-vdst4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: e36ac692c2addaa4fa566be2e4f5a19ce328c2b44a6804855d4f195a7a0c063d
+Trace ID: a52d389420d6181a8da784fe99ce7eae
+nc_enk-004-vdst4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 7
+Spine-01>enable
+Spine-01#terminal length 0
+Pagination disabled.
+Spine-01#configure terminal
+Spine-01(config)#router bgp 65057
+Spine-01(config-router-bgp)#address-family evpn
+Spine-01(config-router-bgp-af)#no neighbor LEAF activate
+Spine-01(config-router-bgp-af)#neighbor LEAF-EVPN activate
+Spine-01(config-router-bgp-af)#exit
+Spine-01(config-router-bgp)#address-family ipv4
+Spine-01(config-router-bgp-af)#neighbor LEAF activate
+Spine-01(config-router-bgp-af)#neighbor LEAF next-hop address-family ipv6 origin ate
+Spine-01(config-router-bgp-af)#no neighbor LEAF-EVPN activate
+Spine-01(config-router-bgp-af)#exit
+Spine-01(config-router-bgp)#end
+Spine-01#write memory
+Copy completed successfully.
+Spine-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.20.1                           65100 Active        L2VPN EVPN              Configured              0          0          0
+10.1.30.1                           65200 Active        L2VPN EVPN              Configured              0          0          0
+10.1.40.1                           65300 Active        L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:fec8:3145%Et3       65300 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:feec:9816%Et2       65200 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:fef2:de00%Et1       65100 Active        IPv4 Unicast            Configured              0          0          0
+Spine-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor Status Codes: m - Under maintenance
+  Neighbor  V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.20.1 4 65100              0         0    0    0    1d07h Active
+  10.1.30.1 4 65200              0         0    0    0    1d07h Active
+  10.1.40.1 4 65300              0         0    0    0    1d07h Active
+Spine-01#logout
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

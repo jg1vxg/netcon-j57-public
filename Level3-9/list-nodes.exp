@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+expect {
+    "password:" { send "P@ssw0rd\r" }
+    "Password:" { send "P@ssw0rd\r" }
+}
+
+expect "Your select:"
+sleep 1
+# Send 0 to exit and see the full menu
+send "0\r"
+expect eof

@@ -1,0 +1,30 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_snd-003-67xfx@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+# Connect to SV-01 (node 5)
+send "5\r"
+expect "#"
+# SNMP set ifAdminStatus.1 = 2 (down) to shutdown Ethernet1 on RT-01
+send "snmpset -v2c -c janog57 192.168.1.1 1.3.6.1.2.1.2.2.1.7.1 i 2\r"
+expect "#"
+sleep 1
+# Verify the change
+send "snmpget -v2c -c janog57 192.168.1.1 1.3.6.1.2.1.2.2.1.7.1\r"
+expect "#"
+sleep 1
+# Wait a bit for routing to converge then ping
+sleep 3
+send "ping -c 5 192.0.2.4\r"
+expect "#"
+sleep 1
+send "ping -c 5 192.0.2.4\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

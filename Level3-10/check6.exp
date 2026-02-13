@@ -1,0 +1,117 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-011-6r6vz"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-10/check6.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-01 - debug level check ============
+send "1\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check SRv6 forwarding more closely
+send "show cef vrf NETCON ipv4 200.200.200.0/24 internal\r"
+expect "#"
+sleep 3
+
+# Check SRv6 encapsulation source
+send "show segment-routing srv6 encapsulation\r"
+expect "#"
+sleep 1
+
+# Check if there's any SRv6 policy applied
+send "show cef vrf NETCON ipv4 200.200.200.0 255.255.255.0\r"
+expect "#"
+sleep 1
+
+# Check with detail the full chain
+send "show route vrf NETCON 200.200.200.0/24 detail\r"
+expect "#"
+sleep 1
+
+# Check SRv6 manager detail
+send "show segment-routing srv6\r"
+expect "#"
+sleep 1
+
+# Let's check the full BGP vpnv4 table
+send "show bgp vpnv4 unicast rd 65100:57\r"
+expect "#"
+sleep 1
+
+# Maybe the encapsulation source is wrong
+send "show running-config segment-routing\r"
+expect "#"
+sleep 1
+
+# Check all SRv6 locators with detail
+send "show segment-routing srv6 locator J57 sid detail\r"
+expect "#"
+sleep 2
+
+# Check IPv6 FIB for 3:3:3:e001:: (the VPN SID destination)
+send "show cef ipv6 3:3:3:e001:: detail\r"
+expect "#"
+sleep 2
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-03 ============
+send "3\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check SRv6 encapsulation
+send "show segment-routing srv6 encapsulation\r"
+expect "#"
+sleep 1
+
+# Same deep check
+send "show cef vrf NETCON ipv4 100.100.100.0/24 internal\r"
+expect "#"
+sleep 3
+
+# Route detail
+send "show route vrf NETCON 100.100.100.0/24 detail\r"
+expect "#"
+sleep 1
+
+# Check SRv6 SID detail
+send "show segment-routing srv6 locator J57 sid detail\r"
+expect "#"
+sleep 2
+
+# Ping test
+send "ping vrf NETCON 100.100.100.1 source 200.200.200.254 count 3\r"
+expect {
+    "Success" {}
+    "#" {}
+    timeout {}
+}
+sleep 8
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

@@ -1,0 +1,49 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-12/investigate5.log
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Connect to AUTH
+send "1\r"
+expect -re {\$|#}
+sleep 1
+
+# Read mabd.py
+send "cat /usr/local/bin/mabd.py\r"
+expect -re {\$|#}
+sleep 1
+
+# Read tr-mgmt
+send "cat /usr/local/bin/tr-mgmt\r"
+expect -re {\$|#}
+sleep 1
+
+# Check radtest with Message-Authenticator
+send "echo 'User-Name=mab-0242ac1000c8,User-Password=mab,Calling-Station-Id=02-42-ac-10-00-c8,NAS-IP-Address=192.168.20.2,Service-Type=Framed-User,Message-Authenticator=0x00' | radclient -x 192.168.20.10:1812 auth netcon123 2>&1\r"
+expect -re {\$|#}
+sleep 5
+
+# Try radtest normally but with Message-Authenticator
+send "radtest -x mab-0242ac1000c8 mab 192.168.20.10 0 netcon123 2>&1\r"
+expect -re {\$|#}
+sleep 5
+
+# Try with -4 flag
+send "echo 'User-Name = mab-0242ac1000c8' > /tmp/mab-test.txt && echo 'User-Password = mab' >> /tmp/mab-test.txt && echo 'Message-Authenticator = 0x00' >> /tmp/mab-test.txt && echo 'NAS-IP-Address = 192.168.20.2' >> /tmp/mab-test.txt && radclient -x -f /tmp/mab-test.txt 192.168.20.10:1812 auth netcon123 2>&1\r"
+expect -re {\$|#}
+sleep 5
+
+# Check the radclient help for options
+send "radclient --help 2>&1 | head -30\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

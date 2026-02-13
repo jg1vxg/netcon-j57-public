@@ -1,0 +1,136 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 802463384af17d7d2ddf10994746638ae9700f390f80de5a45f257f8f1ed2811
+Trace ID: 12b9e90c40cbd670b1806e718e37979d
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 1
+[?2004hROA-Cache-Server:~# date
+[?2004lWed Feb 11 03:16:57 UTC 2026
+[?2004hROA-Cache-Server:~# which rpki-client
+[?2004l/usr/local/sbin/rpki-client
+[?2004hROA-Cache-Server:~# which stayrtr
+[?2004l/usr/local/bin/stayrtr
+[?2004hROA-Cache-Server:~# ps aux | grep stayrtr
+[?2004l   54 root      0:09 stayrtr -bind :3323 -cache /usr/local/var/db/rpki-client/json -slurm /usr/local/etc/slurm.json
+   79 root      0:00 grep stayrtr
+[?2004hROA-Cache-Server:~# cat /usr/local/bin/restart_stayrtr
+[?2004l#!/bin/bash
+
+STAYRTR_CMD="stayrtr -bind :3323 -cache /usr/local/var/db/rpki-client/json -slurm /usr/local/etc/slurm.json"
+LOG_FILE="/var/log/stayrtr.log"
+
+echo "Stopping stayrtr..." | tee -a "$LOG_FILE"
+
+PID=$(pgrep -f "$STAYRTR_CMD")
+
+if [ -n "$PID" ]; then
+    echo "Found process $PID. Killing it..." | tee -a "$LOG_FILE"
+    kill -9 $PID
+    sleep 1
+else
+    echo "No running stayrtr process found." | tee -a "$LOG_FILE"
+fi
+
+timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+echo "Starting stayrtr... ($timestamp)" | tee -a "$LOG_FILE"
+
+echo "==== $timestamp restart_stayrtr: launching ====\n" >> "$LOG_FILE"
+nohup $STAYRTR_CMD >> "$LOG_FILE" 2>&1 &
+NOHUP_EXIT=$?
+LAUNCHED_PID=$!
+if [ $NOHUP_EXIT -ne 0 ]; then
+    echo "nohup returned exit code $NOHUP_EXIT" | tee -a "$LOG_FILE"
+fi
+echo "Launched background PID: $LAUNCHED_PID" | tee -a "$LOG_FILE"
+
+sleep 1
+NEW_PID=$(pgrep -f "$STAYRTR_CMD")
+if [ -n "$NEW_PID" ]; then
+    echo "stayrtr started successfully with PID: $NEW_PID" | tee -a "$LOG_FILE"
+else
+    echo "Failed to start stayrtr. Check $LOG_FILE for details." | tee -a "$LOG_FILE"
+    exit 1
+fi
+[?2004hROA-Cache-Server:~# cat /usr/local/etc/slurm.json
+[?2004l{
+  "slurmVersion": 1,
+  "validationOutputFilters": {
+    "prefixFilters": [],
+    "bgpsecFilters": []
+  },
+  "locallyAddedAssertions": {
+    "prefixAssertions": [
+      {
+        "asn": 65100,
+        "prefix": "192.168.10.0/24",
+        "maxPrefixLength": 24
+      },
+      {
+        "asn": 6520,
+        "prefix": "192.168.20.0/24",
+        "maxPrefixLength": 24
+      },
+      {
+        "asn": 65300,
+        "prefix": "192.168.30.0/24",
+        "maxPrefixLength": 24
+      }
+    ],
+    "bgpsecAssertions": []
+  }
+}
+[?2004hROA-Cache-Server:~# crontab -l
+[?2004l# do daily/weekly/monthly maintenance
+# min	hour	day	month	weekday	command
+*/15	*	*	*	*	run-parts /etc/periodic/15min
+0	*	*	*	*	run-parts /etc/periodic/hourly
+0	2	*	*	*	run-parts /etc/periodic/daily
+0	3	*	*	6	run-parts /etc/periodic/weekly
+0	5	1	*	*	run-parts /etc/periodic/monthly
+
+[?2004hROA-Cache-Server:~# ls -la /var/db/rpki-client/ 2>/dev/null || ls -la /var/cache/rpki-client/ 2>/dev/null
+[?2004l[?2004hROA-Cache-Server:~# find / -name 'json' -path '*/rpki*' 2>/dev/null | head -5
+[?2004lls -la /var/lib/rpki-client/ 2>/dev/null
+/usr/local/var/db/rpki-client/json
+ls -la /usr/share/rpki-client/tal/ 2>/dev/null || ls -la /etc/rpki/ 2>/dev/null || ls -la /etc/tals/ 2>/dev/null
+rpki-client -h 2>&1 | head -20
+[?2004hROA-Cache-Server:~# ls -la /var/lib/rpki-client/ 2>/dev/null
+[?2004l[?2004hROA-Cache-Server:~# ls -la /usr/share/rpki-client/tal/ 2>/dev/null || ls -la /etc/rpki/ 2>/dev/null || ls -la /etc/tals/ 2>/dev/null
+[?2004l[?2004hROA-Cache-Server:~# rpki-client -h 2>&1 | head -20
+[?2004lrpki-client: unrecognized option: h
+usage: rpki-client [-0ABcjmnoRVvx] [-b sourceaddr] [-d cachedir] [-e rsync_prog]
+                   [-H fqdn] [-P posix-seconds] [-p threads] [-S skiplist]
+                   [-s timeout] [-t tal] [outputdir]
+       rpki-client [-Vv] [-d cachedir] [-j] [-t tal] -f file ...
+[?2004hROA-Cache-Server:~# ss -tlnp
+[?2004lState  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                         
+LISTEN 0      4096      127.0.0.11:46677      0.0.0.0:*                                   
+LISTEN 0      4096               *:3323             *:*    users:(("stayrtr",pid=54,fd=6))
+LISTEN 0      4096               *:9847             *:*    users:(("stayrtr",pid=54,fd=3))
+[?2004hROA-Cache-Server:~# systemctl status stayrtr 2>/dev/null || true
+[?2004l[?2004hROA-Cache-Server:~# cat /etc/default/stayrtr 2>/dev/null || cat /etc/sysconfig/stayrtr 2>/dev/null || true
+[?2004l[?2004hROA-Cache-Server:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

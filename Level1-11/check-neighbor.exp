@@ -1,0 +1,41 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-002-8df5t@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Clear BGP to force re-establishment
+send "clear bgp ipv4 unicast 10.0.12.1\r"
+expect "#"
+sleep 3
+
+send "show bgp ipv4 unicast neighbors 10.0.12.1\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "show running-config router bgp\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# Also check RT-01 side
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show bgp ipv4 unicast neighbors 10.0.12.2\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

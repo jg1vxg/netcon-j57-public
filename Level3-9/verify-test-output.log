@@ -1,0 +1,112 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+Session ID: 1234e01606eb5694fcf32d72149617377f3f2dce869718c33299a4e2180ae8b8
+Trace ID: 5ec65af9f48364c8a5f42a17e2b9ac9e
+nc_nag-009-xb7nj@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 9
+[?2004hSV-03:~# ping 192.168.10.1 -c 30 &
+[?2004l[1] 103
+[?2004hSV-03:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#configure terminal
+RT-L-01(config)#interface Ethernet3
+RT-L-01(config-if-Et3)#shutdown
+RT-L-01(config-if-Et3)#no shutdown
+RT-L-01(config-if-Et3)#end
+RT-L-01#show port-channel dense
+
+                 Flags                                                         
+----------------------- ----------------------------- -------------------------
+ a - LACP Active         p - LACP Passive             * - static fallback      
+ F - Fallback enabled    f - Fallback configured      ^ - individual fallback  
+ U - In Use              D - Down                                              
+ + - In-Sync             - - Out-of-Sync              i - incompatible with agg
+ P - bundled in Po       s - suspended                G - Aggregable           
+ I - Individual          S - ShortTimeout             w - wait for agg         
+ C - Transmit disabled   M - Exceeds maximum weight                            
+  E - Inactive. The number of configured port channels exceeds the config limit
+
+Number of channels in use: 1
+Number of aggregators: 1
+
+   Port-Channel       Protocol    Ports     
+------------------ -------------- ----------
+   Po10(U)            LACP(a)     Et3(PSG+) 
+
+RT-L-01#show lacp interface
+State: A = Active, P = Passive; S=ShortTimeout, L=LongTimeout;
+       G = Aggregable, I = Individual; s+=InSync, s-=OutOfSync;
+       C = Collecting, X = state machine expired,
+       D = Distributing, d = default neighbor state
+             |                        Partner                            Actor 
+Port Status  | Sys-id                  Port#  State    OperKey  PortPri  Port# 
+---- --------|------------------------ ------ -------- -------- -------- ------
+Port Channel Port-Channel10:                                   
+Et3  Bundled | FFFF,aa-bb-cc-10-10-01      1  ASGs+CD   0x000f      255      3 
+
+                         |                 Actor                  
+   Port         Status   |   State         OperKey    PortPriority
+---------- --------------|------------- ------------- ------------
+Port Channel Port-Channel10:                                               
+   Et3          Bundled  |   ASGs+CD        0x000a           32768
+
+RT-L-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 9
+[?2004hSV-03:~# 
+[?2004l[?2004hSV-03:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

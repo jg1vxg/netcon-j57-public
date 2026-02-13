@@ -1,0 +1,50 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-11/revert-rt03.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "(config)#"
+
+# Revert Eth1/1 back to area 0.0.0.57
+send "interface Ethernet1/1\r"
+expect "(config-if)#"
+send "no ip router ospf 1 area 0.0.0.0\r"
+expect "(config-if)#"
+send "ip router ospf 1 area 0.0.0.57\r"
+expect "(config-if)#"
+
+# Revert Eth1/2 back to area 0.0.0.0
+send "interface Ethernet1/2\r"
+expect "(config-if)#"
+send "no ip router ospf 1 area 0.0.0.57\r"
+expect "(config-if)#"
+send "ip router ospf 1 area 0.0.0.0\r"
+expect "(config-if)#"
+
+send "end\r"
+expect "#"
+sleep 1
+
+# Wait for OSPF convergence
+sleep 10
+
+send "show ip ospf neighbor\r"
+expect "#"
+sleep 1
+
+send "show ip route ospf\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

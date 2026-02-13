@@ -1,0 +1,265 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 3da22553f2c02b2217d6e27162ed7e82c3e17d207aa4238b8d70a11e05d4629f
+Trace ID: 4b02f0b9c072aea6caefcb1478c2e6fb
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:20:53 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:24:40.192 UTC
+RP/0/RP0/CPU0:RT-01#show cef vrf NETCON ipv4 200.200.200.0/24 internal
+Wed Feb 11 06:24:41.244 UTC
+IPv4:NETCON:0xe0000001, fb-tbl-id:0, flags:[owner locked, initial converged] obj-id:[N/A][0x3088537788]:rib:200.200.200.0/24[ref:1 proto:ipv4 flags:0x5000001[owner locked, inserted, svd remote] flags2:0x30[] src:rib ver:3}] obj-id:[N/A][0x309d050b30]
+  LDI => [ref:1 pl:0x309d052098 proto:ipv4 type:ip app-type:not-set lvl:1 buckets:1 slots:1 fixup:0 flags:[owner locked, collapsed, added to pl, depth changed, pd shared] timestamp:Feb 11 06:12:47.195] obj-id:[N/A][0x3089446220]
+    slots:
+    {0,p0,s0,f:[]}={NHINFO => [0x309ca941f0]}
+      [ref:8 type:tx, linkt:link_IPv6, nh_proto:IPv6, ifh:GigabitEthernet0_0_0_1(0x18), nh:fe80::a8c1:abff:fec3:d50a, adj:0x30891f4148, nhid:0x20002, state:usable, flags:[owner locked, v4v6 shared, pd bind pending] flags2:[]][0x309ca941f0]
+    buckets:
+    {0,p0,s0}={[0x309ca941f0]}
+  PATHLIST => [ref:1 count:1 depth:2 ldi:0x3089446220 type:Shared proto:ipv4 flags:[recursive, pd shared] flags2:[] extn_flags:[] intn_flags:[orig-pd-share]  timestamp:Feb 11 06:12:47.165] obj-id:[N/A][0x309d052098]
+    0={
+      [[nh:3:3:3::3 ifh:NULLIFHNDL tbl:0xe0800000 type:ip flags:[default,summary | cross-tbl]]
+      [depth:2 flags:[recursive,resolved,ldi-preferred] resolves-via: ###
+        LEAF => IPv6:default:0xe0800000, fb-tbl-id:0, flags:[owner locked, global, default, initial converged] obj-id:[N/A][0x308832e110]:rib:3:3:3::3/128[ref:2 proto:ipv6 flags:0x1000001[owner locked, inserted] flags2:0x210[RIB pref over LSD] src:rib ver:23}] obj-id:[N/A][0x308832f4f8]
+          LDI => [ref:6 pl:0x30895f1198 proto:ipv6 type:ip app-type:not-set lvl:1 buckets:1 slots:1 fixup:0 flags:[owner locked, added to pl, depth changed] timestamp:Feb 11 06:12:37.491] obj-id:[N/A][0x3089694b98]
+            slots:
+            {0,p0,s0,f:[]}={NHINFO => [0x309ca941f0]}
+              [ref:8 type:tx, linkt:link_IPv6, nh_proto:IPv6, ifh:GigabitEthernet0_0_0_1(0x18), nh:fe80::a8c1:abff:fec3:d50a, adj:0x30891f4148, nhid:0x20002, state:usable, flags:[owner locked, v4v6 shared, pd bind pending] flags2:[]][0x309ca941f0]
+            buckets:
+            {0,p0,s0}={[0x309ca941f0]}
+          LDI_LW => [type:ip loadinfo:[0x3089694b98] flags:[counted] flags2:[] timestamp:Feb 11 06:12:37.491] obj-id:[N/A][0x3089758a18]
+          PATHLIST => [ref:5 count:1 depth:1 ldi:0x3089694b98 type:Shared proto:ipv6 flags:[] flags2:[] extn_flags:[] intn_flags:[]  timestamp:Feb 11 06:12:37.491] obj-id:[N/A][0x30895f1198]
+            0={
+              [[nh:fe80::a8c1:abff:fec3:d50a ifh:GigabitEthernet0_0_0_1(0x18) tbl:0xe0800000 type:ip nhid:0x20002 flags:[none]]
+              [depth:1 flags:[resolved,ldi-preferred] resolves-via: ###
+                NHINFO => [ref:8 type:tx, linkt:link_IPv6, nh_proto:IPv6, ifh:GigabitEthernet0_0_0_1(0x18), nh:fe80::a8c1:abff:fec3:d50a, adj:0x30891f4148, nhid:0x20002, state:usable, flags:[owner locked, v4v6 shared, pd bind pending] flags2:[]] obj-id:[N/A][0x309ca941f0]
+                  IDB => [ref:1 ifh:GigabitEthernet0_0_0_1(0x18) type:15/GigabitEthernet parent-type:0/none, state:usable flags:[owner locked,proto-stats,cpuless-inserted,intf-repl] flags2:[modify] ]
+                  IPv6:[ref:4 IPv6:default obj-id:[N/A][0x308832e110] NH:3 MTU:1500 state:usable flags:[protocol is enabled,forwarding is enabled,ip-addr-is-set,EA is producer] flags2:[] local-cef:[ 0x308832fd28] ] obj-id:[N/A][0x3088fc2350]
+                  NH-TRKR-SHARE-V6-NH => [ref:1 nh:0x309ca941f0 parent:(nil)] obj-id:[N/A][0x309d0f7110] ###]}
+            PL-TRKR-SHARE-V6-NH => [ref:1 count:1 pl:0x30895f1198] obj-id:[N/A][0x309d12f098] parents:[[ref:0 index:0 pl_trkr:0x309d12f098, NH-TRKR-SHARE-V6-NH parent:0x309d0f7110] obj-id:[N/A][0x3088617110]]
+          DEP-HDR-EXT => [dep-hdr-arrary size:1 HDRs:{[PL:1]}]
+          LEAF-TRKR-SHARE-V6-NH => [ref:1 leaf:0x308832f4f8, PL-TRKR-SHARE-V6-NH parent:0x309d12f098] obj-id:[N/A][0x309d0f7098] ###]}
+    PL-TRKR-SHARE-V6-NH => [ref:0 count:1 pl:0x309d052098] obj-id:[N/A][0x308887cc78] parents:[[ref:0 index:0 pl_trkr:0x308887cc78, LEAF-TRKR-SHARE-V6-NH parent:0x309d0f7098] obj-id:[N/A][0x3088617188]]
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 encapsulation
+                                              ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-01#show cef vrf NETCON ipv4 200.200.200.0 255.255.255.0
+Wed Feb 11 06:24:45.310 UTC
+200.200.200.0/24, version 3, internal 0x5000001 0x30 (ptr 0x9d050b30) [1], 0x0 (0x0), 0x0 (0x0)
+ Updated Feb 11 06:12:47.165 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 24, traffic index 0, precedence n/a, priority 3
+  gateway array (0x9d052098) reference count 1, flags 0x2010, source rib (7), 0 backups
+                [1 type 3 flags 0x48501 (0x89446220) ext 0x0 (0x0) (collapsed)]
+  LW-LDI[type=0, refc=0, ptr=0x0, sh-ldi=0x0]
+  gateway array update type-time 1 Feb 11 06:12:47.165
+ LDI Update time Feb 11 06:12:47.195
+   via 3:3:3::3/128, 2 dependencies, recursive [flags 0x6000]
+    path-idx 0 NHID 0x0 [0x8832f4f8 0x0]
+    next hop VRF - 'default', table - 0xe0800000
+    next hop 3:3:3::3/128 via 3:3:3::3/128
+
+    Load distribution: 0 (refcount 1)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fec3:d50a
+RP/0/RP0/CPU0:RT-01#show route vrf NETCON 200.200.200.0/24 detail
+Wed Feb 11 06:24:46.317 UTC
+
+Routing entry for 200.200.200.0/24
+  Known via "bgp 65100", distance 200, metric 0, type internal
+  Installed Feb 11 06:12:47.162 for 00:11:59
+  Routing Descriptor Blocks
+    3:3:3::3, from 3:3:3::3
+      Nexthop in Vrf: "default", Table: "default", IPv6 Unicast, Table Id: 0xe0800000
+      Route metric is 0, Wt is 1
+      Label: None
+      Tunnel ID: None
+      Binding Label: None
+      Extended communities count: 0
+      Source RD attributes: 0x0000:65100:57
+      NHID: 0x0 (Ref: 0)
+  Route version is 0x1 (1)
+  No local label
+  IP Precedence: Not Set
+  QoS Group ID: Not Set
+  Flow-tag: Not Set
+  Fwd-class: Not Set
+  Route Priority: RIB_PRIORITY_RECURSIVE (12) SVD Type RIB_SVD_TYPE_REMOTE
+  Download Priority 3, Download Version 3
+  No advertising protos. 
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6
+% Incomplete command.
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast rd 65100:57
+Wed Feb 11 06:24:48.316 UTC
+BGP router identifier 1.1.1.1, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 8
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65100:57 (default for vrf NETCON)
+Route Distinguisher Version: 8
+*> 100.100.100.0/24   0.0.0.0                  0         32768 i
+*>i200.200.200.0/24   3:3:3::3                 0    100      0 i
+
+Processed 2 prefixes, 2 paths
+RP/0/RP0/CPU0:RT-01#show running-config segment-routing
+Wed Feb 11 06:24:49.316 UTC
+segment-routing
+ srv6
+  encapsulation
+   source-address 1:1:1::1
+  !
+  locators
+   locator J57
+    micro-segment behavior unode psp-usd
+    prefix 1:1:1::/48
+   !
+  !
+ !
+!
+
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 locator J57 sid detail
+                                                                ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-01#show cef ipv6 3:3:3:e001:: detail
+Wed Feb 11 06:24:52.308 UTC
+3:3:3::/48, version 26, internal 0x1000001 0x220 (ptr 0x8832f258) [1], 0x400 (0x89758ad8), 0x0 (0x0)
+ Updated Feb 11 06:12:37.491 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 48, traffic index 0, precedence n/a, priority 2
+  gateway array (0x895f1198) reference count 5, flags 0x0, source rib (7), 0 backups
+                [6 type 3 flags 0x8401 (0x89694b98) ext 0x0 (0x0)]
+  LW-LDI[type=3, refc=1, ptr=0x89758ad8, sh-ldi=0x89694b98]
+  gateway array update type-time 1 Feb 11 06:12:37.491
+ LDI Update time Feb 11 06:12:37.491
+ LW-LDI-TS Feb 11 06:12:37.491
+ Accounting: Disabled
+   via fe80::a8c1:abff:fec3:d50a/128, GigabitEthernet0/0/0/1, 8 dependencies, weight 0, class 0 [flags 0x0]
+    path-idx 0 NHID 0x20002 [0x9ca941f0 0x0]
+    next hop fe80::a8c1:abff:fec3:d50a/128
+    local adjacency
+
+    Load distribution: 0 (refcount 6)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fec3:d50a
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+Last login: Wed Feb 11 06:20:05 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-03#terminal length 0
+Wed Feb 11 06:24:57.023 UTC
+RP/0/RP0/CPU0:RT-03#show segment-routing srv6 encapsulation
+                                              ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-03#show cef vrf NETCON ipv4 100.100.100.0/24 internal
+Wed Feb 11 06:24:59.095 UTC
+IPv4:NETCON:0xe0000001, fb-tbl-id:0, flags:[owner locked, initial converged] obj-id:[N/A][0x308852f788]:rib:100.100.100.0/24[ref:1 proto:ipv4 flags:0x5000001[owner locked, inserted, svd remote] flags2:0x30[] src:rib ver:3}] obj-id:[N/A][0x309d098c60]
+  LDI => [ref:1 pl:0x309d09a098 proto:ipv4 type:ip app-type:not-set lvl:1 buckets:1 slots:1 fixup:0 flags:[owner locked, collapsed, added to pl, depth changed, pd shared] timestamp:Feb 11 06:12:47.181] obj-id:[N/A][0x30894461c8]
+    slots:
+    {0,p0,s0,f:[]}={NHINFO => [0x309ca94148]}
+      [ref:8 type:tx, linkt:link_IPv6, nh_proto:IPv6, ifh:GigabitEthernet0_0_0_1(0x10), nh:fe80::a8c1:abff:fe8a:c301, adj:0x30891b2018, nhid:0x20002, state:usable, flags:[owner locked, v4v6 shared, pd bind pending] flags2:[]][0x309ca94148]
+    buckets:
+    {0,p0,s0}={[0x309ca94148]}
+  PATHLIST => [ref:1 count:1 depth:2 ldi:0x30894461c8 type:Shared proto:ipv4 flags:[recursive, pd shared] flags2:[] extn_flags:[] intn_flags:[orig-pd-share]  timestamp:Feb 11 06:12:47.164] obj-id:[N/A][0x309d09a098]
+    0={
+      [[nh:1:1:1::1 ifh:NULLIFHNDL tbl:0xe0800000 type:ip flags:[default,summary | cross-tbl]]
+      [depth:2 flags:[recursive,resolved,ldi-preferred] resolves-via: ###
+        LEAF => IPv6:default:0xe0800000, fb-tbl-id:0, flags:[owner locked, global, default, initial converged] obj-id:[N/A][0x3088326110]:rib:1:1:1::1/128[ref:2 proto:ipv6 flags:0x1000001[owner locked, inserted] flags2:0x210[RIB pref over LSD] src:rib ver:25}] obj-id:[N/A][0x3088327338]
+          LDI => [ref:6 pl:0x30895f1098 proto:ipv6 type:ip app-type:not-set lvl:1 buckets:1 slots:1 fixup:0 flags:[owner locked, added to pl, depth changed] timestamp:Feb 11 05:16:52.804] obj-id:[N/A][0x3089694b40]
+            slots:
+            {0,p0,s0,f:[]}={NHINFO => [0x309ca94148]}
+              [ref:8 type:tx, linkt:link_IPv6, nh_proto:IPv6, ifh:GigabitEthernet0_0_0_1(0x10), nh:fe80::a8c1:abff:fe8a:c301, adj:0x30891b2018, nhid:0x20002, state:usable, flags:[owner locked, v4v6 shared, pd bind pending] flags2:[]][0x309ca94148]
+            buckets:
+            {0,p0,s0}={[0x309ca94148]}
+          LDI_LW => [type:ip loadinfo:[0x3089694b40] flags:[counted] flags2:[] timestamp:Feb 11 06:12:37.491] obj-id:[N/A][0x3089758a98]
+          PATHLIST => [ref:5 count:1 depth:1 ldi:0x3089694b40 type:Shared proto:ipv6 flags:[] flags2:[] extn_flags:[] intn_flags:[]  timestamp:Feb 11 05:16:52.803] obj-id:[N/A][0x30895f1098]
+            0={
+              [[nh:fe80::a8c1:abff:fe8a:c301 ifh:GigabitEthernet0_0_0_1(0x10) tbl:0xe0800000 type:ip nhid:0x20002 flags:[none]]
+              [depth:1 flags:[resolved,ldi-preferred] resolves-via: ###
+                NHINFO => [ref:8 type:tx, linkt:link_IPv6, nh_proto:IPv6, ifh:GigabitEthernet0_0_0_1(0x10), nh:fe80::a8c1:abff:fe8a:c301, adj:0x30891b2018, nhid:0x20002, state:usable, flags:[owner locked, v4v6 shared, pd bind pending] flags2:[]] obj-id:[N/A][0x309ca94148]
+                  IDB => [ref:1 ifh:GigabitEthernet0_0_0_1(0x10) type:15/GigabitEthernet parent-type:0/none, state:usable flags:[owner locked,proto-stats,cpuless-inserted,intf-repl] flags2:[modify] ]
+                  IPv6:[ref:4 IPv6:default obj-id:[N/A][0x3088326110] NH:3 MTU:1500 state:usable flags:[protocol is enabled,forwarding is enabled,ip-addr-is-set,EA is producer] flags2:[] local-cef:[ 0x3088327d28] ] obj-id:[N/A][0x3088fba350]
+                  NH-TRKR-SHARE-V6-NH => [ref:1 nh:0x309ca94148 parent:(nil)] obj-id:[N/A][0x309d13f110] ###]}
+            PL-TRKR-SHARE-V6-NH => [ref:1 count:1 pl:0x30895f1098] obj-id:[N/A][0x309d177098] parents:[[ref:0 index:0 pl_trkr:0x309d177098, NH-TRKR-SHARE-V6-NH parent:0x309d13f110] obj-id:[N/A][0x308860f110]]
+          DEP-HDR-EXT => [dep-hdr-arrary size:1 HDRs:{[PL:1]}]
+          LEAF-TRKR-SHARE-V6-NH => [ref:1 leaf:0x3088327338, PL-TRKR-SHARE-V6-NH parent:0x309d177098] obj-id:[N/A][0x309d13f098] ###]}
+    PL-TRKR-SHARE-V6-NH => [ref:0 count:1 pl:0x309d09a098] obj-id:[N/A][0x3088874c78] parents:[[ref:0 index:0 pl_trkr:0x3088874c78, LEAF-TRKR-SHARE-V6-NH parent:0x309d13f098] obj-id:[N/A][0x308860f188]]
+RP/0/RP0/CPU0:RT-03#show route vrf NETCON 100.100.100.0/24 detail
+Wed Feb 11 06:25:02.153 UTC
+
+Routing entry for 100.100.100.0/24
+  Known via "bgp 65100", distance 200, metric 0, type internal
+  Installed Feb 11 06:12:47.161 for 00:12:15
+  Routing Descriptor Blocks
+    1:1:1::1, from 1:1:1::1
+      Nexthop in Vrf: "default", Table: "default", IPv6 Unicast, Table Id: 0xe0800000
+      Route metric is 0, Wt is 1
+      Label: None
+      Tunnel ID: None
+      Binding Label: None
+      Extended communities count: 0
+      Source RD attributes: 0x0000:65100:57
+      NHID: 0x0 (Ref: 0)
+  Route version is 0x1 (1)
+  No local label
+  IP Precedence: Not Set
+  QoS Group ID: Not Set
+  Flow-tag: Not Set
+  Fwd-class: Not Set
+  Route Priority: RIB_PRIORITY_RECURSIVE (12) SVD Type RIB_SVD_TYPE_REMOTE
+  Download Priority 3, Download Version 3
+  No advertising protos. 
+RP/0/RP0/CPU0:RT-03#show segment-routing srv6 locator J57 sid detail
+                                                                ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-03#ping vrf NETCON 100.100.100.1 source 200.200.200.254 count 3
+Wed Feb 11 06:25:05.151 UTC
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 100.100.100.1 timeout is 2 seconds:
+...
+Success rate is 0 percent (0/3)
+RP/0/RP0/CPU0:RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,26 @@
+Session ID: a3e15c66e47570259cf0a6df2f4b43c11c329e29287f7bf4c294934a6d2b1a51
+Trace ID: 2af43f0dffe0ac7af15376ad76f0caa5
+1
+bash
+sr_cli -o 'environment cli-engine type basic' -c 'info network-instance default protocols bgp'
+sr_cli -o 'environment cli-engine type basic' -c 'show network-instance default protocols bgp neighbor'
+sr_cli -o 'environment cli-engine type basic' -c 'info routing-policy'
+sr_cli -o 'environment cli-engine type basic' -c 'info interface ethernet-1/1'
+exit
+quit
+0
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: bash
+sr_cli -o 'environment cli-engine type basic' -c 'info network-instance default protocols bgp'
+sr_cli -o 'environment cli-engine type basic' -c 'show network-instance default protocols bgp neighbor'
+sr_cli -o 'environment cli-engine type basic' -c 'info routing-policy'
+sr_cli -o 'environment cli-engine type basic' -c 'info interface ethernet-1/1'
+exit
+quit
+0
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.

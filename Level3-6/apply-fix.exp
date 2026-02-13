@@ -1,0 +1,237 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+expect "Your select:"
+
+# === Step 1: RT01 - Add iptables rule for DoT (TCP 853) ===
+send "3\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+# Add TCP 853 (DoT) rule in FORWARD chain before the DROP default policy
+# Insert after the existing UDP 53 rule (position 3)
+send "sudo iptables -I FORWARD 3 -i ens2 -s 192.168.1.0/24 -p tcp --dport 853 -j ACCEPT\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Verify the rules
+send "sudo iptables -L FORWARD -n -v --line-numbers\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Step 2: DNS01 - Configure Unbound for DoT ===
+send "2\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+# Backup current config
+send "cp /etc/unbound/unbound.conf /etc/unbound/unbound.conf.bak\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Write new config with DoT enabled
+send "cat > /etc/unbound/unbound.conf << 'CONFEOF'\r"
+expect ">"
+send "# Unbound configuration for internal DNS resolver\r"
+expect ">"
+send "# Using DNS over TLS (DoT) to reduce NAPT sessions\r"
+expect ">"
+send "\r"
+expect ">"
+send "server:\r"
+expect ">"
+send "    interface: 0.0.0.0\r"
+expect ">"
+send "    port: 53\r"
+expect ">"
+send "    access-control: 192.168.1.0/24 allow\r"
+expect ">"
+send "    access-control: 127.0.0.0/8 allow\r"
+expect ">"
+send "\r"
+expect ">"
+send "    # Disable default local zone for .test TLD (RFC 6761)\r"
+expect ">"
+send "    # Required to forward *.load.test queries to external DNS\r"
+expect ">"
+send "    local-zone: \"test.\" nodefault\r"
+expect ">"
+send "\r"
+expect ">"
+send "    # Logging for troubleshooting\r"
+expect ">"
+send "    verbosity: 1\r"
+expect ">"
+send "    log-queries: yes\r"
+expect ">"
+send "    log-replies: yes\r"
+expect ">"
+send "    log-servfail: yes\r"
+expect ">"
+send "\r"
+expect ">"
+send "    # Performance settings\r"
+expect ">"
+send "    num-threads: 2\r"
+expect ">"
+send "    msg-cache-size: 16m\r"
+expect ">"
+send "    rrset-cache-size: 32m\r"
+expect ">"
+send "\r"
+expect ">"
+send "    # Cache settings\r"
+expect ">"
+send "    cache-min-ttl: 60\r"
+expect ">"
+send "    cache-max-ttl: 86400\r"
+expect ">"
+send "\r"
+expect ">"
+send "    # Security settings\r"
+expect ">"
+send "    hide-identity: yes\r"
+expect ">"
+send "    hide-version: yes\r"
+expect ">"
+send "\r"
+expect ">"
+send "    # TLS certificate for DoT verification\r"
+expect ">"
+send "    tls-cert-bundle: /etc/unbound/certs/ca.pem\r"
+expect ">"
+send "\r"
+expect ">"
+send "# Forward all queries to external DNS server via DoT (TLS port 853)\r"
+expect ">"
+send "# Using a single TLS connection instead of many UDP sessions\r"
+expect ">"
+send "forward-zone:\r"
+expect ">"
+send "    name: \".\"\r"
+expect ">"
+send "    forward-tls-upstream: yes\r"
+expect ">"
+send "    forward-addr: 203.0.113.53@853#external-dns.example.com\r"
+expect ">"
+send "CONFEOF\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Verify config
+send "cat /etc/unbound/unbound.conf\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check config syntax
+send "unbound-checkconf /etc/unbound/unbound.conf 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Restart unbound
+send "kill -HUP \$(pgrep unbound) 2>/dev/null; sleep 1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 2
+
+# Actually, we need to fully restart unbound for config reload
+send "unbound-control reload 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 2
+
+# Verify unbound is running
+send "ps aux | grep unbound\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Quick test DNS
+send "dig @127.0.0.1 example.com +short 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+
+send "exit\r"
+expect "Your select:"
+
+# === Step 3: Test from client ===
+send "1\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+# Quick test first
+send "dig @192.168.1.53 example.com +short\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+
+# Run dns-test
+send "dns-test\r"
+expect {
+    timeout { }
+    "\\$" { }
+    "#" { }
+}
+sleep 20
+
+send "\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

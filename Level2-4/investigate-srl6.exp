@@ -1,0 +1,72 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/investigate-srl6.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# RT-01
+send "1\r"
+sleep 8
+
+# Enter bash from SR Linux CLI
+send "bash\r"
+sleep 3
+
+# Write all output to files, then cat them
+send "sr_cli -ec 'info network-instance default protocols bgp' > /tmp/rt01-bgp.txt 2>&1\r"
+sleep 5
+send "sr_cli -ec 'show network-instance default protocols bgp neighbor' > /tmp/rt01-neighbor.txt 2>&1\r"
+sleep 5
+send "sr_cli -ec 'info routing-policy' > /tmp/rt01-policy.txt 2>&1\r"
+sleep 5
+send "sr_cli -ec 'info interface ethernet-1/1' > /tmp/rt01-iface.txt 2>&1\r"
+sleep 3
+
+# Now read the files
+send "echo RT01-BGP-START && cat /tmp/rt01-bgp.txt && echo RT01-BGP-END\r"
+sleep 3
+send "echo RT01-NEIGHBOR-START && cat /tmp/rt01-neighbor.txt && echo RT01-NEIGHBOR-END\r"
+sleep 3
+send "echo RT01-POLICY-START && cat /tmp/rt01-policy.txt && echo RT01-POLICY-END\r"
+sleep 3
+send "echo RT01-IFACE-START && cat /tmp/rt01-iface.txt && echo RT01-IFACE-END\r"
+sleep 3
+
+send "exit\r"
+sleep 2
+send "quit\r"
+sleep 5
+
+# RT-02
+send "2\r"
+sleep 8
+
+send "bash\r"
+sleep 3
+
+send "sr_cli -ec 'info network-instance default protocols bgp' > /tmp/rt02-bgp.txt 2>&1\r"
+sleep 5
+send "sr_cli -ec 'show network-instance default protocols bgp neighbor' > /tmp/rt02-neighbor.txt 2>&1\r"
+sleep 5
+send "sr_cli -ec 'info routing-policy' > /tmp/rt02-policy.txt 2>&1\r"
+sleep 5
+send "sr_cli -ec 'info interface ethernet-1/1' > /tmp/rt02-iface.txt 2>&1\r"
+sleep 3
+
+send "echo RT02-BGP-START && cat /tmp/rt02-bgp.txt && echo RT02-BGP-END\r"
+sleep 3
+send "echo RT02-NEIGHBOR-START && cat /tmp/rt02-neighbor.txt && echo RT02-NEIGHBOR-END\r"
+sleep 3
+send "echo RT02-POLICY-START && cat /tmp/rt02-policy.txt && echo RT02-POLICY-END\r"
+sleep 3
+send "echo RT02-IFACE-START && cat /tmp/rt02-iface.txt && echo RT02-IFACE-END\r"
+sleep 3
+
+send "exit\r"
+sleep 2
+send "quit\r"
+sleep 3
+send "0\r"
+expect eof

@@ -1,0 +1,133 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-006-nt48s"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-8/fix-output.txt
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+
+# === Fix RT-01: Remove static route to fix origin code ===
+puts "\n\n====== Fixing RT-01 ======\n"
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+
+# Remove the static route that causes origin ?
+send "configure terminal\r"
+expect "(config)#"
+send "no ip route 192.168.10.0/24 10.10.0.6\r"
+expect "(config)#"
+send "end\r"
+expect "#"
+sleep 1
+
+# Verify BGP table
+send "show ip bgp\r"
+expect "#"
+
+# Clear BGP to force re-advertisement
+send "clear ip bgp * soft\r"
+expect "#"
+sleep 3
+
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp neighbors 10.255.14.2 advertised-routes\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# === Check RT-04 ===
+puts "\n\n====== Checking RT-04 ======\n"
+send "4\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "clear ip bgp * soft\r"
+expect "#"
+sleep 3
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp 192.168.10.0/24\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# === Check RT-06 ===
+puts "\n\n====== Checking RT-06 ======\n"
+send "6\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" {}
+}
+sleep 1
+send "terminal length 0\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp 192.168.10.0/24\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# === Traceroute from SV-02 to SV-01 ===
+puts "\n\n====== Traceroute SV-02 -> SV-01 ======\n"
+send "8\r"
+expect {
+    ">" {}
+    "#" {}
+    "$" {}
+}
+sleep 1
+send "traceroute 192.168.10.1\r"
+expect {
+    "#" {}
+    "$" {}
+    ">" {}
+}
+sleep 5
+
+send "exit\r"
+expect "Your select:"
+
+# === Traceroute from SV-01 to SV-04/SV-02 ===
+puts "\n\n====== Traceroute SV-01 -> SV-02 ======\n"
+send "7\r"
+expect {
+    ">" {}
+    "#" {}
+    "$" {}
+}
+sleep 1
+send "traceroute 192.168.20.1\r"
+expect {
+    "#" {}
+    "$" {}
+    ">" {}
+}
+sleep 5
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

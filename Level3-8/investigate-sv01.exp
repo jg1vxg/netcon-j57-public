@@ -1,0 +1,59 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-8/investigate-sv01.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect {
+    "\\$" {}
+    "#" {}
+    ">" {}
+}
+sleep 1
+
+send "ip route\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+sleep 1
+
+send "ip addr\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+sleep 1
+
+send "ping -c 3 192.168.20.200\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+sleep 5
+
+send "traceroute -n -w 2 192.168.20.200\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+sleep 15
+
+send "ping -c 3 10.0.12.2\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+sleep 5
+
+send "ping -c 3 10.0.23.2\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+sleep 5
+
+puts "\n=== SV-01 INVESTIGATION DONE ==="

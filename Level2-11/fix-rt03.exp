@@ -1,0 +1,66 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-11/fix-rt03.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# First, check what's currently configured
+send "show running-config | section interface\r"
+expect "#"
+sleep 1
+
+# Enter config mode
+send "configure terminal\r"
+expect "(config)#"
+
+# Change Eth1/1 from area 0.0.0.57 to area 0.0.0.0
+send "interface Ethernet1/1\r"
+expect "(config-if)#"
+send "no ip router ospf 1 area 0.0.0.57\r"
+expect "(config-if)#"
+send "ip router ospf 1 area 0.0.0.0\r"
+expect "(config-if)#"
+
+# Change Eth1/2 from area 0.0.0.0 to area 0.0.0.57
+send "interface Ethernet1/2\r"
+expect "(config-if)#"
+send "no ip router ospf 1 area 0.0.0.0\r"
+expect "(config-if)#"
+send "ip router ospf 1 area 0.0.0.57\r"
+expect "(config-if)#"
+
+send "end\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show ip ospf interface brief\r"
+expect "#"
+sleep 1
+
+send "show ip ospf neighbor\r"
+expect "#"
+sleep 1
+
+# Wait for OSPF convergence
+sleep 5
+
+send "show ip route ospf\r"
+expect "#"
+sleep 1
+
+send "show ip ospf database external\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

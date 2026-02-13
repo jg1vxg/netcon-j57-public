@@ -1,0 +1,90 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-4/investigate-roa-cache2.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client cache json file
+send "ls -la /usr/local/var/db/rpki-client/\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "cat /usr/local/var/db/rpki-client/json 2>/dev/null | head -50\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check if json file is empty or has data
+send "wc -l /usr/local/var/db/rpki-client/json 2>/dev/null\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check stayrtr logs
+send "cat /var/log/stayrtr.log 2>/dev/null | tail -30\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client TAL files
+send "find / -name '*.tal' 2>/dev/null | head -20\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client cache dir
+send "ls -la /usr/local/var/cache/rpki-client/ 2>/dev/null\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check the cache directory rpki-client uses
+send "rpki-client -n 2>&1 | head -5\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check IP config
+send "ip addr show\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check connectivity to internet (rpki RRDP)
+send "ping -c 2 8.8.8.8 2>&1\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

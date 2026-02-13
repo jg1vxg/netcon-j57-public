@@ -1,0 +1,17 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 2b4a293499e2158467506c6a5feb9478fb469a46a898995181b431482a1b9419
+Trace ID: 7930099d8726b71af644e6715df9ff9d
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,78 @@
+#!/usr/bin/expect -f
+set timeout 20
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-002-gz7v4"
+set ssh_pass "P@ssw0rd"
+
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+# Configure RT-02 maintenance BGP profile
+send "2\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# First ensure we're not in maintenance
+send "servicein\r"
+sleep 2
+expect "#"
+
+# Configure the maintenance BGP profile with proper route-map for outbound
+send "configure terminal\r"
+expect "#"
+
+# Create route-map for maintenance outbound - increase MED significantly
+send "route-map MAINT_OUT permit 10\r"
+expect "#"
+send "set metric 4294967295\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Configure maintenance profile for BGP
+send "maintenance\r"
+expect "#"
+send "profile bgp MAINT_BGP\r"
+expect "#"
+send "initiator route-map-inout MAINT_OUT\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Assign the BGP profile to the System unit
+send "unit System\r"
+expect "#"
+send "group bgp AllBgpNeighborVrf-default\r"
+expect "#"
+send "profile bgp MAINT_BGP\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "end\r"
+expect "#"
+
+puts "\n===== RT-02 SHOW RUNNING-CONFIG SECTION MAINTENANCE ====="
+send "show running-config section maintenance\r"
+expect "#"
+
+puts "\n===== RT-02 SHOW RUNNING-CONFIG ====="
+send "show running-config\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,99 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-12/investigate.log
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# First let's see the menu
+sleep 1
+
+# Send empty line to see the menu again
+send "\r"
+expect "Your select:"
+sleep 1
+
+# Try node 1 first (likely AUTH or similar)
+send "1\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "hostname\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "whoami\r"
+expect -re {\$|#|>}
+sleep 1
+
+# Check what OS/distro
+send "cat /etc/os-release 2>/dev/null || uname -a\r"
+expect -re {\$|#|>}
+sleep 1
+
+# Exit back to menu
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Try node 2
+send "2\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "hostname\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "whoami\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Try node 3
+send "3\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "hostname\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Try node 4
+send "4\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "hostname\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Try node 5
+send "5\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "hostname\r"
+expect -re {\$|#|>}
+sleep 1
+
+send "exit\r"
+expect {
+    "Your select:" { send "0\r" }
+    timeout { }
+}
+expect eof

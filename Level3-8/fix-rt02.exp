@@ -1,0 +1,62 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-8/fix-rt02.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect "#"
+sleep 1
+
+# IOS XR: configure terminal
+send "configure terminal\r"
+expect "(config)#"
+sleep 1
+
+# Add virtual-link to RT-01 (1.1.1.1) through area 12
+send "router ospf 57\r"
+expect "(config-ospf)#"
+sleep 1
+
+send "area 12\r"
+expect "(config-ospf-ar)#"
+sleep 1
+
+send "virtual-link 1.1.1.1\r"
+expect "(config-ospf-ar-vl)#"
+sleep 1
+
+send "exit\r"
+expect "(config-ospf-ar)#"
+
+send "exit\r"
+expect "(config-ospf)#"
+
+send "exit\r"
+expect "(config)#"
+
+# Commit the configuration
+send "commit\r"
+expect {
+    "(config)#" {}
+    "error" { puts "COMMIT ERROR"; }
+    "failed" { puts "COMMIT FAILED"; }
+}
+sleep 2
+
+send "end\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show ip ospf virtual-links\r"
+expect "#"
+sleep 2
+
+send "show ip route\r"
+expect "#"
+sleep 2
+
+puts "\n=== FIX RT-02 DONE ==="

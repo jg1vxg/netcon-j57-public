@@ -1,0 +1,115 @@
+#!/usr/bin/expect -f
+set timeout 15
+set ssh_info [exec cat /tmp/ssh-info-9488b7e4-6196-4f4c-8cbf-216800898f1b.txt]
+regexp {"user":\s*"([^"]+)"} $ssh_info -> user
+regexp {"host":\s*"([^"]+)"} $ssh_info -> host
+regexp {"port":\s*"([^"]+)"} $ssh_info -> port
+regexp {"password":\s*"([^"]+)"} $ssh_info -> password
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$password\r"
+expect "Your select:"
+sleep 1
+
+# ==== Fix RT-02: redistribute BGP into OSPF ====
+puts "\n\n===== FIXING RT-02 ====="
+send "2\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "enable\r"
+expect { "Password:" { send "\r" } "#" {} }
+sleep 1
+send "configure terminal\r"
+expect "(config)#"
+sleep 1
+# Undo the Gi4 cost change - set it back to default
+send "interface GigabitEthernet4\r"
+expect "(config-if)#"
+sleep 1
+send "no ip ospf cost\r"
+expect "(config-if)#"
+sleep 1
+send "exit\r"
+expect "(config)#"
+sleep 1
+# Redistribute BGP into OSPF with metric-type 1 and a low metric
+send "router ospf 57\r"
+expect "(config-router)#"
+sleep 1
+send "redistribute bgp 65002 subnets metric 1 metric-type 1\r"
+expect "(config-router)#"
+sleep 1
+send "end\r"
+expect "#"
+sleep 1
+send "show ip route ospf\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ==== Fix RT-03: increase OSPF cost on Gi4 (toward RT-04) ====
+puts "\n\n===== FIXING RT-03 ====="
+send "3\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "enable\r"
+expect { "Password:" { send "\r" } "#" {} }
+sleep 1
+send "configure terminal\r"
+expect "(config)#"
+sleep 1
+# Increase cost on Gi4 (toward RT-04) so RT-04 prefers to route via RT-02
+send "interface GigabitEthernet4\r"
+expect "(config-if)#"
+sleep 1
+send "ip ospf cost 100\r"
+expect "(config-if)#"
+sleep 1
+send "end\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Wait for OSPF convergence
+sleep 5
+
+# ==== Check RT-04 routing ====
+puts "\n\n===== VERIFY RT-04 ====="
+send "4\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "terminal length 0\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip route 192.168.10.0\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip route\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ==== Test ping from SV-01 ====
+puts "\n\n===== PING TEST ====="
+send "5\r"
+expect { "\\$" {} "#" {} ">" {} }
+sleep 1
+send "ping -c 5 192.168.20.200\r"
+expect { "\\$" {} "#" {} ">" {} }
+sleep 10
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

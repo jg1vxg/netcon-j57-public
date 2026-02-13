@@ -1,0 +1,68 @@
+#!/usr/bin/expect -f
+set timeout 20
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-002-gz7v4"
+set ssh_pass "P@ssw0rd"
+
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+send "2\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+send "servicein\r"
+sleep 3
+expect "#"
+
+send "configure terminal\r"
+expect "(config)#"
+send "maintenance\r"
+expect "(config-maintenance)#"
+send "unit System\r"
+expect "(config-builtin-unit-System)#"
+send "group bgp AllBgpNeighborVrf-default\r"
+expect "AllBgpNeighborVrf-default)#"
+
+# Now try 'maintenance profile bgp MAINT_BGP' as complete command
+send "maintenance profile bgp MAINT_BGP\r"
+expect {
+    "Invalid" {
+        puts "\nFAILED: maintenance profile bgp MAINT_BGP not valid"
+        expect "#"
+    }
+    "AllBgpNeighborVrf-default)#" {
+        puts "\nSUCCESS: profile assigned"
+    }
+    "#" {}
+}
+
+send "show running-config section maintenance\r"
+expect "#"
+
+send "end\r"
+expect "#"
+
+puts "\n===== FULL RUNNING-CONFIG SECTION MAINTENANCE ====="
+send "show running-config section maintenance\r"
+expect "#"
+
+puts "\n===== FULL RUNNING-CONFIG ALL SECTION MAINTENANCE ====="
+send "show running-config all section maintenance\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

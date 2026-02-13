@@ -1,0 +1,57 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Check RT-01 validation session
+send "2\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+send "set cli screen-length 0\r"
+expect ">"
+sleep 1
+send "show validation session\r"
+expect ">"
+sleep 1
+send "show route 192.168.20.0/24\r"
+expect ">"
+sleep 1
+send "show route 192.168.30.0/24\r"
+expect ">"
+sleep 1
+send "show route validation-state invalid\r"
+expect ">"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check SV-01 ping
+send "6\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 1
+send "ping -c 3 192.168.20.1\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 3
+send "ping -c 3 192.168.30.1\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 3
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

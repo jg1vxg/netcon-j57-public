@@ -1,0 +1,86 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_kaz-011-l8pgv"
+set pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# Select RT-01 (option 1)
+send "1\r"
+expect "#"
+sleep 1
+
+# Enter config mode
+send "configure terminal\r"
+expect "(config)#"
+sleep 1
+
+# Fix the policy-map - change exceed-action from transmit to drop
+send "policy-map PM-UDP-1M\r"
+expect "(config-pmap)#"
+sleep 1
+
+send "class CM-UDP\r"
+expect "(config-pmap-c)#"
+sleep 1
+
+# Remove old police and add new one with drop
+send "no police 1000000 125000 conform-action transmit exceed-action transmit\r"
+expect "(config-pmap-c)#"
+sleep 1
+
+send "police 1000000 125000 conform-action transmit exceed-action drop\r"
+expect "(config-pmap-c)#"
+sleep 1
+
+send "end\r"
+expect "#"
+sleep 1
+
+# Verify the fix
+send "show policy-map\r"
+expect "#"
+sleep 1
+
+send "show policy-map interface GigabitEthernet3\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Now test with iperf on SV-01
+send "2\r"
+expect {
+    "password:" { send "user\r"; exp_continue }
+    "Password:" { send "user\r"; exp_continue }
+    "#" {}
+    "\\$" {}
+    ">" {}
+}
+sleep 1
+
+send "iperf -c 192.168.20.200 -u -b 5M -t 10 -i 1\r"
+expect {
+    "Server Report" { sleep 2 }
+    timeout { sleep 5 }
+}
+expect {
+    "\\$" {}
+    "#" {}
+    ">" {}
+    timeout {}
+}
+sleep 2
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

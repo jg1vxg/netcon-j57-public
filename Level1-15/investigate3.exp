@@ -1,0 +1,44 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_snd-003-67xfx@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+# Connect to RT-01 to check SNMP config
+send "1\r"
+expect ">"
+send "enable\r"
+expect {
+    "Password:" { send "\r"; expect "#" }
+    "#" {}
+}
+send "show running-config | include snmp\r"
+expect "#"
+send "show snmp community\r"
+expect "#"
+send "show snmp\r"
+expect "#"
+send "show running-config section snmp\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+# Also check SV-01 - try snmpwalk with common community strings
+send "5\r"
+expect "#"
+# Try public community first
+send "snmpwalk -v2c -c public 192.168.1.1 1.3.6.1.2.1.2.2.1.2 2>&1\r"
+expect "#"
+# Try common RW community
+send "snmpwalk -v2c -c private 192.168.1.1 1.3.6.1.2.1.2.2.1.2 2>&1\r"
+expect "#"
+# Try with timeout
+send "snmpwalk -v2c -c netcon 192.168.1.1 1.3.6.1.2.1.2.2.1.2 2>&1\r"
+expect "#"
+# ping test
+send "ping -c 2 192.0.2.4\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

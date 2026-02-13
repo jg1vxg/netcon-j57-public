@@ -1,0 +1,74 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "3\r"
+expect ">"
+sleep 1
+send "enable\r"
+expect "#"
+sleep 1
+send "terminal length 0\r"
+expect "#"
+sleep 1
+# Check OSPF counters
+send "show ip ospf counters\r"
+expect "#"
+sleep 1
+# Check the IP OSPF interface details for hello tx/rx
+send "show ip ospf interface Ethernet1 detail\r"
+expect "#"
+sleep 1
+# Check if the Loopback is missing from OSPF (needed for router-id)
+send "show ip ospf 1\r"
+expect "#"
+sleep 1
+# Let's try configuring - remove network statements and rely only on interface config
+send "configure terminal\r"
+expect "#"
+sleep 1
+send "router ospf 1\r"
+expect "#"
+sleep 1
+send "no network 10.1.2.0/24 area 0.0.0.0\r"
+expect "#"
+sleep 1
+send "no network 10.1.3.0/24 area 0.0.0.0\r"
+expect "#"
+sleep 1
+# Also add loopback to OSPF
+send "end\r"
+expect "#"
+sleep 1
+send "configure terminal\r"
+expect "#"
+sleep 1
+send "interface Loopback0\r"
+expect "#"
+sleep 1
+send "ip ospf area 0.0.0.0\r"
+expect "#"
+sleep 1
+send "end\r"
+expect "#"
+sleep 1
+# Wait for OSPF to converge
+sleep 10
+send "show ip ospf neighbor\r"
+expect "#"
+sleep 1
+send "show ip ospf interface brief\r"
+expect "#"
+sleep 1
+send "show ip route ospf\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

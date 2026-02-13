@@ -1,0 +1,100 @@
+#!/usr/bin/expect -f
+set timeout 15
+set ssh_info [exec cat /tmp/ssh-info-9488b7e4-6196-4f4c-8cbf-216800898f1b.txt]
+regexp {"user":\s*"([^"]+)"} $ssh_info -> user
+regexp {"host":\s*"([^"]+)"} $ssh_info -> host
+regexp {"port":\s*"([^"]+)"} $ssh_info -> port
+regexp {"password":\s*"([^"]+)"} $ssh_info -> password
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$password\r"
+expect "Your select:"
+sleep 1
+
+# ==== RT-01 deeper check ====
+puts "\n\n===== RT-01 DEEP ====="
+send "1\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "terminal length 0\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip route\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip access-lists\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip ospf database\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip ospf\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ==== RT-02 check redistribute & ACL ====
+puts "\n\n===== RT-02 DEEP ====="
+send "2\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "enable\r"
+expect { "Password:" { send "\r" } "#" {} }
+sleep 1
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "show ip access-lists\r"
+expect "#"
+sleep 1
+send "show route-map\r"
+expect "#"
+sleep 1
+send "show ip prefix-list\r"
+expect "#"
+sleep 1
+send "show ip ospf database\r"
+expect "#"
+sleep 1
+send "show ip ospf\r"
+expect "#"
+sleep 1
+send "show ip bgp neighbors 10.0.12.1 received-routes\r"
+expect "#"
+sleep 1
+send "show ip bgp neighbors 10.0.12.1 advertised-routes\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ==== RT-04 deeper check ====
+puts "\n\n===== RT-04 DEEP ====="
+send "4\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "terminal length 0\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip route\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip access-lists\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip ospf\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip ospf database\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

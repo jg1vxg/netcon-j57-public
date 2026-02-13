@@ -1,0 +1,88 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-008-ccrsn@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+
+# First, revert the OSPF cost changes
+send "interface Ethernet1\r"
+expect "#"
+send "no ip ospf cost\r"
+expect "#"
+send "interface Ethernet2\r"
+expect "#"
+send "no ip ospf cost\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Add static route for SV-01 network via RT-01
+send "ip route 192.168.10.0/25 10.0.12.1\r"
+expect "#"
+# Add static route for SV-02 network via RT-03
+send "ip route 192.168.20.128/25 10.0.23.3\r"
+expect "#"
+
+# Redistribute static into OSPF
+send "router ospf 57\r"
+expect "#"
+send "redistribute static\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Verify
+send "show ip route\r"
+expect "#"
+send "show running-config section ospf\r"
+expect "#"
+send "show running-config | include ip route\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Wait for OSPF to converge
+sleep 5
+
+# Check RT-03 routing
+send "3\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route 192.168.10.0/24\r"
+expect "#"
+send "show ip route 192.168.10.0/25\r"
+expect "#"
+send "show ip route 192.168.10.100\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Test ping from SV-01
+send "4\r"
+sleep 1
+expect -re {[#>$]}
+send "ping -c 5 192.168.20.200\r"
+sleep 8
+expect -re {[#>$]}
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

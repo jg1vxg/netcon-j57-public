@@ -1,0 +1,137 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sdkw9@203.0.113.1
+Session ID: 4f6c476a0de7cc93b656634daa40efd67e89f2867151275df2e5e7e8cbe53bc5
+Trace ID: a5f264e98f061136b90bedf0ca569e01
+nc_inu-002-sdkw9@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-01#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-01# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004l
+--{ running }--[  ]--
+A:root@RT-01# enter candidate
+
+--{ candidate shared default }--[  ]--
+A:root@RT-01# set /interface ethernet-1/1 subinterface 0 ipv4 admin-state enable [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ke
+
+--{ * candidate shared default }--[  ]--
+A:root@RT-01# commit now
+All changes have been committed. Leaving candidate mode.
+
+--{ + running }--[  ]--
+A:root@RT-01# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 2
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-02#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-02# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004l
+--{ running }--[  ]--
+A:root@RT-02# enter candidate
+
+--{ candidate shared default }--[  ]--
+A:root@RT-02# set /interface ethernet-1/1 subinterface 0 ipv4 admin-state enable [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ke
+
+--{ * candidate shared default }--[  ]--
+A:root@RT-02# commit now
+All changes have been committed. Leaving candidate mode.
+
+--{ + running }--[  ]--
+A:root@RT-02# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ + running }--[  ]--[0m
+[0mA:root@RT-01#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ + running }--[  ]--[0m
+[0mA:root@RT-01# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004l
+--{ + running }--[  ]--
+A:root@RT-01# show network-instance default protocols bgp neighbor
+--------------------------------------------------------------------------------
+BGP neighbor summary for network-instance "default"
+Flags: S static, D dynamic, L discovered by LLDP, B BFD enabled, - disabled, * slow
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| Net-  | Peer  | Group | Flags | Peer- | State | Uptim | AFI/S | [Rx/A |
+| Inst  |       |       |       |  AS   |       |   e   |  AFI  | ctive |
+|       |       |       |       |       |       |       |       | /Tx]  |
++=======+=======+=======+=======+=======+=======+=======+=======+=======+
+| defau | 192.1 | PG-   | S     | 65002 | estab | 0d:0h | ipv4- | [0/0/ |
+| lt    | 68.10 | IPv4  |       |       | lishe | :0m:3 | unica | 0]    |
+|       | .2    |       |       |       | d     | s     | st    |       |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+--------------------------------------------------------------------------------
+Summary:
+1 configured neighbors, 1 configured sessions are established, 0 disabled peers
+0 dynamic peers
+
+--{ + running }--[  ]--
+A:root@RT-01# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 2
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ + running }--[  ]--[0m
+[0mA:root@RT-02#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ + running }--[  ]--[0m
+[0mA:root@RT-02# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004l
+--{ + running }--[  ]--
+A:root@RT-02# show network-instance default protocols bgp neighbor
+--------------------------------------------------------------------------------
+BGP neighbor summary for network-instance "default"
+Flags: S static, D dynamic, L discovered by LLDP, B BFD enabled, - disabled, * slow
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| Net-  | Peer  | Group | Flags | Peer- | State | Uptim | AFI/S | [Rx/A |
+| Inst  |       |       |       |  AS   |       |   e   |  AFI  | ctive |
+|       |       |       |       |       |       |       |       | /Tx]  |
++=======+=======+=======+=======+=======+=======+=======+=======+=======+
+| defau | 192.1 | PG-   | S     | 65001 | estab | 0d:0h | ipv4- | [0/0/ |
+| lt    | 68.10 | IPv4  |       |       | lishe | :0m:1 | unica | 0]    |
+|       | .1    |       |       |       | d     | 4s    | st    |       |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+--------------------------------------------------------------------------------
+Summary:
+1 configured neighbors, 1 configured sessions are established, 0 disabled peers
+0 dynamic peers
+
+--{ + running }--[  ]--
+A:root@RT-02# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

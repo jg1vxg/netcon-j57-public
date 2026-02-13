@@ -1,0 +1,184 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: 08506977ed074f997ac740a78bd2ec97c2dc6ed007a22a921a364b75c106e13b
+Trace ID: c0c16b7bddfa68ac3aede7df8933ff3c
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show running-config
+! Command: show running-config
+! device: RT-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$7JJze2cixkK4OKVh$opAOX3QRwhCFqvPJ8i4RPFwfFgz4.w.m8L/5dnFRuwejzb0V3ejj43BW.EBThMogm/2uMaGHBuhCiAAa8NZoL1
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-01
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ip address 10.1.2.1/24
+   ipv6 address 2001:db8:cafe:1:1000::1/80
+   ip ospf area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+!
+interface Ethernet2
+   no switchport
+   ip address 10.1.3.1/24
+   ipv6 address 2001:db8:cafe:1:1:1:1000:1/112
+   ip ospf area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+!
+interface Loopback0
+   ip address 1.1.1.1/32
+!
+interface Management0
+   ip address 100.64.0.14/10
+!
+ip routing
+!
+ipv6 unicast-routing
+!
+ip route 0.0.0.0/0 172.20.20.1show ipv6 route
+
+VRF: default
+Displaying 4 of 9 IPv6 routing table entries
+Source Codes:
+       C - connected, S - static, K - kernel, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       A B - BGP Aggregate, R - RIP,
+       I L1 - IS-IS level 1, I L2 - IS-IS level 2, DH - DHCP,
+       NG - Nexthop Group Static Route, M - Martian,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O3       2001:db8:cafe:1:1:1:c02:0/112 [110/20]
+           via fe80::a8c1:abff:fe82:9758, Ethernet2
+ C        2001:db8:cafe:1:1:1:1000:0/112 [0/0]
+           via Ethernet2, directly connected
+ O3       2001:db8:cafe:1:c01::/80 [110/20]
+           via fe80::a8c1:abff:fe22:d80d, Ethernet1
+ C        2001:db8:cafe:1:1000::/80 [0/0]
+           via Ethernet1, directly connected
+
+RT-01>show ip ospf neighbor
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+RT-01>show ipv6 ospf neighbor
+Routing Process "ospf 0":
+Neighbor 3.3.3.3 VRF default priority is 1, state is Full
+  In area 0.0.0.0 interface Ethernet2
+  Adjacency was established 09:51:44 ago
+  Current state was established 09:51:44 ago
+  DR is 3.3.3.3 BDR is 1.1.1.1
+  Options is E R V6
+  Dead timer is due in 38 seconds
+  Graceful-restart-helper mode is Inactive
+  Graceful-restart attempts: 0
+Neighbor 2.2.2.2 VRF default priority is 1, state is Full
+  In area 0.0.0.0 interface Ethernet1
+  Adjacency was established 09:51:39 ago
+  Current state was established 09:51:39 ago
+  DR is 2.2.2.2 BDR is 1.1.1.1
+  Options is E R V6
+  Dead timer is due in 38 seconds
+  Graceful-restart-helper mode is Inactive
+  Graceful-restart attempts: 0
+RT-01>show ip interface brief
+                                                                        Address
+Interface       IP Address         Status      Protocol          MTU    Owner  
+--------------- ------------------ ----------- ------------- ---------- -------
+Ethernet1       10.1.2.1/24        up          up               1500           
+Ethernet2       10.1.3.1/24        up          up               1500           
+Loopback0       1.1.1.1/32         up          up              65535           
+Management0     100.64.0.14/10     up          up               1500           
+
+RT-01>show ipv6 interface brief
+Interface Status   MTU  IPv6 Address                    Addr State  Addr Source
+--------- ------- ----- ------------------------------- ----------- -----------
+Et1       up      1500  fe80::a8c1:abff:fe1d:de3/64     up          link local 
+                        2001:db8:cafe:1:1000::1/80      up          config     
+Et2       up      1500  fe80::a8c1:abff:feb9:3b5d/64    up          link local 
+                        2001:db8:cafe:1:1:1:1000:1/112  up          config     
+
+RT-01>show ip ospf
+OSPF instance 1 with ID 1.1.1.1 VRF default
+ Supports opaque LSA
+Maximum number of LSA allowed 12000
+  Threshold for warning message 75%
+  Ignore-time 5 minutes, reset-time 5 minutes
+  Ignore-count allowed 5, current 0
+ It is not an autonomous system boundary router and is not an area border router
+ Initial SPF schedule delay 0 msecs
+ Minimum hold time between two consecutive SPFs 5000 msecs
+ Current hold time between two consecutive SPFs 5000 msecs
+ Maximum wait time between two consecutive SPFs 5000 msecs
+ Minimum LSA arrival 1000 msecs
+ Initial LSA throttle delay 1000 msecs
+ Minimum hold time for LSA throttle 5000 msecs
+ Maximum wait time for LSA throttle 5000 msecs
+ Number of external LSA 0, Checksum sum 0
+ Number of opaque AS LSA 0, Checksum sum 0
+ Number of areas in this router is 1. 1 normal, 0 stub, 0 nssa
+ Number of LSA 1
+ Time since last SPF 35597 secs
+ No Scheduled SPF
+ Adjacency exchange-start threshold is 20
+ Maximum number of next-hops supported in ECMP is 128
+ Retransmission threshold for LSA is 10
+ Number of backbone neighbors is 0
+ Routes over tunnel interfaces disabled
+ Graceful-restart is not configured
+ Graceful-restart-helper mode is enabled
+ Area 0.0.0.0
+ Number of interface in this area is 2
+   It is a normal area
+   Traffic engineering is disabled
+   Area has None authentication 
+   SPF algorithm executed 2 times
+   Number of LSA 1. Checksum Sum 14495
+   Number of opaque link LSA 0. Checksum Sum 0
+   Number of opaque area LSA 0. Checksum Sum 0
+   Number of indication LSA 0
+   Number of DC-clear LSA 0
+
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

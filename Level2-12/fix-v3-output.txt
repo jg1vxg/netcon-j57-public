@@ -1,0 +1,81 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: 996ee0793c8da707573092ab04925abb41a3f15feeb7289bb9ff16d35e95f3b2
+Trace ID: fa917289b49792f34eaf175632ee099d
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# hostapd_cli -i br0 terminate
+[?2004lUnknown command 'terminate'
+[?2004hroot@auth:/# killall -9 hostapd 2>/dev/null; echo killed
+[?2004lkilled
+[?2004hroot@auth:/# rm -f /var/run/hostapd/br0
+[?2004l[?2004hroot@auth:/# cat > /etc/hostapd/hostapd.conf << 'CONFEOF'
+[?2004l[?2004h> # hostapd wired 802.1X authenticator
+[?2004l[?2004h> ctrl_interface=/var/run/hostapd
+[?2004l[?2004h> ctrl_interface_group=0
+[?2004l[?2004h> 
+[?2004l[?2004h> logger_syslog=-1
+[?2004l[?2004h> logger_stdout=-1
+[?2004l[?2004h> logger_syslog_level=2
+[?2004l[?2004h> logger_stdout_level=2
+[?2004l[?2004h> 
+[?2004l[?2004h> driver=wired
+[?2004l[?2004h> ieee8021x=1
+[?2004l[?2004h> use_pae_group_addr=1
+[?2004l[?2004h> 
+[?2004l[?2004h> interface=br0
+[?2004l[?2004h> 
+[?2004l[?2004h> own_ip_addr=192.168.20.2
+[?2004l[?2004h> nas_identifier=netcon-auth
+[?2004l[?2004h> 
+[?2004l[?2004h> auth_server_addr=192.168.20.10
+[?2004l[?2004h> auth_server_port=1812
+[?2004l[?2004h> auth_server_shared_secret=netcon123
+[?2004l[?2004h> 
+[?2004l[?2004h> acct_server_addr=192.168.20.10
+[?2004l[?2004h> acct_server_port=1813
+[?2004l[?2004h> acct_server_shared_secret=netcon123
+[?2004l[?2004h> 
+[?2004l[?2004h> # MAC Authentication Bypass - use RADIUS for MAC auth
+[?2004l[?2004h> macaddr_acl=2
+[?2004l[?2004h> CONFEOF
+[?2004l[?2004hroot@auth:/# rm -f /tmp/hostapd-debug.log
+[?2004l[?2004hroot@auth:/# hostapd -B -f /tmp/hostapd-debug.log -dd /etc/hostapd/hostapd.conf
+[?2004l[?2004hroot@auth:/# hostapd_cli -i br0 status 2>&1 | head -5
+[?2004lstate=ENABLED
+phy=
+freq=0
+num_sta_non_erp=0
+num_sta_no_short_slot_time=0
+[?2004hroot@auth:/# hostapd_cli -i br0 all_sta 2>&1
+[?2004l[?2004hroot@auth:/# grep -i 'radius\|mac\|reject\|accept\|0242' /tmp/hostapd-debug.log 22>/dev/null | tail -30
+[?2004lbr0: RADIUS Authentication server 192.168.20.10:1812
+RADIUS local address: 192.168.20.2:48092
+br0: RADIUS Accounting server 192.168.20.10:1813
+RADIUS local address: 192.168.20.2:44280
+br0: RADIUS Sending RADIUS message to accounting server
+RADIUS message: code=4 (Accounting-Request) identifier=0 length=101
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 20 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+RADIUS message: code=5 (Accounting-Response) identifier=0 length=20
+br0: STA 00:00:00:00:00:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

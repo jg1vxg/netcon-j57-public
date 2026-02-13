@@ -1,0 +1,87 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 4d243aa8b516af71266832761e4decbbfb39061442a10dc56870b6a9266ebda1
+Trace ID: 5f95269b871c83f4f19d8406e5106472
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 4
+RT-04>enable
+RT-04#terminal length 0
+Pagination disabled.
+RT-04#
+===== RT-04 BGP AFTER SERVICEOUT =====
+show ip bgp
+BGP routing table information for VRF default
+Router identifier 10.0.0.4, local AS number 65004
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >Ec    10.1.0.0/24            fe80::a8c1:abff:fe3d:ab79%Et2 0       -          100     0       65003 65001 i
+ *  ec    10.1.0.0/24            fe80::a8c1:abff:fe20:18f2%Et1 0       -          100     0       65002 65001 i
+ * >      10.2.0.0/24            -                     -       -          -       0       i
+RT-04#
+===== RT-04 BGP DETAIL 10.1.0.0 =====
+show ip bgp 10.1.0.0/24
+BGP routing table information for VRF default
+Router identifier 10.0.0.4, local AS number 65004
+BGP routing table entry for 10.1.0.0/24
+ Paths: 2 available
+  65003 65001
+    fe80::a8c1:abff:fe3d:ab79%Et2 from fe80::a8c1:abff:fe3d:ab79%Et2 (10.0.0.3)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:27:57 ago, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Rx SAFI: Unicast
+  65002 65001
+    fe80::a8c1:abff:fe20:18f2%Et1 from fe80::a8c1:abff:fe20:18f2%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 00:00:31 ago, valid, external, ECMP, ECMP contributor
+      Rx SAFI: Unicast
+RT-04#
+===== RT-04 IP ROUTE =====
+show ip route 10.1.0.0/24
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ B E      10.1.0.0/24 [200/0]
+           via fe80::a8c1:abff:fe20:18f2, Ethernet1
+           via fe80::a8c1:abff:fe3d:ab79, Ethernet2
+
+RT-04#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

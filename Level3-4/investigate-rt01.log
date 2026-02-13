@@ -1,0 +1,242 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: c58074dccdc8d54d4576e5ef37e6cb16e536f64a40c738acf3bf68d1acd8874c
+Trace ID: 5711fc17d7d9e7d2035ce91f12d7a10c
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 2
+root@RT-01> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-01> show validation session 
+Session                                  State   Flaps     Uptime #IPv4/IPv6 records
+172.16.40.1                              Connect     0            0/0
+
+root@RT-01> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 2 Peers: 2 Down peers: 2
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       0          0          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+10.0.254.2            66666          0          0       0       0     1:12:49 Idle (LicenseFailure) 
+172.16.10.2           65400          0          0       0       0     1:12:49 Idle (LicenseFailure) 
+
+root@RT-01> show route summary 
+Autonomous system number: 65100
+Router ID: 1.1.1.1
+
+Highwater Mark (All time / Time averaged watermark)
+    RIB unique destination routes: 24 at 2026-02-11 02:04:37 / 0
+    RIB routes                   : 25 at 2026-02-11 02:04:37 / 0
+    FIB routes                   : 1 at 2026-02-11 02:04:36 / 0
+    VRF type routing instances   : 0 at 2026-02-11 02:04:35
+
+inet.0: 9 destinations, 9 routes (9 active, 0 holddown, 0 hidden)
+              Direct:      5 routes,      5 active
+               Local:      4 routes,      4 active
+
+inet6.0: 15 destinations, 16 routes (15 active, 0 holddown, 0 hidden)
+              Direct:      3 routes,      2 active
+               Local:     12 routes,     12 active
+               INET6:      1 routes,      1 active
+
+root@RT-01> show configuration | no-more 
+## Last commit: 2026-02-11 02:04:32 UTC by root
+version 20230616.051920_builder.r1345402;
+system {
+    root-authentication {
+        encrypted-password "$6$lB5c6$Zeud8c6IhCTE6hnZxXBl3ZMZTC2hOx9pxxYUWTHKW1oC32SATWLMH2EXarxWS5k685qMggUfFur1lq.o4p4cg1"; ## SECRET-DATA
+    }
+    services {
+        ssh {
+            root-login allow;
+        }
+        netconf {
+            ssh;
+        }
+    }
+}
+interfaces {
+    eth1 {
+        unit 0 {
+            family inet {
+                address 172.16.10.1/24;
+            }
+        }
+    }
+    eth2 {
+        unit 0 {
+            family inet {
+                address 10.0.254.1/24;
+            }
+        }
+    }
+    eth3 {
+        unit 0 {
+            family inet {
+                address 192.168.10.254/24;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 1.1.1.1/32;
+            }
+        }
+    }
+}
+policy-options {
+    policy-statement EXPORT_ALL {
+        term 1 {
+            from {
+                route-filter 0.0.0.0/0 orlonger;
+            }
+            then accept;
+        }
+    }
+    policy-statement ROV {
+        term valid {
+            from {
+                protocol bgp;
+                validation-database valid;
+            }
+            then {
+                local-preference 200;
+                validation-state valid;
+                accept;
+            }
+        }
+        term invalid {
+            from {
+                protocol bgp;
+                validation-database invalid;
+            }
+            then {
+                local-preference 50;
+                validation-state invalid;
+                reject;
+            }
+        }
+        term unknown {
+            from {
+                protocol bgp;
+                validation-database unknown;
+            }
+            then {
+                local-preference 100;
+                validation-state unknown;
+                accept;
+            }
+        }
+    }
+}
+routing-options {
+    router-id 1.1.1.1;
+    autonomous-system 65100;
+    validation {
+        group rpki-client {
+            session 172.16.40.1 {
+                refresh-time 120;
+                hold-time 240;
+                record-lifetime 360;
+                port 3323;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        group GoBGP {
+            type external;
+            import ROV;
+            peer-as 66666;
+            neighbor 10.0.254.2;
+        }
+        group eBGP {
+            type external;
+            import ROV;
+            export EXPORT_ALL;
+            peer-as 65400;
+            neighbor 172.16.10.2;
+        }
+    }
+}
+
+root@RT-01> show validation database 
+error: Empty database
+
+root@RT-01> show validation statistics 
+Total RV records: 0
+Total Replication RV records: 0
+  Prefix entries: 0
+  Origin-AS entries: 0
+Memory utilization: 3280 bytes
+RV database: default
+  RV records in Database: 0
+  Origin-AS entries in Database: 0
+  Database origin-validation re-evaluation statistics: 0
+    Attempts resulting Valid: 0
+    Attempts resulting Invalid: 0
+    Attempts resulting Unknown: 0
+  BGP import policy reevaluation notifications: 0
+    inet.0, 0
+    inet6.0, 0
+Policy origin-validation re-evaluation statistics: 0
+  Attempts resulting Valid: 0
+  Attempts resulting Invalid: 0
+  Attempts resulting Unknown: 0
+BGP import policy reevaluation notifications: 0
+
+root@RT-01> ping
+            ^
+unknown command.
+root@RT-01> ping   192.168.20.1
+            ^
+unknown command.
+root@RT-01> ping192.168.20.1   count
+            ^
+unknown command.
+root@RT-01> ping192.168.20.1count   3
+            ^
+unknown command.
+
+root@RT-01> ping
+            ^
+unknown command.
+root@RT-01> ping   192.168.30.1
+            ^
+unknown command.
+root@RT-01> ping192.168.30.1   count
+            ^
+unknown command.
+root@RT-01> ping192.168.30.1count   3
+            ^
+unknown command.
+
+root@RT-01> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

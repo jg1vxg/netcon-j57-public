@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+set host "203.0.113.1"
+set port "2222"
+set user "nc_snd-001-s2qk5"
+set pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+
+# Test udhcpc on SV03
+send "6\r"
+expect "#"
+send "udhcpc -i eth1 2>&1\r"
+expect {
+    "lease of" {
+        send "\r"
+    }
+    "No lease" {
+        send "\r"
+    }
+    "#" {}
+    timeout {
+        send "\r"
+    }
+}
+expect "#"
+send "ip addr show eth1\r"
+expect "#"
+send "ip route\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

@@ -1,0 +1,63 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-005-wgw8w@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Fix RT-03: Change OSPF area for Eth2 from area 0 to area 20
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "router ospf 1\r"
+expect "#"
+send "no network 192.168.20.17/32 area 0.0.0.0\r"
+expect "#"
+send "network 192.168.20.17/32 area 0.0.0.20\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "show ip ospf neighbor\r"
+expect "#"
+send "show ip ospf interface brief\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Fix RT-01: Replace /27 static with two /28 statics
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "no ip route 192.168.20.0/27 10.0.14.4\r"
+expect "#"
+send "ip route 192.168.20.0/28 10.0.14.4\r"
+expect "#"
+send "ip route 192.168.20.16/28 10.0.14.4\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

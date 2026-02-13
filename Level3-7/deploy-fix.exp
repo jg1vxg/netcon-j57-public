@@ -1,0 +1,108 @@
+#!/usr/bin/expect -f
+set timeout 30
+
+# SSH connection info
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-004-cvdl7"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/deploy-fix.log
+
+# Connect to jump host
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect {
+    "password:" { send "$pass\r" }
+    timeout { puts "SSH timeout"; exit 1 }
+}
+
+# Wait for node selection menu
+expect {
+    "select:" { send "1\r" }
+    "Your select:" { send "1\r" }
+    timeout { puts "Menu timeout"; exit 1 }
+}
+
+# Wait for SV-01 prompt
+sleep 2
+expect {
+    "~#" { }
+    "~$" { }
+    "#" { }
+    "$" { }
+    ">" { }
+    timeout { puts "SV-01 login timeout"; exit 1 }
+}
+
+# Check current files
+send "cat /root/set-ospf-intLo-gnmic.yml\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+send "cat /root/get-route-by-ospf-gnmic.yml\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Deploy fixed set-ospf-intLo-gnmic.yml using base64
+send "echo 'dXNlcm5hbWU6IGFkbWluCgpjb21tb25fc3JsX3N1YnNjcmlwdGlvbnM6ICZjb21tb25fc3JsX3N1YnMKICBza2lwLXZlcmlmeTogdHJ1ZQogIGluc2VjdXJlOiBmYWxzZQogIHBhc3N3b3JkOiBOb2tpYVNybDEhCgp0YXJnZXRzOgogIDE3Mi4xNi4wLjI1MTogKmNvbW1vbl9zcmxfc3VicwogIDE3Mi4xNi4wLjI1MjogKmNvbW1vbl9zcmxfc3VicwoKc2V0LXJlcGxhY2UtcGF0aDoKICAtIC9uZXR3b3JrLWluc3RhbmNlW25hbWU9ZGVmYXVsdF0vcHJvdG9jb2xzL29zcGYvaW5zdGFuY2VbbmFtZT1tYWluXS9hcmVhW2FyZWEtaWQ9MC4wLjAuMF0vaW50ZXJmYWNlW2ludGVyZmFjZS1uYW1lPWxvMC4wXS9hZG1pbi1zdGF0ZQoKc2V0LXJlcGxhY2UtdmFsdWU6CiAgLSBlbmFibGUK' | base64 -d > /root/set-ospf-intLo-gnmic.yml\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Deploy fixed get-route-by-ospf-gnmic.yml using base64
+send "echo 'dXNlcm5hbWU6IGFkbWluCgpjb21tb25fc3JsX3N1YnNjcmlwdGlvbnM6ICZjb21tb25fc3JsX3N1YnMKICBza2lwLXZlcmlmeTogdHJ1ZQogIGluc2VjdXJlOiBmYWxzZQogIHBhc3N3b3JkOiBOb2tpYVNybDEhCiAgZW5jb2Rpbmc6IGpzb25faWV0ZgoKdGFyZ2V0czoKICAxNzIuMTYuMC4yNTE6ICpjb21tb25fc3JsX3N1YnMKCmdldC1wYXRoOgogIC0gL25ldHdvcmstaW5zdGFuY2VbbmFtZT1kZWZhdWx0XS9yb3V0ZS10YWJsZS9pcHY0LXVuaWNhc3Qvcm91dGVbcm91dGUtdHlwZT1zcmxfbm9raWEtY29tbW9uOm9zcGZ2Ml0K' | base64 -d > /root/get-route-by-ospf-gnmic.yml\r"
+expect {
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Verify deployed files
+send "echo '=== VERIFY set-ospf ==='\r"
+expect "#"
+send "cat /root/set-ospf-intLo-gnmic.yml\r"
+expect "#"
+sleep 1
+
+send "echo '=== VERIFY get-route ==='\r"
+expect "#"
+send "cat /root/get-route-by-ospf-gnmic.yml\r"
+expect "#"
+sleep 1
+
+# Run gnmic set
+send "echo '=== GNMIC SET ==='\r"
+expect "#"
+send "gnmic --config /root/set-ospf-intLo-gnmic.yml set\r"
+sleep 5
+expect {
+    "#" { }
+    "$" { }
+    timeout { puts "gnmic set timeout" }
+}
+
+# Run gnmic get
+send "echo '=== GNMIC GET ==='\r"
+expect "#"
+send "gnmic --config /root/get-route-by-ospf-gnmic.yml get\r"
+sleep 5
+expect {
+    "#" { }
+    "$" { }
+    timeout { puts "gnmic get timeout" }
+}
+
+send "exit\r"
+sleep 1
+send "exit\r"
+sleep 1
+
+expect eof

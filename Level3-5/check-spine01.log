@@ -1,0 +1,128 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_enk-004-vdst4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 0f319098d460f2f48326dca4152389d1eac92fcf2f547c655013f731ca58f257
+Trace ID: 2e3a8d19367c6fd27585218d8ab35108
+nc_enk-004-vdst4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 7
+Spine-01>enable
+Spine-01#terminal length 0
+Pagination disabled.
+Spine-01#clear ip bgp *
+! Peerings for all neighbors were hard reset
+Spine-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.20.1                           65100 Connect       L2VPN EVPN              Configured              0          0          0
+10.1.30.1                           65200 Established   L2VPN EVPN              Negotiated              0          0          0
+10.1.40.1                           65300 Connect       L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:fec8:3145%Et3       65300 Established   IPv4 Unicast            Negotiated              0          0          7
+fe80::a8c1:abff:feec:9816%Et2       65200 Established   IPv4 Unicast            Negotiated              0          0          7
+fe80::a8c1:abff:fef2:de00%Et1       65100 Established   IPv4 Unicast            Negotiated              0          0          7
+Spine-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor Status Codes: m - Under maintenance
+  Neighbor  V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.20.1 4 65100              2         2    0    0 00:00:00 Estab   0      0      6
+  10.1.30.1 4 65200              6         3    0    0 00:00:02 Estab   3      3      6
+  10.1.40.1 4 65300              2         2    0    0 00:00:00 Estab   0      0      6
+Spine-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        10.1.10.1/32 [0/0]
+           via Loopback0, directly connected
+ B E      10.1.20.1/32 [20/0]
+           via fe80::a8c1:abff:fef2:de00, Ethernet1
+ B E      10.1.20.2/32 [20/0]
+           via fe80::a8c1:abff:fef2:de00, Ethernet1
+ B E      10.1.30.1/32 [20/0]
+           via fe80::a8c1:abff:feec:9816, Ethernet2
+ B E      10.1.30.2/32 [20/0]
+           via fe80::a8c1:abff:feec:9816, Ethernet2
+ B E      10.1.40.1/32 [20/0]
+           via fe80::a8c1:abff:fec8:3145, Ethernet3
+ B E      10.1.40.2/32 [20/0]
+           via fe80::a8c1:abff:fec8:3145, Ethernet3
+ C        100.64.0.0/10 [0/0]
+           via Management0, directly connected
+ C        192.168.100.1/32 [0/0]
+           via Loopback100, directly connected
+
+Spine-01#show running-config section router bgp
+router bgp 65057
+   router-id 10.1.10.1
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   distance bgp 20 200 200
+   maximum-paths 3 ecmp 6
+   neighbor LEAF peer group
+   neighbor LEAF-EVPN peer group
+   neighbor LEAF-EVPN next-hop-unchanged
+   neighbor LEAF-EVPN update-source Loopback0
+   neighbor LEAF-EVPN ebgp-multihop 3
+   neighbor LEAF-EVPN send-community extended
+   neighbor LEAF-EVPN maximum-routes 12000
+   neighbor 10.1.20.1 peer group LEAF-EVPN
+   neighbor 10.1.20.1 remote-as 65100
+   neighbor 10.1.30.1 peer group LEAF-EVPN
+   neighbor 10.1.30.1 remote-as 65200
+   neighbor 10.1.40.1 peer group LEAF-EVPN
+   neighbor 10.1.40.1 remote-as 65300
+   redistribute connected
+   neighbor interface Et1 peer-group LEAF remote-as 65100
+   neighbor interface Et2 peer-group LEAF remote-as 65200
+   neighbor interface Et3 peer-group LEAF remote-as 65300
+   !
+   address-family evpn
+      no neighbor LEAF activate
+      neighbor LEAF-EVPN activate
+   !
+   address-family ipv4
+      neighbor LEAF activate
+      neighbor LEAF next-hop address-family ipv6 originate
+      no neighbor LEAF-EVPN activate
+Spine-01#logout
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

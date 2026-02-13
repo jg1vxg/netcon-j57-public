@@ -1,0 +1,89 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === RT-L-01 - deeper check ===
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Check interface counters on Vxlan1
+send "show interfaces Vxlan1 counters\r"
+expect "#"
+sleep 1
+
+# Check the L3VNI VLAN
+send "show vlan\r"
+expect "#"
+sleep 1
+
+# Check if there's a "no autostate" issue
+send "show ip interface vrf l3vni-3000\r"
+expect "#"
+sleep 1
+
+send "show ip interface Vlan10\r"
+expect "#"
+sleep 1
+
+# Check EVPN routes in detail for one specific route
+send "show bgp evpn route-type mac-ip detail\r"
+expect "#"
+sleep 1
+
+# Check VXLAN config
+send "show running-config section vxlan\r"
+expect "#"
+sleep 1
+
+# Let's also check if there are any hardware/software forwarding issues
+send "show vxlan config-sanity\r"
+expect "#"
+sleep 1
+
+# Check EVPN VRF routing table detail
+send "show ip route vrf l3vni-3000 192.168.20.2/32\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === Also check RT-L-02 VRF routing ===
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Can RT-L-02 reach SV-01?
+send "ping vrf l3vni-3000 192.168.10.1 source 192.168.20.254\r"
+expect "#"
+sleep 10
+
+send "show vxlan config-sanity\r"
+expect "#"
+sleep 1
+
+send "show vlan\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

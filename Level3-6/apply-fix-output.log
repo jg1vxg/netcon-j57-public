@@ -1,0 +1,205 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+Session ID: 6adcb04f56ab8693d4579f44bcc18714cc22005252e5c3850fb8af511184c149
+Trace ID: acb1ad0955db93bfad6e07d960cd4718
+nc_hir-004-q956q@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 3
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-1090-kvm x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Feb 11 05:19:47 CET 2026
+
+  System load:             0.0
+  Usage of /:              40.9% of 3.70GB
+  Memory usage:            31%
+  Swap usage:              0%
+  Processes:               70
+  Users logged in:         0
+  IPv4 address for enp1s0: 10.0.0.15
+  IPv6 address for enp1s0: fec0::e00:71ff:fe37:c300
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+New release '24.04.3 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+Last login: Wed Feb 11 05:18:40 2026 from 100.64.0.1
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ sudo iptables -I FORWARD 3 -i ens2 -s 192.168.1.0/24 -p tcp --dport 853 -j ACCEPT
+[?2004l[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ sudo iptables -L FORWARD -n -v --line-numbers
+[?2004lChain FORWARD (policy DROP 24 packets, 1440 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1      199 19183 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+2      199 15999 ACCEPT     udp  --  ens2   *       192.168.1.0/24       0.0.0.0/0            udp dpt:53
+3        0     0 ACCEPT     tcp  --  ens2   *       192.168.1.0/24       0.0.0.0/0            tcp dpt:853
+4        0     0 ACCEPT     tcp  --  ens2   *       192.168.1.0/24       0.0.0.0/0            tcp dpt:80
+5        0     0 ACCEPT     tcp  --  ens2   *       192.168.1.0/24       0.0.0.0/0            tcp dpt:443
+6        0     0 ACCEPT     icmp --  ens2   *       192.168.1.0/24       0.0.0.0/0           
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ exit
+[?2004llogout
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 2
+# cp /etc/unbound/unbound.conf /etc/unbound/unbound.conf.bak
+# cat > /etc/unbound/unbound.conf << 'CONFEOF'
+> # Unbound configuration for internal DNS resolver
+# Using DNS over TLS (DoT) to reduce NAPT sessions
+> > 
+server:
+> >     interface: 0.0.0.0
+    port: 53
+> >     access-control: 192.168.1.0/24 allow
+    access-control: 127.0.0.0/8 allow
+> > 
+    # Disable default local zone for .test TLD (RFC 6761)
+> >     # Required to forward *.load.test queries to external DNS
+    local-zone: "test." nodefault
+> > 
+    # Logging for troubleshooting
+> >     verbosity: 1
+    log-queries: yes
+> >     log-replies: yes
+    log-servfail: yes
+> > 
+    # Performance settings
+> >     num-threads: 2
+    msg-cache-size: 16m
+> >     rrset-cache-size: 32m
+
+> >     # Cache settings
+    cache-min-ttl: 60
+> >     cache-max-ttl: 86400
+
+> >     # Security settings
+    hide-identity: yes
+> >     hide-version: yes
+
+> >     # TLS certificate for DoT verification
+    tls-cert-bundle: /etc/unbound/certs/ca.pem
+> > 
+# Forward all queries to external DNS server via DoT (TLS port 853)
+> > # Using a single TLS connection instead of many UDP sessions
+forward-zone:
+> >     name: "."
+    forward-tls-upstream: yes
+> >     forward-addr: 203.0.113.53@853#external-dns.example.com
+CONFEOF
+> # cat /etc/unbound/unbound.conf
+# Unbound configuration for internal DNS resolver
+# Using DNS over TLS (DoT) to reduce NAPT sessions
+
+server:
+    interface: 0.0.0.0
+    port: 53
+    access-control: 192.168.1.0/24 allow
+    access-control: 127.0.0.0/8 allow
+
+    # Disable default local zone for .test TLD (RFC 6761)
+    # Required to forward *.load.test queries to external DNS
+    local-zone: "test." nodefault
+
+    # Logging for troubleshooting
+    verbosity: 1
+    log-queries: yes
+    log-replies: yes
+    log-servfail: yes
+
+    # Performance settings
+    num-threads: 2
+    msg-cache-size: 16m
+    rrset-cache-size: 32m
+
+    # Cache settings
+    cache-min-ttl: 60
+    cache-max-ttl: 86400
+
+    # Security settings
+    hide-identity: yes
+    hide-version: yes
+
+    # TLS certificate for DoT verification
+    tls-cert-bundle: /etc/unbound/certs/ca.pem
+
+# Forward all queries to external DNS server via DoT (TLS port 853)
+# Using a single TLS connection instead of many UDP sessions
+forward-zone:
+    name: "."
+    forward-tls-upstream: yes
+    forward-addr: 203.0.113.53@853#external-dns.example.com
+# unbound-checkconf /etc/unbound/unbound.conf 2>&1
+unbound-checkconf: no errors in /etc/unbound/unbound.conf
+# kill -HUP $(pgrep unbound) 2>/dev/null; sleep 1
+# unbound-control reload 2>&1
+ok
+# ps aux | grep unbound
+unbound       25  0.0  0.0 102572 18928 ?        Ssl  01:22   0:00 unbound -c /etc/unbound/unbound.conf
+root          88  0.0  0.0   3472  1600 pts/1    S+   04:20   0:00 grep unbound
+# dig @127.0.0.1 example.com +short 2>&1
+93.184.216.34
+# exit
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 1
+~ # [6ndig @192.168.1.53 example.com +short
+93.184.216.34
+~ # [6ndns-test
+
+==============================================
+  DNS Connection Test
+==============================================
+
+  DNS Server: 192.168.1.53
+  Test Count: 200
+
+  Sending 200 queries...
+
+  Result: 200 / 200
+
+==============================================
+  Result
+==============================================
+
+  +------------------------------------------+
+  |                    OK                    |
+  +------------------------------------------+
+
+==============================================
+~ # [6n
+~ # [6nexit
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

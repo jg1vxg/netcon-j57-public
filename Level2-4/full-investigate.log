@@ -1,0 +1,288 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+Session ID: 286d02f9beb81bc91f5f4a1d4f5ed470994f7e63526ad1e0c3df9a758036cf22
+Trace ID: 1c97feb42463e4de23b7d032d9d05fbc
+nc_inu-002-sczs4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8environment cli-engine type basic
+Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-01#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-01# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004l
+--{ running }--[  ]--
+A:root@RT-01# info network-instance default protocols bgp
+    admin-state enable
+    autonomous-system 65001
+    router-id 192.168.10.1
+    afi-safi ipv4-unicast {
+        admin-state enable
+    }
+    group PG-IPv4 {
+        admin-state enable
+        afi-safi ipv4-unicast {
+            admin-state enable
+        }
+    }
+    neighbor 192.168.10.2 {
+        admin-state enable
+        peer-as 65002
+        peer-group PG-IPv4
+    }
+
+--{ running }--[  ]--
+A:root@RT-01# show network-instance default protocols bgp neighbor
+--------------------------------------------------------------------------------
+BGP neighbor summary for network-instance "default"
+Flags: S static, D dynamic, L discovered by LLDP, B BFD enabled, - disabled, * slow
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| Net-  | Peer  | Group | Flags | Peer- | State | Uptim | AFI/S | [Rx/A |
+| Inst  |       |       |       |  AS   |       |   e   |  AFI  | ctive |
+|       |       |       |       |       |       |       |       | /Tx]  |
++=======+=======+=======+=======+=======+=======+=======+=======+=======+
+| defau | 192.1 | PG-   | S     | 65002 | activ | -     |       |       |
+| lt    | 68.10 | IPv4  |       |       | e     |       |       |       |
+|       | .2    |       |       |       |       |       |       |       |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+--------------------------------------------------------------------------------
+Summary:
+1 configured neighbors, 0 configured sessions are established, 0 disabled peers
+0 dynamic peers
+
+--{ running }--[  ]--
+A:root@RT-01# info routing-policy
+
+--{ running }--[  ]--
+A:root@RT-01# show network-instance default protocols bgp summary
+--------------------------------------------------------------------------------
+BGP is enabled and up in network-instance "default"
+Global AS number  : 65001
+BGP identifier    : 192.168.10.1
+--------------------------------------------------------------------------------
+  Total paths               : None
+  Received routes           : None
+  Received and active routes: None
+  Total UP peers            : None
+  Configured peers          : 1, 0 are disabled
+  Dynamic peers             : None
+--------------------------------------------------------------------------------
+Default preferences
+  BGP Local Preference attribute: 100
+  EBGP route-table preference   : 170
+  IBGP route-table preference   : 170
+--------------------------------------------------------------------------------
+Wait for FIB install to advertise: True
+Send rapid withdrawals           : disabled
+--------------------------------------------------------------------------------
+Ipv4-unicast AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : 1
+    Max number of multipaths IBGP : 1
+    Multipath can transit multi AS: True
+--------------------------------------------------------------------------------
+Ipv6-unicast AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : N/A
+    Max number of multipaths IBGP : N/A
+    Multipath can transit multi AS: N/A
+--------------------------------------------------------------------------------
+EVPN-unicast AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : N/A
+    Max number of multipaths IBGP : N/A
+    Multipath can transit multi AS: N/A
+--------------------------------------------------------------------------------
+Route-target AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : N/A
+    Max number of multipaths IBGP : N/A
+    Multipath can transit multi AS: N/A
+--------------------------------------------------------------------------------
+
+--{ running }--[  ]--
+A:root@RT-01# info interface ethernet-1/1
+    admin-state enable
+    subinterface 0 {
+        admin-state enable
+        ipv4 {
+            address 192.168.10.1/24 {
+            }
+        }
+    }
+
+--{ running }--[  ]--
+A:root@RT-01# show interface ethernet-1/1
+================================================================================
+ethernet-1/1 is up, speed 25G, type None
+  ethernet-1/1.0 is down, reason no-ip-config
+    Network-instances:
+      * Name: default (default)
+    Encapsulation   : null
+    Type            : routed
+    IPv4 addr    : 192.168.10.1/24 (static, None)
+--------------------------------------------------------------------------------
+================================================================================
+
+--{ running }--[  ]--
+A:root@RT-01# show network-instance default route-table ipv4-unicast summary
+
+--{ running }--[  ]--
+A:root@RT-01# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 2
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-02#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-02# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004l
+--{ running }--[  ]--
+A:root@RT-02# info network-instance default protocols bgp
+    admin-state enable
+    autonomous-system 65002
+    router-id 192.168.10.2
+    afi-safi ipv4-unicast {
+        admin-state enable
+    }
+    group PG-IPv4 {
+        admin-state enable
+        afi-safi ipv4-unicast {
+            admin-state enable
+        }
+    }
+    neighbor 192.168.10.1 {
+        admin-state enable
+        peer-as 65001
+        peer-group PG-IPv4
+    }
+
+--{ running }--[  ]--
+A:root@RT-02# show network-instance default protocols bgp neighbor
+--------------------------------------------------------------------------------
+BGP neighbor summary for network-instance "default"
+Flags: S static, D dynamic, L discovered by LLDP, B BFD enabled, - disabled, * slow
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| Net-  | Peer  | Group | Flags | Peer- | State | Uptim | AFI/S | [Rx/A |
+| Inst  |       |       |       |  AS   |       |   e   |  AFI  | ctive |
+|       |       |       |       |       |       |       |       | /Tx]  |
++=======+=======+=======+=======+=======+=======+=======+=======+=======+
+| defau | 192.1 | PG-   | S     | 65001 | activ | -     |       |       |
+| lt    | 68.10 | IPv4  |       |       | e     |       |       |       |
+|       | .1    |       |       |       |       |       |       |       |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+
+--------------------------------------------------------------------------------
+Summary:
+1 configured neighbors, 0 configured sessions are established, 0 disabled peers
+0 dynamic peers
+
+--{ running }--[  ]--
+A:root@RT-02# info routing-policy
+
+--{ running }--[  ]--
+A:root@RT-02# show network-instance default protocols bgp summary
+--------------------------------------------------------------------------------
+BGP is enabled and up in network-instance "default"
+Global AS number  : 65002
+BGP identifier    : 192.168.10.2
+--------------------------------------------------------------------------------
+  Total paths               : None
+  Received routes           : None
+  Received and active routes: None
+  Total UP peers            : None
+  Configured peers          : 1, 0 are disabled
+  Dynamic peers             : None
+--------------------------------------------------------------------------------
+Default preferences
+  BGP Local Preference attribute: 100
+  EBGP route-table preference   : 170
+  IBGP route-table preference   : 170
+--------------------------------------------------------------------------------
+Wait for FIB install to advertise: True
+Send rapid withdrawals           : disabled
+--------------------------------------------------------------------------------
+Ipv4-unicast AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : 1
+    Max number of multipaths IBGP : 1
+    Multipath can transit multi AS: True
+--------------------------------------------------------------------------------
+Ipv6-unicast AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : N/A
+    Max number of multipaths IBGP : N/A
+    Multipath can transit multi AS: N/A
+--------------------------------------------------------------------------------
+EVPN-unicast AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : N/A
+    Max number of multipaths IBGP : N/A
+    Multipath can transit multi AS: N/A
+--------------------------------------------------------------------------------
+Route-target AFI/SAFI
+    Received routes               : 0
+    Received and active routes    : 0
+    Max number of multipaths EBGP : N/A
+    Max number of multipaths IBGP : N/A
+    Multipath can transit multi AS: N/A
+--------------------------------------------------------------------------------
+
+--{ running }--[  ]--
+A:root@RT-02# info interface ethernet-1/1
+    admin-state enable
+    subinterface 0 {
+        admin-state enable
+        ipv4 {
+            address 192.168.10.2/24 {
+            }
+        }
+    }
+
+--{ running }--[  ]--
+A:root@RT-02# show interface ethernet-1/1
+================================================================================
+ethernet-1/1 is up, speed 25G, type None
+  ethernet-1/1.0 is down, reason no-ip-config
+    Network-instances:
+      * Name: default (default)
+    Encapsulation   : null
+    Type            : routed
+    IPv4 addr    : 192.168.10.2/24 (static, None)
+--------------------------------------------------------------------------------
+================================================================================
+
+--{ running }--[  ]--
+A:root@RT-02# show network-instance default route-table ipv4-unicast summary
+
+--{ running }--[  ]--
+A:root@RT-02# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

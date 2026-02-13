@@ -1,0 +1,9 @@
+RT-02はOSPF area 12とarea 234のABRだが、area 0（バックボーン）に接続されていなかったため、エリア間ルーティングが機能せずRT-01が192.168.20.0/24への経路を持っていなかった。
+
+修正: RT-02にてarea 234を通じたRT-04（234.234.234.234）へのvirtual-linkを設定。
+
+router ospf 57
+ area 234
+  virtual-link 234.234.234.234
+
+commit

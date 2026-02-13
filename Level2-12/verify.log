@@ -1,0 +1,93 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+Session ID: a1a92295ddb75b447ff0b43248247946794fb4078737c66f5fc4bbf66bc3347e
+Trace ID: 9be88a07c0d91d30e09389e92cc30857
+nc_shi-001-cd5wg@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# grep -i 'Access-Accept\|MAB.*Accept\|MAB.*allow' /var/log/netcon/autth.log | tail -10
+[?2004lbr0: STA 02:42:ac:10:00:64 IEEE 802.1X: old identity 'netcon-user' updated with User-Name from Access-Accept 'netcon-user'
+[mabd] radclient output: Sent Access-Request Id 214 from 0.0.0.0:54038 to 192.168.20.10:1812 length 105 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Message-Authenticator = 0x00 | 	Cleartext-Password = "mab" | Received Access-Accept Id 214 from 192.168.20.10:1812 to 192.168.20.2:54038 length 28 | 	Reply-Message = "MAB OK"
+[mabd] MAB Access-Accept; allowing IOT MAC in bridge
+[?2004hroot@auth:/# tail -5 /var/log/netcon/auth.log
+[?2004l[mabd] detected IOT MAC on eth2; starting MAB attempts
+[mabd] radclient output: Sent Access-Request Id 214 from 0.0.0.0:54038 to 192.168.20.10:1812 length 105 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Message-Authenticator = 0x00 | 	Cleartext-Password = "mab" | Received Access-Accept Id 214 from 192.168.20.10:1812 to 192.168.20.2:54038 length 28 | 	Reply-Message = "MAB OK"
+[mabd] MAB Access-Accept; allowing IOT MAC in bridge
+[mabd] radclient output: Sent Access-Request Id 186 from 0.0.0.0:51649 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 186 from 0.0.0.0:51649 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 186 from 0.0.0.0:51649 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 186 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 5
+[?2004hroot@radius:/# cat /var/log/freeradius/radacct/192.168.20.2/detail-* 2>/dev/null  | tail -30
+[?2004lWed Feb 11 07:29:22 2026
+	Acct-Status-Type = Accounting-On
+	NAS-IP-Address = 192.168.20.2
+	NAS-Identifier = "netcon-auth"
+	Called-Station-Id = "AA-C1-AB-A5-72-8A:"
+	NAS-Port-Type = Wireless-802.11
+	Event-Timestamp = "Feb 11 2026 07:29:19 UTC"
+	Acct-Delay-Time = 3
+	Acct-Session-Id = "AE18604D16FC955D"
+	Acct-Unique-Session-Id = "9cef5cd406bb66e67f3f2cec036293ba"
+	Timestamp = 1770794962
+
+Wed Feb 11 07:29:23 2026
+	Acct-Status-Type = Start
+	Acct-Authentic = RADIUS
+	User-Name = "netcon-user"
+	NAS-IP-Address = 192.168.20.2
+	NAS-Identifier = "netcon-auth"
+	Called-Station-Id = "AA-C1-AB-A5-72-8A:"
+	NAS-Port-Type = Wireless-802.11
+	Service-Type = Framed-User
+	Calling-Station-Id = "02-42-AC-10-00-64"
+	Connect-Info = "CONNECT 0Mbps 802.11b"
+	Acct-Session-Id = "5872887D8E7CDDB2"
+	Event-Timestamp = "Feb 11 2026 07:29:23 UTC"
+	Acct-Delay-Time = 0
+	Acct-Unique-Session-Id = "e369b6f5c5b667c857df10a29720a2d9"
+	Timestamp = 1770794963
+
+[?2004hroot@radius:/# ls -la /var/log/freeradius/radacct/ 2>/dev/null
+[?2004ltotal 16
+drwx------ 3 freerad freerad 4096 Feb 11 07:29 .
+drwxr-xr-x 1 freerad adm     4096 Feb 11 07:29 ..
+drwx------ 2 freerad freerad 4096 Feb 11 07:29 192.168.20.2
+[?2004hroot@radius:/# ls -laR /var/log/freeradius/radacct/ 2>/dev/null
+[?2004l/var/log/freeradius/radacct/:
+total 16
+drwx------ 3 freerad freerad 4096 Feb 11 07:29 .
+drwxr-xr-x 1 freerad adm     4096 Feb 11 07:29 ..
+drwx------ 2 freerad freerad 4096 Feb 11 07:29 192.168.20.2
+
+/var/log/freeradius/radacct/192.168.20.2:
+total 12
+drwx------ 2 freerad freerad 4096 Feb 11 07:29 .
+drwx------ 3 freerad freerad 4096 Feb 11 07:29 ..
+-rw------- 1 freerad freerad  930 Feb 11 07:29 detail-20260211
+[?2004hroot@radius:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

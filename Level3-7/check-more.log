@@ -1,0 +1,257 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+Session ID: 2f16c3ddc2a3d44f0d1774f431fb0db714b48cbb5dd6658deb8c2239a9938238
+Trace ID: edb7d6909a9b79c6a124659dac21f20e
+nc_nag-004-cg68d@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 1
+[?2004hSV-01:~# gnmic --config /root/set-ospf-intLo-gnmic.yml set 2>&1
+[?2004ltarget "172.16.0.252" set request failed: target "172.16.0.252" SetRequest failed: rpc error: code = InvalidArgument desc = Path not valid - unknown element 'area'. Options are [instance]
+target "172.16.0.251" set request failed: target "172.16.0.251" SetRequest failed: rpc error: code = InvalidArgument desc = Path not valid - unknown element 'area'. Options are [instance]
+Error: one or more requests failed
+[?2004hSV-01:~# gnmic --config /root/get-route-by-ospf-gnmic.yml get 2>&1
+[?2004ltarget "172.16.0.251" Get request failed: "172.16.0.251:57400" GetRequest failed: rpc error: code = InvalidArgument desc = Path not valid - unknown element 'route'. Options are [ipv4-unicast, ipv6-unicast, next-hop-group, next-hop, mpls]
+Error: one or more requests failed
+[?2004hSV-01:~# gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path '/network-instance[name=default]/route-table/ipv4-unicast/route' 2>&1 | head -100
+[?2004l[
+  {
+    "source": "172.16.0.251:57400",
+    "timestamp": 1770792976455229625,
+    "time": "2026-02-11T06:56:16.455229625Z",
+    "updates": [
+      {
+        "Path": "srl_nokia-network-instance:network-instance[name=default]/route-table/srl_nokia-ip-route-tables:ipv4-unicast",
+        "values": {
+          "srl_nokia-network-instance:network-instance/route-table/srl_nokia-ip-route-tables:ipv4-unicast": {
+            "route": [
+              {
+                "active": true,
+                "dynamic-load-balancing": false,
+                "fib-programming": {
+                  "last-failed-operation-type": "none",
+                  "last-successful-operation-timestamp": "2026-02-11T02:16:27.947Z",
+                  "last-successful-operation-type": "add",
+                  "pending-operation-type": "none",
+                  "suppressed": false
+                },
+                "id": 4,
+                "ipv4-prefix": "10.10.10.1/32",
+                "last-app-update": "2026-02-11T02:16:27.946Z",
+                "leakable": false,
+                "leaked": false,
+                "metric": 0,
+                "next-hop-group": "28425526766",
+                "next-hop-group-network-instance": "default",
+                "origin-network-instance": "default",
+                "preference": 0,
+                "resilient-hash": false,
+                "route-owner": "net_inst_mgr",
+                "route-type": "srl_nokia-common:host"
+              },
+              {
+                "active": true,
+                "dynamic-load-balancing": false,
+                "fib-programming": {
+                  "last-failed-operation-type": "none",
+                  "last-successful-operation-timestamp": "2026-02-11T02:16:33.895Z",
+                  "last-successful-operation-type": "add",
+                  "pending-operation-type": "none",
+                  "suppressed": false
+                },
+                "id": 3,
+                "ipv4-prefix": "172.16.0.0/24",
+                "last-app-update": "2026-02-11T02:16:33.894Z",
+                "leakable": false,
+                "leaked": false,
+                "metric": 0,
+                "next-hop-group": "28425526770",
+                "next-hop-group-network-instance": "default",
+                "origin-network-instance": "default",
+                "preference": 0,
+                "resilient-hash": false,
+                "route-owner": "net_inst_mgr",
+                "route-type": "srl_nokia-common:local"
+              },
+              {
+                "active": true,
+                "dynamic-load-balancing": false,
+                "fib-programming": {
+                  "last-failed-operation-type": "none",
+                  "last-successful-operation-timestamp": "2026-02-11T02:16:33.895Z",
+                  "last-successful-operation-type": "add",
+                  "pending-operation-type": "none",
+                  "suppressed": false
+                },
+                "id": 3,
+                "ipv4-prefix": "172.16.0.251/32",
+                "last-app-update": "2026-02-11T02:16:33.894Z",
+                "leakable": false,
+                "leaked": false,
+                "metric": 0,
+                "next-hop-group": "28425526771",
+                "next-hop-group-network-instance": "default",
+                "origin-network-instance": "default",
+                "preference": 0,
+                "resilient-hash": false,
+                "route-owner": "net_inst_mgr",
+                "route-type": "srl_nokia-common:host"
+              },
+              {
+                "active": true,
+                "dynamic-load-balancing": false,
+                "fib-programming": {
+                  "last-failed-operation-type": "none",
+                  "last-successful-operation-timestamp": "2026-02-11T02:16:33.895Z",
+                  "last-successful-operation-type": "add",
+                  "pending-operation-type": "none",
+                  "suppressed": false
+                },
+                "id": 3,
+                "ipv4-prefix": "172.16.0.255/32",
+                "last-app-update": "2026-02-11T02:16:33.894Z",
+                "leakable": false,
+                "leaked": false,
+                "metric": 0,
+                "next-hop-group": "28425526769",
+[?2004hSV-01:~# gnmic set --help 2>&1 | head -60
+[?2004lrun gnmi set on targets
+
+Usage:
+  gnmic set [flags]
+
+Flags:
+      --commit-cancel                     cancel the commit
+      --commit-confirm                    confirm the commit ID
+      --commit-id string                  commit ID value
+      --commit-request                    start a commit confirmed transaction
+      --delete stringArray                set request path to be deleted
+      --delimiter string                  set update/replace delimiter between path, type, value (default ":::")
+      --dry-run                           prints the set request without initiating a gRPC connection
+  -h, --help                              help for set
+      --no-trim                           won't trim the input files
+      --prefix string                     set request prefix
+      --proto-file stringArray            set request from prototext file
+      --replace stringArray               set request path:::type:::value to be replaced, type must be one of [json json_ietf string int uint bool decimal float bytes ascii]
+      --replace-cli stringArray           a cli command to be sent as a set replace request
+      --replace-cli-file string           path to a file containing a list of commands that will be sent as a set replace request
+      --replace-file stringArray          set replace request value in a json/yaml file
+      --replace-path stringArray          set request path to be replaced
+      --replace-value stringArray         set replace request value
+      --request-file stringArray          set request template file(s)
+      --request-vars string               set request variables file
+      --rollback-duration duration        set the commit rollback duration
+      --target string                     set request target
+      --union-replace stringArray         set request path:::type:::value to be union-replaced, type must be one of [json json_ietf string int uint bool decimal float bytes ascii]
+      --union-replace-file stringArray    set request union_replace value in a json/yaml file
+      --union-replace-path stringArray    set request path for a union_replace
+      --union-replace-value stringArray   set request union_replace value
+      --update stringArray                set request path:::type:::value to be updated, type must be one of [json json_ietf string int uint bool decimal float bytes ascii]
+      --update-cli stringArray            a cli command to be sent as a set update request
+      --update-cli-file string            path to a file containing a list of commands that will be sent as a set update request
+      --update-file stringArray           set update request value in a json/yaml file
+      --update-path stringArray           set request path to be updated
+      --update-value stringArray          set update request value
+
+Global Flags:
+  -a, --address strings                  comma separated gnmi targets addresses
+      --api string                       gnmic api address
+      --auth-scheme string               authentication scheme to use for the target's username/password
+      --calculate-latency                calculate the delta between each message timestamp and the receive timestamp. JSON format only
+      --cluster-name string              cluster name the gnmic instance belongs to, this is used for target loadsharing via a locker (default "default-cluster")
+      --config string                    main config file
+  -d, --debug                            debug mode
+      --dir stringArray                  YANG dir(s)
+      --enable-pprof                     enable go pprof
+  -e, --encoding string                  one of ["json" "bytes" "proto" "ascii" "json_ietf"]. Case insensitive (default "json")
+      --exclude stringArray              YANG module names to be excluded
+      --file stringArray                 YANG file(s)
+      --format string                    output format, one of: ["json" "protojson" "prototext" "event" "proto" "flat"]
+      --gzip                             enable gzip compression on gRPC connections
+      --insecure                         insecure connection
+      --instance-name string             gnmic instance name
+      --log                              write log messages to stderr
+      --log-file string                  log file path
+      --log-tls-secret                   enable logging of a TLS pre-master secret to a file
+      --max-msg-size int                 max grpc msg size (default 536870912)
+  -H, --metadata key=value               add metadata to gRPC requests (key=value) (default [])
+[?2004hSV-01:~# gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path '/interface[name=lo0]/subinterface[index=0]' 2>&1
+[?2004l[
+  {
+    "source": "172.16.0.251:57400",
+    "timestamp": 1770792986589054472,
+    "time": "2026-02-11T06:56:26.589054472Z",
+    "updates": [
+      {
+        "Path": "srl_nokia-interfaces:interface[name=lo0]/subinterface[index=0]",
+        "values": {
+          "srl_nokia-interfaces:interface/subinterface": {
+            "admin-state": "enable",
+            "ifindex": 1073741825,
+            "ipv4": {
+              "address": [
+                {
+                  "ip-prefix": "10.10.10.1/32",
+                  "origin": "static",
+                  "primary": [
+                    null
+                  ],
+                  "status": "preferred"
+                }
+              ],
+              "admin-state": "enable",
+              "allow-directed-broadcast": false,
+              "srl_nokia-interfaces-nbr:arp": {
+                "duplicate-address-detection": true,
+                "learn-unsolicited": false,
+                "proxy-arp": false,
+                "timeout": 14400
+              },
+              "unnumbered": {
+                "admin-state": "disable"
+              }
+            },
+            "ipv6": {
+              "admin-state": "disable",
+              "srl_nokia-interfaces-nbr:neighbor-discovery": {
+                "duplicate-address-detection": true,
+                "learn-unsolicited": "none",
+                "limit": {
+                  "log-only": false,
+                  "warning-threshold-pct": 90
+                },
+                "proxy-nd": false,
+                "reachable-time": 30,
+                "stale-time": 14400
+              },
+              "srl_nokia-interfaces-router-adv:router-advertisement": {
+                "router-role": {
+                  "admin-state": "disable",
+                  "current-hop-limit": 64,
+                  "managed-configuration-flag": false,
+                  "max-advertisement-interval": 600,
+                  "min-advertisement-interval": 200,
+                  "other-configuration-flag": false,
+                  "reachable-time": 0,
+                  "retransmit-time": 0,
+                  "router-lifetime": 1800
+                }
+              }
+            },
+            "last-change": "2026-02-11T02:16:27.932Z",
+            "name": "lo0.0",
+            "oper-state": "up"
+          }
+        }
+      }
+    ]
+  }
+]
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 

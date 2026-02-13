@@ -1,0 +1,72 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: 6636071fb1ac0f86be6a84ae8e265a8856338d69448551cf945d4a01d95c94bf
+Trace ID: ac00a7302638da56fc8edef7409fd0d3
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show arp
+Address         Age (sec)  Hardware Addr   Interface
+100.64.0.6        0:03:09  fa75.38a1.bcb2  Management0
+100.64.0.7        0:01:44  d66e.d41d.320c  Management0
+100.64.0.8        0:00:25  5220.c673.22ec  Management0
+RT-01#show ipv6 neighbors
+IPv6 Address                                  Age Hardware Addr   Interface
+fe80::a8c1:abff:fe22:d80d                 3:24:24 aac1.ab22.d80d  Et1
+fe80::a8c1:abff:fe82:9758                 3:09:59 aac1.ab82.9758  Et2
+RT-01#ping 10.1.2.2 repeat 3
+PING 10.1.2.2 (10.1.2.2) 72(100) bytes of data.
+80 bytes from 10.1.2.2: icmp_seq=1 ttl=64 time=0.153 ms
+80 bytes from 10.1.2.2: icmp_seq=2 ttl=64 time=0.019 ms
+80 bytes from 10.1.2.2: icmp_seq=3 ttl=64 time=0.014 ms
+
+--- 10.1.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.014/0.062/0.153/0.064 ms, ipg/ewma 0.163/0.121 ms
+RT-01#ping 10.1.3.2 repeat 3
+PING 10.1.3.2 (10.1.3.2) 72(100) bytes of data.
+80 bytes from 10.1.3.2: icmp_seq=1 ttl=64 time=0.164 ms
+80 bytes from 10.1.3.2: icmp_seq=2 ttl=64 time=0.016 ms
+80 bytes from 10.1.3.2: icmp_seq=3 ttl=64 time=0.013 ms
+
+--- 10.1.3.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.013/0.064/0.164/0.070 ms, ipg/ewma 0.129/0.129 ms
+RT-01#show ip arp Ethernet1
+% Invalid input
+RT-01#show interfaces Ethernet1 counters
+Port                           InOctets     InUcastPkts     InMcastPkts     InBcastPkts
+Et1                             1022537              17            8773               4
+
+Port                          OutOctets    OutUcastPkts    OutMcastPkts    OutBcastPkts
+Et1                                   0               0               0               0
+RT-01#show interfaces Ethernet2 counters
+Port                           InOctets     InUcastPkts     InMcastPkts     InBcastPkts
+Et2                             1022477              13            8775               4
+
+Port                          OutOctets    OutUcastPkts    OutMcastPkts    OutBcastPkts
+Et2                                   0               0               0               0
+RT-01#show interfaces status
+Port       Name   Status       Vlan     Duplex Speed  Type            Flags Encapsulation
+Et1               connected    routed   full   1G     EbraTestPhyPort                   
+Et2               connected    routed   full   1G     EbraTestPhyPort                   
+Ma0               connected    routed   a-full a-1G   10/100/1000                       
+
+RT-01#show ip ospf neighbor detail
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

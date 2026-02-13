@@ -1,0 +1,92 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 75c9d9706373a670e9cdc7503ec66f181d941ba46e608369e1ca4f66bb646bb6
+Trace ID: 658d593072c95c97c9f333a9da8baf2a
+nc_nag-005-fzt9z@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 03:11:05 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 03:13:16.153 UTC
+RP/0/RP0/CPU0:RT-01#show ip route ospf
+Wed Feb 11 03:13:16.210 UTC
+
+O    2.2.2.2/32 [110/2] via 10.0.0.2, 14:18:27, GigabitEthernet0/0/0/1
+O    3.3.3.3/32 [110/2] via 10.0.0.9, 00:00:35, GigabitEthernet0/0/0/2
+O    10.0.0.4/30 [110/2] via 10.0.0.2, 14:18:27, GigabitEthernet0/0/0/1
+                 [110/2] via 10.0.0.9, 14:18:27, GigabitEthernet0/0/0/2
+RP/0/RP0/CPU0:RT-01#show bgp ipv4 unicast 192.168.200.0/24
+Wed Feb 11 03:13:16.292 UTC
+BGP routing table entry for 192.168.200.0/24
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                 10           10
+Last Modified: Feb 11 03:12:51.092 for 00:00:25
+Paths: (2 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Not advertised to any peer
+  65200
+    2.2.2.2 (metric 2) from 2.2.2.2 (2.2.2.2)
+      Origin IGP, localpref 100, valid, internal, best, group-best, multipath
+      Received Path ID 0, Local Path ID 1, version 10
+  Path #2: Received by speaker 0
+  Not advertised to any peer
+  65200
+    3.3.3.3 (metric 2) from 3.3.3.3 (3.3.3.3)
+      Origin IGP, localpref 100, valid, internal, multipath
+      Received Path ID 0, Local Path ID 0, version 0
+show bgp ipv4 unicast 192.168.200.0/24 bestpath-compare
+show ip route bgp
+exit
+RP/0/RP0/CPU0:RT-01#show bgp ipv4 unicast 192.168.200.0/24 bestpath-compare
+Wed Feb 11 03:13:16.357 UTC
+BGP routing table entry for 192.168.200.0/24
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                 10           10
+    Flags: 0x00023201+0x20010000+0x00000000 multipath; 
+Last Modified: Feb 11 03:12:51.092 for 00:00:25
+Paths: (2 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x2000000001070005+0x00, import: 0x020
+  Not advertised to any peer
+  65200
+    2.2.2.2 (metric 2) from 2.2.2.2 (2.2.2.2), if-handle 0x00000000
+      Origin IGP, localpref 100, valid, internal, best, group-best, multipath
+      Received Path ID 0, Local Path ID 1, version 10
+      best of AS 65200, Overall best
+  Path #2: Received by speaker 0
+  Flags: 0x2000000000010007+0x00, import: 0x020
+  Not advertised to any peer
+  65200
+    3.3.3.3 (metric 2) from 3.3.3.3 (3.3.3.3), if-handle 0x00000000
+      Origin IGP, localpref 100, valid, internal, multipath
+      Received Path ID 0, Local Path ID 0, version 0
+      iBGP multi-path
+RP/0/RP0/CPU0:RT-01#show ip route bgp
+Wed Feb 11 03:13:16.419 UTC
+
+B    192.168.200.0/24 [200/0] via 2.2.2.2, 00:00:25
+                      [200/0] via 3.3.3.3, 00:00:25
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 

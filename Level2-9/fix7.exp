@@ -1,0 +1,82 @@
+#!/usr/bin/expect -f
+set timeout 20
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-002-gz7v4"
+set ssh_pass "P@ssw0rd"
+
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+send "2\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+send "servicein\r"
+sleep 3
+expect "#"
+
+send "configure terminal\r"
+expect "#"
+
+# First, re-add quiesce to unit System
+send "maintenance\r"
+expect "#"
+send "unit System\r"
+expect "#"
+send "quiesce\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Now configure the BGP maintenance profile directly in router bgp
+send "router bgp 65002\r"
+expect "#"
+send "maintenance ?\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# The maintenance config under router bgp only has "receiver"
+# Let me check if there's a "sender" or "initiator" option
+send "router bgp 65002\r"
+expect "#"
+send "neighbor NETCON maintenance ?\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Let me try a different approach - use the bgp group maintenance profile
+send "maintenance\r"
+expect "#"
+send "unit System\r"
+expect "#"
+send "group bgp AllBgpNeighborVrf-default\r"
+expect "#"
+send "?\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "exit\r"
+expect "#"
+send "end\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

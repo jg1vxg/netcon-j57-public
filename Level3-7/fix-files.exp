@@ -1,0 +1,63 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/fix-files.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re "\\$|#"
+sleep 1
+
+# First, restore from backup to start fresh
+send "cp /var/tmp/set-ospf-intLo-gnmic.yml /root/set-ospf-intLo-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 1
+
+send "cp /var/tmp/get-route-by-ospf-gnmic.yml /root/get-route-by-ospf-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 1
+
+# Now fix set-ospf-intLo-gnmic.yml
+# Issues:
+# 1. Path missing instance[name=main] between ospf and area
+# 2. Wildcard keys instead of specific values
+# 3. Trailing slash on path
+send "cat > /root/set-ospf-intLo-gnmic.yml << 'ENDOFFILE'\nusername: admin\n\ncommon_srl_subscriptions: &common_srl_subs\n  skip-verify: true\n  insecure: false\n  password: NokiaSrl1!\n\ntargets:\n  172.16.0.251: *common_srl_subs\n  172.16.0.252: *common_srl_subs\n\nset-replace-path:\n  - /network-instance\\[name=default\\]/protocols/ospf/instance\\[name=main\\]/area\\[area-id=0.0.0.0\\]/interface\\[interface-name=lo0.0\\]/admin-state\n\nset-replace-value:\n  - enable\nENDOFFILE\r"
+expect -re "\\$|#"
+sleep 2
+
+# Fix get-route-by-ospf-gnmic.yml
+# Issues:
+# 1. Path is /network-instance[name=default]/route-table/route/ - missing ipv4-unicast level and using 'route' directly
+# 2. Need to filter for OSPF routes only
+send "cat > /root/get-route-by-ospf-gnmic.yml << 'ENDOFFILE'\nusername: admin\n\ncommon_srl_subscriptions: &common_srl_subs\n  skip-verify: true\n  insecure: false\n  password: NokiaSrl1!\n  encoding: json_ietf\n\ntargets:\n  172.16.0.251: *common_srl_subs\n\nget-path:\n  - /network-instance\\[name=default\\]/route-table/ipv4-unicast/route\\[route-type=srl_nokia-common:ospfv2\\]\nENDOFFILE\r"
+expect -re "\\$|#"
+sleep 2
+
+# Verify the files look correct
+send "echo '=== SET FILE ===' && cat /root/set-ospf-intLo-gnmic.yml && echo '=== END ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+send "echo '=== GET FILE ===' && cat /root/get-route-by-ospf-gnmic.yml && echo '=== END ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+# Now test - first the set
+send "gnmic --config /root/set-ospf-intLo-gnmic.yml set 2>&1\r"
+expect -re "\\$|#"
+sleep 10
+
+# Wait a moment for OSPF to converge
+send "sleep 5\r"
+expect -re "\\$|#"
+sleep 6
+
+# Now test the get
+send "gnmic --config /root/get-route-by-ospf-gnmic.yml get 2>&1\r"
+expect -re "\\$|#"
+sleep 10
+
+send "exit\r"
+expect eof

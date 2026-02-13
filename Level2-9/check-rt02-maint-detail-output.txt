@@ -1,0 +1,172 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 69316257aa4b134083d48f4a563054a8b3c4b8782a986ccc778185f511e639f4
+Trace ID: 2473f1d25a076604d1f64f21af37d654
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#
+===== RT-02 SHOW MAINTENANCE =====
+show maintenance
+Flags:
+o - On-boot maintenance
+v - Violating traffic threshold
+
+                                      Time since    Aggregate Rate (Mbps)      
+Unit Name        Status               last change           In        Out Flags
+---------------- ------------------ --------------- ---------- ---------- -----
+System           Under Maintenance    0:00:02 ago         0.00       0.00      
+
+RT-02#
+===== RT-02 SHOW MAINTENANCE UNIT System =====
+show maintenance unit System
+Unit Name: System
+   Origin: Built-in
+   Status: Under Maintenance
+   Unit Profile: Default
+   Time Since Last State Change: 0:00:02 ago
+   Bgp Groups: 
+     AllBgpNeighborVrf-default
+   Interface Groups: 
+     AllEthernetInterface
+   History: 
+    2026-02-11 00:16:49  old state: 'maintenanceModeEnter' to new state: 'underMaintenance' 0:00:02 ago
+    2026-02-11 00:15:38  old state: 'active' to new state: 'maintenanceModeEnter' 0:01:13 ago
+
+RT-02#
+===== RT-02 SHOW MAINTENANCE PROFILE =====
+show maintenance profile
+RT-02#
+===== RT-02 SHOW RUNNING-CONFIG ALL SECTION MAINTENANCE =====
+show running-config all section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+maintenance
+   unit System
+      quiesce
+router bgp 65002
+   maintenance receiver route-map default local-preference 0
+   address-family evpn
+      no designated-forwarder election candidate maintenance excluded
+      no designated-forwarder election maintenance local hold-time
+RT-02#
+===== RT-02 SHOW BGP NEIGHBORS DETAIL =====
+show ip bgp peer-group NETCON
+BGP peer-group is NETCON
+  BGP version 4
+  Interface peer-group members:
+    VRF default:
+      fe80::a8c1:abff:fe42:7e17%Et2, state: Established
+        Negotiated MP Capabilities:
+            IPv4 Unicast: Yes
+            IPv4 Multicast: No
+            IPv4 with MPLS Labels: No
+            MVPN-IPv4: No
+            IPv4 SR-TE: No
+            Dps: No
+            VPN-IPv4: No
+            RT Membership: No
+            IPv4 Flowspec: No
+            IPv4 Flowspec VPN: No
+            IPv6 Unicast: No
+            IPv6 Multicast: No
+            IPv6 with MPLS Labels: No
+            IPv6 SR-TE: No
+            VPN-IPv6: No
+            IPv6 Flowspec: No
+            IPv6 Flowspec VPN: No
+            L2VPN VPLS: No
+            L2VPN EVPN: No
+            Link State: No
+      fe80::a8c1:abff:fed0:8620%Et1, state: Established
+        Negotiated MP Capabilities:
+            IPv4 Unicast: Yes
+            IPv4 Multicast: No
+            IPv4 with MPLS Labels: No
+            MVPN-IPv4: No
+            IPv4 SR-TE: No
+            Dps: No
+            VPN-IPv4: No
+            RT Membership: No
+            IPv4 Flowspec: No
+            IPv4 Flowspec VPN: No
+            IPv6 Unicast: No
+            IPv6 Multicast: No
+            IPv6 with MPLS Labels: No
+            IPv6 SR-TE: No
+            VPN-IPv6: No
+            IPv6 Flowspec: No
+            IPv6 Flowspec VPN: No
+            L2VPN VPLS: No
+            L2VPN EVPN: No
+            Link State: No
+RT-02#
+===== RT-02 SHOW ROUTE-MAP ALL =====
+show route-map
+route-map PERMIT_ALL permit 10
+  Description:
+  Match clauses:
+    match ip address prefix-list ALL_ROUTE
+  SubRouteMap:
+  Set clauses:
+RT-02#
+===== RT-02 BGP PATHS =====
+show ip bgp
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65002
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      10.1.0.0/24            fe80::a8c1:abff:fed0:8620%Et1 0       -          100     0       65001 i
+ * >      10.2.0.0/24            fe80::a8c1:abff:fe42:7e17%Et2 0       -          100     0       65004 i
+RT-02#
+===== RT-02 BGP NEIGHBOR Et2 ADV-ROUTES =====
+show ip bgp neighbors fe80::a8c1:abff:fe42:7e17%Et2 advertised-routes
+% Invalid input
+RT-02#
+===== RT-02 BGP NEIGHBOR Et1 ROUTES =====
+show ip bgp neighbors fe80::a8c1:abff:fed0:8620%Et1 routes
+% Invalid input
+RT-02#
+===== RT-02 RUNNING SERVICEIN =====
+servicein
+RT-02#
+===== RT-02 SHOW MAINTENANCE AFTER SERVICEIN =====
+show maintenance
+Flags:
+o - On-boot maintenance
+v - Violating traffic threshold
+
+                                      Time since    Aggregate Rate (Mbps)      
+Unit Name        Status               last change           In        Out Flags
+---------------- ------------------ --------------- ---------- ---------- -----
+System           Not Under            0:00:02 ago            -          -      
+                 Maintenance                                                   
+
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

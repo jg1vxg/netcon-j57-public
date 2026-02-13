@@ -1,0 +1,204 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: c7cc0cdf4cddfb23d9ce512bd1714dcaca16a2b764ea83a30929436d8e5de351
+Trace ID: 3527b39dd05570b8cd45709f45f522f1
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# which hostapd
+[?2004l/usr/sbin/hostapd
+[?2004hroot@auth:/# ps aux
+[?2004lbash: ps: command not found
+[?2004hroot@auth:/# ip addr
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr cac3:848e:3eba::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1343: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether f2:2d:b0:02:69:3a brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.27/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+9: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default qlen 1000
+    link/ether aa:c1:ab:70:9e:cf brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::8052:87ff:fe97:234f/64 scope link 
+       valid_lft forever preferred_lft forever
+1346: eth1@if1347: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue master br0 state UP group default 
+    link/ether aa:c1:ab:9f:b4:29 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::a8c1:abff:fe9f:b429/64 scope link 
+       valid_lft forever preferred_lft forever
+1348: eth3@if1349: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:c1:ab:3a:4d:db brd ff:ff:ff:ff:ff:ff link-netnsid 2
+    inet 192.168.20.2/24 scope global eth3
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe3a:4ddb/64 scope link 
+       valid_lft forever preferred_lft forever
+1350: eth4@if1351: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue master br0 state UP group default 
+    link/ether aa:c1:ab:71:05:b1 brd ff:ff:ff:ff:ff:ff link-netnsid 4
+    inet6 fe80::a8c1:abff:fe71:5b1/64 scope link 
+       valid_lft forever preferred_lft forever
+1353: eth2@if1352: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue master br0 state UP group default 
+    link/ether aa:c1:ab:70:9e:cf brd ff:ff:ff:ff:ff:ff link-netnsid 3
+    inet6 fe80::a8c1:abff:fe70:9ecf/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004hroot@auth:/# ls /etc/hostapd/
+[?2004lhostapd.conf  ifupdown.sh
+[?2004hroot@auth:/# cat /etc/hostapd/hostapd.conf
+[?2004l# hostapd wired 802.1X authenticator
+ctrl_interface=/var/run/hostapd
+ctrl_interface_group=0
+
+logger_syslog=-1
+logger_stdout=-1
+logger_syslog_level=2
+logger_stdout_level=2
+
+driver=wired
+ieee8021x=1
+use_pae_group_addr=1
+
+# hostapd listens on bridge br0 (created at runtime)
+interface=br0
+
+# RADIUS client
+own_ip_addr=192.168.20.2
+nas_identifier=netcon-auth
+
+auth_server_addr=192.168.20.10
+auth_server_port=1812
+auth_server_shared_secret=netcon123
+
+acct_server_addr=192.168.20.10
+acct_server_port=1813
+acct_server_shared_secret=netcon123
+[?2004hroot@auth:/# ls /etc/
+[?2004ladduser.conf		freeradius  kernel	   os-release	rmt
+alternatives		fstab	    ld.so.cache    pam.conf	security
+apparmor.d		gai.conf    ld.so.conf	   pam.d	selinux
+apt			group	    ld.so.conf.d   passwd	shadow
+bash.bashrc		group-	    libaudit.conf  passwd-	shadow-
+bindresvport.blacklist	gshadow     libnl-3	   profile	shells
+ca-certificates		gshadow-    localtime	   profile.d	skel
+ca-certificates.conf	gss	    login.defs	   python3	ssl
+cron.d			host.conf   logrotate.d    python3.11	subgid
+cron.daily		hostapd     mime.types	   rc0.d	subuid
+dbus-1			hostname    mke2fs.conf    rc1.d	systemd
+debconf.conf		hosts	    motd	   rc2.d	terminfo
+debian_version		ifplugd     mtab	   rc3.d	timezone
+default			init.d	    netconfig	   rc4.d	update-motd.d
+deluser.conf		inputrc     network	   rc5.d	wpa_supplicant
+dpkg			iproute2    nftables.conf  rc6.d	xattr.conf
+e2scrub.conf		issue	    nsswitch.conf  rcS.d
+environment		issue.net   opt		   resolv.conf
+[?2004hroot@auth:/# dpkg -l | grep -i 802
+[?2004lii  wpasupplicant               2:2.10-12+deb12u3      amd64        client support for WPA and WPA2 (IEEE 802.11i)
+[?2004hroot@auth:/# dpkg -l | grep -i hostap
+[?2004lii  hostapd                     2:2.10-12+deb12u3      amd64        access point and authentication server for Wi-Fi and Ethernet
+[?2004hroot@auth:/# dpkg -l | grep -i wpa
+[?2004lii  wpasupplicant               2:2.10-12+deb12u3      amd64        client support for WPA and WPA2 (IEEE 802.11i)
+[?2004hroot@auth:/# find / -name '*.conf' 2>/dev/null | grep -i 'hostap\|802\|wpa\|eap\||radius\|dot1x\|mab'
+[?2004l/etc/hostapd/hostapd.conf
+/etc/freeradius/3.0/templates.conf
+/etc/freeradius/3.0/clients.conf
+/etc/freeradius/3.0/mods-config/unbound/default.conf
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/extras/voip-postpaid.conf
+/etc/freeradius/3.0/mods-config/sql/main/mongo/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mysql/extras/wimax/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/monthlycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/weeklycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/dailycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/noresetcounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/expire_on_login.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/monthlycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/weeklycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/dailycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/noresetcounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/expire_on_login.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/monthlycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/weeklycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/dailycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/noresetcounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/expire_on_login.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/mongo/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/cui/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/cui/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/cui/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/mssql/queries.conf
+/etc/freeradius/3.0/radiusd.conf
+/etc/freeradius/3.0/experimental.conf
+/etc/freeradius/3.0/proxy.conf
+/etc/freeradius/3.0/trigger.conf
+/etc/dbus-1/system.d/wpa_supplicant.conf
+/config/mab.conf
+[?2004hroot@auth:/# systemctl list-units --type=service | grep -i 'run\|hostap\|wpa\|raddius\|eap\|auth'
+[?2004lbash: systemctl: command not found
+[?2004hroot@auth:/# cat /etc/nftables.conf 2>/dev/null || echo 'no nftables'
+[?2004l#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+	chain input {
+		type filter hook input priority filter;
+	}
+	chain forward {
+		type filter hook forward priority filter;
+	}
+	chain output {
+		type filter hook output priority filter;
+	}
+}
+[?2004hroot@auth:/# iptables -L -n 2>/dev/null
+[?2004l[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

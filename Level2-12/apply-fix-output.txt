@@ -1,0 +1,42 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: 2b6dfcdbcad07e6167a503926aeb245893d02a25e851dcf5407bc211b8e1b428
+Trace ID: f3e8c493a6bb63027fa210070afc9a55
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# od -c /usr/sbin/hostapd | grep -i mab | head -5
+[?2004l[?2004hroot@auth:/# cat > /tmp/test_mab.conf << 'TESTEOF'
+[?2004l[?2004h> interface=br0
+[?2004l[?2004h> driver=wired
+[?2004l[?2004h> ieee8021x=1
+[?2004l[?2004h> use_pae_group_addr=1
+[?2004l[?2004h> mab=1
+[?2004l[?2004h> TESTEOF
+[?2004l[?2004hroot@auth:/# hostapd -t -dd /tmp/test_mab.conf 2>&1 | head -50
+[?2004l1770775683.485311: random: getrandom() support available
+1770775683.485351: Configuration file: /tmp/test_mab.conf
+1770775683.485445: Line 5: unknown configuration item 'mab'
+1770775683.485474: Invalid IEEE 802.1X configuration (no EAP authenticator configured).
+1770775683.485480: 2 errors found in configuration file '/tmp/test_mab.conf'
+1770775683.485487: Failed to set up interface with /tmp/test_mab.conf
+1770775683.485490: hostapd_init: free iface 0x5f1c990905e0
+1770775683.485491: Failed to initialize interface
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

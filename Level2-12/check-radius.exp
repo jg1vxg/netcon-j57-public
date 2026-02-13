@@ -1,0 +1,47 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "5\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/clients.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/users\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/mods-enabled/eap\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/sites-enabled/default\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ls /etc/freeradius/3.0/mods-enabled/\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/mods-enabled/mab\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/policy.d/filter\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/radiusd.conf | head -100\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "freeradius -v\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "systemctl status freeradius\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "journalctl -u freeradius --no-pager -n 50\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

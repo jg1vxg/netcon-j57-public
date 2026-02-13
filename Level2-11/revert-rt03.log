@@ -1,0 +1,76 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+Session ID: 2135af9ded9210888cb0020a4085759f6cd5cfd7761605b693dcffcfd9c9c63b
+Trace ID: c8dd26e6451ed12e4f4c2003c479eb7d
+nc_kaz-007-fxtb7@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 1
+
+Cisco NX-OS Software
+Copyright (c) 2002-2025, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+RT-03# terminal length 0
+RT-03# configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+RT-03(config)# interface Ethernet1/1
+RT-03(config-if)# no ip router ospf 1 area 0.0.0.0
+RT-03(config-if)# ip router ospf 1 area 0.0.0.57
+RT-03(config-if)# interface Ethernet1/2
+RT-03(config-if)# no ip router ospf 1 area 0.0.0.57
+RT-03(config-if)# ip router ospf 1 area 0.0.0.0
+RT-03(config-if)# end
+RT-03# show ip ospf neighbor
+ OSPF Process ID 1 VRF default
+ Total number of neighbors: 2
+ Neighbor ID     Pri State            Up Time  Address         Interface
+ 2.2.2.2           1 FULL/DR          00:00:09 10.0.23.2       Eth1/1 
+ 4.4.4.4           1 FULL/DR          00:00:05 10.0.34.4       Eth1/2 
+RT-03# show ip route ospf
+IP Route Table for VRF "default"
+'*' denotes best ucast next-hop
+'**' denotes best mcast next-hop
+'[x/y]' denotes [preference/metric]
+'%<string>' in via output denotes VRF <string>
+
+10.0.12.0/24, ubest/mbest: 1/0
+    *via 10.0.23.2, Eth1/1, [110/140], 00:00:05, ospf-1, intra
+192.168.10.0/24, ubest/mbest: 1/0
+    *via 10.0.23.2, Eth1/1, [110/20], 00:00:05, ospf-1, type-2
+192.168.20.0/24, ubest/mbest: 1/0
+    *via 10.0.23.2, Eth1/1, [110/20], 00:00:05, ospf-1, type-2
+
+RT-03# exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

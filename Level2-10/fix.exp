@@ -1,0 +1,82 @@
+#!/usr/bin/expect -f
+set timeout 15
+set ssh_info [exec cat /tmp/ssh-info-9488b7e4-6196-4f4c-8cbf-216800898f1b.txt]
+regexp {"user":\s*"([^"]+)"} $ssh_info -> user
+regexp {"host":\s*"([^"]+)"} $ssh_info -> host
+regexp {"port":\s*"([^"]+)"} $ssh_info -> port
+regexp {"password":\s*"([^"]+)"} $ssh_info -> password
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$password\r"
+expect "Your select:"
+sleep 1
+
+# ==== Fix RT-02: redistribute OSPF into BGP ====
+puts "\n\n===== FIXING RT-02 ====="
+send "2\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "enable\r"
+expect { "Password:" { send "\r" } "#" {} }
+sleep 1
+send "configure terminal\r"
+expect "(config)#"
+sleep 1
+
+# Redistribute OSPF into BGP so RT-01 learns 192.168.20.0/24 via BGP
+send "router bgp 65002\r"
+expect "(config-router)#"
+sleep 1
+send "redistribute ospf 57 match internal external 1 external 2\r"
+expect "(config-router)#"
+sleep 1
+send "end\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show ip bgp\r"
+expect "#"
+sleep 1
+send "show ip bgp neighbors 10.0.12.1 advertised-routes\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ==== Verify on RT-01 ====
+puts "\n\n===== VERIFY RT-01 ====="
+send "1\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "terminal length 0\r"
+expect { ">" {} "#" {} }
+sleep 1
+# Wait a bit for BGP convergence
+sleep 3
+send "show ip route 192.168.20.0\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "show ip bgp\r"
+expect { ">" {} "#" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ==== Test ping from SV-01 ====
+puts "\n\n===== PING TEST ====="
+send "5\r"
+expect { "\\$" {} "#" {} ">" {} }
+sleep 1
+send "ping -c 5 192.168.20.200\r"
+expect { "\\$" {} "#" {} ">" {} }
+sleep 8
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

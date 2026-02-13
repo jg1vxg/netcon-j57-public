@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_ats-001-4zwtf@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect "#"
+sleep 1
+
+# Check DNS resolution
+send "dig www.example.com @192.0.2.10\r"
+expect "#"
+sleep 1
+
+# Check /etc/resolv.conf on client
+send "cat /etc/resolv.conf\r"
+expect "#"
+sleep 1
+
+# Test 1: First request to / (should get 200 and MISS)
+send "curl -v http://www.example.com/ 2>&1\r"
+expect "#"
+sleep 1
+
+# Test 2: Second request to / (should get 200 and HIT)
+send "curl -v http://www.example.com/ 2>&1\r"
+expect "#"
+sleep 1
+
+# Test 3: Request to /now (should get MISS and cache-control: no-store)
+send "curl -v http://www.example.com/now 2>&1\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,223 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-012-9hsnh@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 0f46cf049f7345f99dce0dec214f0cd3dae88c28a0ccfaba9d35040fd19453a3
+Trace ID: 6fca440c167557c072ee30208610d05d
+nc_kaz-012-9hsnh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== FIXING RT-02 =====
+2
+
+
+RT-02#enable
+RT-02#terminal length 0
+RT-02#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-02(config)#interface GigabitEthernet4
+RT-02(config-if)#no ip ospf cost
+RT-02(config-if)#exit
+RT-02(config)#router ospf 57
+RT-02(config-router)#redistribute bgp 65002 subnets metric 1 metric-type 1
+RT-02(config-router)#exit
+RT-02(config)#router bgp 65002
+RT-02(config-router)#redistribute ospf 57 match internal external 1 external $e ospf 57 match internal external 1 external 2         
+RT-02(config-router)#end
+RT-02#show ip ospf database external
+
+            OSPF Router with ID (2.2.2.2) (Process ID 57)
+
+		Type-5 AS External Link States
+
+  LS age: 1527
+  Options: (No TOS-capability, DC, Upward)
+  LS Type: AS External Link
+  Link State ID: 192.168.10.0 (External Network Number )
+  Advertising Router: 1.1.1.1
+  LS Seq Number: 80000010
+  Checksum: 0x4964
+  Length: 36
+  Network Mask: /24
+	Metric Type: 1 (Comparable directly to link state metric)
+	MTID: 0 
+	Metric: 1 
+	Forward Address: 0.0.0.0
+	External Route Tag: 0
+
+  LS age: 203
+  Options: (No TOS-capability, DC, Upward)
+  LS Type: AS External Link
+  Link State ID: 192.168.10.0 (External Network Number )
+  Advertising Router: 2.2.2.2
+  LS Seq Number: 80000001
+  Checksum: 0x9937
+  Length: 36
+  Network Mask: /24
+	Metric Type: 1 (Comparable directly to link state metric)
+	MTID: 0 
+	Metric: 1 
+	Forward Address: 0.0.0.0
+	External Route Tag: 65001
+
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== FIXING RT-03 =====
+3
+
+
+RT-03#enable
+RT-03#terminal length 0
+RT-03#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-03(config)#interface GigabitEthernet4
+RT-03(config-if)#ip ospf cost 100
+RT-03(config-if)#end
+RT-03#show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          57    0               3.3.3.3/32         1     LOOP  0/0
+Gi4          57    0               10.0.34.3/24       100   BDR   1/1
+Gi3          57    0               10.0.23.3/24       1     DR    1/1
+Gi2          57    0               10.0.13.3/24       1     DR    1/1
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== VERIFY RT-04 =====
+4
+
+
+RT-04>terminal length 0
+RT-04>show ip route 192.168.10.0
+Routing entry for 192.168.10.0/24
+  Known via "ospf 57", distance 110, metric 3
+  Tag 65001, type extern 1
+  Last update from 10.0.34.3 on GigabitEthernet4, 00:04:46 ago
+  Routing Descriptor Blocks:
+  * 10.0.34.3, from 2.2.2.2, 00:04:46 ago, via GigabitEthernet4
+      Route metric is 3, traffic share count is 1
+      Route tag 65001
+RT-04>show ip route 192.168.20.0
+Routing entry for 192.168.20.0/24, 2 known subnets
+  Attached (2 connections)
+  Variably subnetted with 2 masks
+C        192.168.20.0/24 is directly connected, GigabitEthernet5
+L        192.168.20.4/32 is directly connected, GigabitEthernet5
+RT-04>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.34.3, 08:45:14, GigabitEthernet4
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/3] via 10.0.34.3, 08:45:09, GigabitEthernet4
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.34.3, 08:45:14, GigabitEthernet4
+      4.0.0.0/32 is subnetted, 1 subnets
+C        4.4.4.4 is directly connected, Loopback0
+      10.0.0.0/8 is variably subnetted, 8 subnets, 2 masks
+O        10.0.13.0/24 [110/2] via 10.0.34.3, 08:45:14, GigabitEthernet4
+C        10.0.14.0/24 is directly connected, GigabitEthernet2
+L        10.0.14.4/32 is directly connected, GigabitEthernet2
+O        10.0.23.0/24 [110/2] via 10.0.34.3, 08:45:14, GigabitEthernet4
+C        10.0.24.0/24 is directly connected, GigabitEthernet3
+L        10.0.24.4/32 is directly connected, GigabitEthernet3
+C        10.0.34.0/24 is directly connected, GigabitEthernet4
+L        10.0.34.4/32 is directly connected, GigabitEthernet4
+O E1  192.168.10.0/24 [110/3] via 10.0.34.3, 00:05:18, GigabitEthernet4
+      192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.20.0/24 is directly connected, GigabitEthernet5
+L        192.168.20.4/32 is directly connected, GigabitEthernet5
+RT-04>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== VERIFY RT-01 =====
+1
+
+
+RT-01>terminal length 0
+RT-01>show ip route 192.168.20.0
+Routing entry for 192.168.20.0/24
+  Known via "bgp 65001", distance 20, metric 2
+  Tag 65002, type external
+  Last update from 10.0.12.2 00:02:54 ago
+  Routing Descriptor Blocks:
+  * 10.0.12.2, from 10.0.12.2, 00:02:54 ago
+      opaque_ptr 0x76C5B572E2E0 
+      Route metric is 2, traffic share count is 1
+      AS Hops 1
+      Route tag 65002
+      MPLS label: none
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== PING TEST =====
+5
+[?2004hSV-01:~# ping -c 5 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+
+--- 192.168.20.200 ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 4113ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,61 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+set host "203.0.113.1"
+set port "2222"
+set user "nc_adc-002-jv2xs"
+set pass "P@ssw0rd"
+
+# Connect to jump host
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+
+# Fix RT3: change domain-id from MLAG-CORE to MLAG-DOMAIN
+send "3\r"
+expect {
+    ">" {
+        send "enable\r"
+        expect "#"
+    }
+    "#" {}
+}
+send "configure terminal\r"
+expect "(config)#"
+send "mlag configuration\r"
+expect "(config-mlag)#"
+send "domain-id MLAG-DOMAIN\r"
+expect "(config-mlag)#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 3
+send "show mlag\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Also verify RT2
+send "2\r"
+expect {
+    ">" {
+        send "enable\r"
+        expect "#"
+    }
+    "#" {}
+}
+send "terminal length 0\r"
+expect "#"
+sleep 3
+send "show mlag\r"
+expect "#"
+send "show mlag detail\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

@@ -1,0 +1,227 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 8589e90a57ab1e013bcb95bb9e836be6d2fdf893cfc172b32edbdb64d7881ffc
+Trace ID: f9fe04840d3d5fc12679570a8ce59b2a
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#clear mac address-table dynamic
+RT-L-01#clear arp-cache vrf l3vni-3000
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 2
+RT-L-02>enable
+RT-L-02#clear mac address-table dynamic
+RT-L-02#clear arp-cache vrf l3vni-3000
+RT-L-02#disable
+RT-L-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 3
+RT-L-03>enable
+RT-L-03#clear mac address-table dynamic
+RT-L-03#clear arp-cache vrf l3vni-3000
+RT-L-03#disable
+RT-L-03>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 4
+RT-L-04>enable
+RT-L-04#clear mac address-table dynamic
+RT-L-04#clear arp-cache vrf l3vni-3000
+RT-L-04#disable
+RT-L-04>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 7
+[?2004hSV-01:~# ip neigh flush all
+[?2004l[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 8
+[?2004hSV-02:~# ip neigh flush all
+[?2004l[?2004hSV-02:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 9
+[?2004hSV-03:~# ip neigh flush all
+[?2004l[?2004hSV-03:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 10
+[?2004hSV-04:~# ip neigh flush all
+[?2004l[?2004hSV-04:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 8
+[?2004hSV-02:~# ping -c 5 192.168.10.1
+[?2004lPING 192.168.10.1 (192.168.10.1) 56(84) bytes of data.
+From 192.168.20.254 icmp_seq=1 Destination Net Unreachable
+From 192.168.20.254 icmp_seq=3 Destination Net Unreachable
+From 192.168.20.254 icmp_seq=4 Destination Net Unreachable
+From 192.168.20.254 icmp_seq=5 Destination Net Unreachable
+
+--- 192.168.10.1 ping statistics ---
+5 packets transmitted, 0 received, +4 errors, 100% packet loss, time 4047ms
+
+[?2004hSV-02:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 7
+[?2004hSV-01:~# ip neigh flush all
+[?2004l[?2004hSV-01:~# ping -c 5 192.168.20.2
+[?2004lPING 192.168.20.2 (192.168.20.2) 56(84) bytes of data.
+64 bytes from 192.168.20.2: icmp_seq=2 ttl=62 time=4.08 ms
+64 bytes from 192.168.20.2: icmp_seq=3 ttl=62 time=3.70 ms
+64 bytes from 192.168.20.2: icmp_seq=4 ttl=62 time=4.06 ms
+64 bytes from 192.168.20.2: icmp_seq=5 ttl=62 time=3.93 ms
+
+--- 192.168.20.2 ping statistics ---
+5 packets transmitted, 4 received, 20% packet loss, time 4036ms
+rtt min/avg/max/mdev = 3.698/3.942/4.076/0.151 ms
+[?2004hSV-01:~# ping -c 5 192.168.20.4
+[?2004lPING 192.168.20.4 (192.168.20.4) 56(84) bytes of data.
+From 192.168.10.254 icmp_seq=1 Destination Net Unreachable
+From 192.168.10.254 icmp_seq=2 Destination Net Unreachable
+From 192.168.10.254 icmp_seq=3 Destination Net Unreachable
+From 192.168.10.254 icmp_seq=4 Destination Net Unreachable
+From 192.168.10.254 icmp_seq=5 Destination Net Unreachable
+
+--- 192.168.20.4 ping statistics ---
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4003ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

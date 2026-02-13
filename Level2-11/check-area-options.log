@@ -1,0 +1,133 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+Session ID: 4f608cc90c7458d5b1c0761b55d41119b260604e6de301019764d09e1304b108
+Trace ID: 987042de0bb8f70ccb7b8d843e8ba7e2
+nc_kaz-007-fxtb7@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 1
+
+Cisco NX-OS Software
+Copyright (c) 2002-2025, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+RT-03# terminal length 0
+RT-03# configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+RT-03(config)# router ospf 1
+RT-03(config-router)# area 0.0.0.57 ?
+  authentication  Enable authentication for the area
+  default-cost    Specify default-cost for default summary LSA
+  filter-list     Filter prefixes between OSPF areas
+  nssa            Configure area as NSSA
+  range           Configure an address range for an area
+  stub            Configure area as a stub
+  virtual-link    Define a virtual link and its parameters
+
+[36D[JRT-03(config-router)# area 0.0.0.57 
+                                    ^
+% Incomplete command at '^' marker.
+RT-03(config-router)# table-map ?
+  WORD                     Route-map name (Max Size 63)
+
+[32D[JRT-03(config-router)# table-map 
+                                ^
+% Incomplete command at '^' marker.
+RT-03(config-router)# rfc1583compatibility
+RT-03(config-router)# end
+RT-03# show ip ospf
+
+ Routing Process 1 with ID 3.3.3.3 VRF default
+ Routing Process Instance Number 1
+ Stateful High Availability enabled
+ Graceful-restart is configured
+   Grace period: 60 state: Inactive 
+   Last graceful restart exit status: None
+ Supports only single TOS(TOS0) routes
+ Supports opaque LSA
+ This router is an area border
+ Administrative distance 110
+ Reference Bandwidth is 40000 Mbps
+ SPF throttling delay time of 200.000 msecs,
+   SPF throttling hold time of 1000.000 msecs, 
+   SPF throttling maximum wait time of 5000.000 msecs
+ LSA throttling start time of 0.000 msecs,
+   LSA throttling hold interval of 5000.000 msecs, 
+   LSA throttling maximum wait time of 5000.000 msecs
+ Minimum LSA arrival 1000.000 msec
+ LSA group pacing timer 10 secs
+ Maximum paths to destination 8
+ Number of external LSAs 3, checksum sum 0x1bb99
+ Number of opaque AS LSAs 0, checksum sum 0
+ Number of areas is 2, 2 normal, 0 stub, 0 nssa
+ Number of active areas is 2, 2 normal, 0 stub, 0 nssa
+ Install discard route for summarized external routes.
+ Install discard route for summarized internal routes.
+ Number of new LSAs originated : 26
+ Number of new LSAs received : 28
+ RFC1583: Enabled, IOS Compatibility: Disabled
+   Area BACKBONE(0.0.0.0) 
+        Area has existed for 00:35:56
+        Interfaces in this area: 1 Active interfaces: 1
+        Passive interfaces: 0  Loopback interfaces: 0
+        No authentication available
+        SPF calculation has run 18 times
+         Last SPF ran for 0.000296s
+        Area ranges are
+        Number of LSAs: 6, checksum sum 0x26637
+   Area (0.0.0.57) 
+        Area has existed for 00:35:56
+        Interfaces in this area: 1 Active interfaces: 1
+        Passive interfaces: 0  Loopback interfaces: 0
+        No authentication available
+        SPF calculation has run 18 times
+         Last SPF ran for 0.000095s
+        Area ranges are
+        Number of LSAs: 7, checksum sum 0x4ce35
+RT-03# show ip route ospf
+IP Route Table for VRF "default"
+'*' denotes best ucast next-hop
+'**' denotes best mcast next-hop
+'[x/y]' denotes [preference/metric]
+'%<string>' in via output denotes VRF <string>
+
+10.0.12.0/24, ubest/mbest: 1/0
+    *via 10.0.23.2, Eth1/1, [110/140], 00:01:07, ospf-1, intra
+192.168.10.0/24, ubest/mbest: 1/0
+    *via 10.0.23.2, Eth1/1, [110/20], 00:01:07, ospf-1, type-2
+192.168.20.0/24, ubest/mbest: 1/0
+    *via 10.0.34.4, Eth1/2, [110/20], 00:00:06, ospf-1, type-2
+
+RT-03# exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

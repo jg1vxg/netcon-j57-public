@@ -1,0 +1,37 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+Session ID: 775ed06bf7d804e66dd89c8955f82607f5517979a489b24bd6abd855cc99d01a
+Trace ID: df178e7345f1f9278c298189f4a1304f
+nc_kaz-007-fxtb7@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 2
+[?2004hSV-01:~# ping -c 5 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+64 bytes from 192.168.20.200: icmp_seq=1 ttl=60 time=7.24 ms
+64 bytes from 192.168.20.200: icmp_seq=2 ttl=60 time=40.4 ms
+64 bytes from 192.168.20.200: icmp_seq=3 ttl=60 time=5.21 ms
+64 bytes from 192.168.20.200: icmp_seq=4 ttl=60 time=5.33 ms
+64 bytes from 192.168.20.200: icmp_seq=5 ttl=60 time=4.55 ms
+
+--- 192.168.20.200 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4005ms
+rtt min/avg/max/mdev = 4.550/12.551/40.417/13.961 ms
+[?2004hSV-01:~# traceroute -n 192.168.20.200
+[?2004ltraceroute to 192.168.20.200 (192.168.20.200), 30 hops max, 46 byte packets
+ 1  192.168.10.1  1.115 ms  0.354 ms  0.365 ms
+ 2  10.0.12.2  1.317 ms  1.024 ms  0.931 ms
+ 3  10.0.23.3  4.745 ms  2.111 ms  2.226 ms
+ 4  10.0.34.4  3.978 ms  3.951 ms  3.598 ms
+ 5  192.168.20.200  16.096 ms  16.581 ms  8.004 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

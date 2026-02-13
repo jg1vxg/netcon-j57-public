@@ -1,0 +1,106 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -a /home/hoge/netcon-j57-9rn5/Level3-9/fix-lacp-output.log
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+expect {
+    "password:" { send "P@ssw0rd\r" }
+    "Password:" { send "P@ssw0rd\r" }
+}
+expect "Your select:"
+
+# === RT-L-01: Add lacp timer fast to Port-Channel10 ===
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "configure terminal\r"
+expect "#"
+send "interface Port-Channel10\r"
+expect "#"
+send "lacp timer fast\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-02: Add lacp timer fast to Port-Channel10 ===
+send "2\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "configure terminal\r"
+expect "#"
+send "interface Port-Channel10\r"
+expect "#"
+send "lacp timer fast\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-03: Add lacp timer fast to Port-Channel20 ===
+send "3\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "configure terminal\r"
+expect "#"
+send "interface Port-Channel20\r"
+expect "#"
+send "lacp timer fast\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-04: Add lacp timer fast to Port-Channel20 ===
+send "4\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "configure terminal\r"
+expect "#"
+send "interface Port-Channel20\r"
+expect "#"
+send "lacp timer fast\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

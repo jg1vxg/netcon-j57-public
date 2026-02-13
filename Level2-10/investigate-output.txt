@@ -1,0 +1,901 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-012-9hsnh@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 0c4b54e7e2f51d41b64569405956c939e654603ec9b919d9923a55865fb1a374
+Trace ID: 9b0456224ae479394bf356eb88728cb3
+nc_kaz-012-9hsnh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-01 =====
+1
+
+
+
+RT-01>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       192.168.10.1    YES TFTP   up                    up      
+GigabitEthernet3       10.0.12.1       YES TFTP   up                    up      
+GigabitEthernet4       10.0.13.1       YES TFTP   up                    up      
+GigabitEthernet5       10.0.14.1       YES TFTP   up                    up      
+Loopback0              1.1.1.1         YES TFTP   up                    up      
+RT-01>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+C        1.1.1.1 is directly connected, Loopback0
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/3] via 10.0.13.3, 08:19:20, GigabitEthernet4
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.13.3, 08:19:26, GigabitEthernet4
+      4.0.0.0/32 is subnetted, 1 subnets
+ --More--         
+RT-01>how ip ospf neighbor
+       ^
+% Invalid input detected at '^' marker.
+
+RT-01>show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          57    0               1.1.1.1/32         1     LOOP  0/0
+Gi4          57    0               10.0.13.1/24       1     BDR   1/1
+RT-01>show ip bgp summary
+BGP router identifier 1.1.1.1, local AS number 65001
+BGP table version is 2, main routing table version 2
+1 network entries using 248 bytes of memory
+1 path entries using 136 bytes of memory
+1/1 BGP path/bestpath attribute entries using 296 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 680 total bytes of memory
+BGP activity 1/0 prefixes, 1/0 paths, scan interval 60 secs
+1 networks peaked at 16:16:47 Feb 10 2026 UTC (08:21:04.903 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.12.2       4        65002     554     555        2    0    0 08:20:48        0
+RT-01>show ip bgp
+BGP table version is 2, local router ID is 1.1.1.1
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   192.168.10.0     0.0.0.0                 20         32768 ?
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-02 =====
+2
+
+
+
+RT-02#enable
+RT-02#terminal length 0
+RT-02#show running-config
+Building configuration...
+
+Current configuration : 6769 bytes
+!
+! Last configuration change at 16:16:46 UTC Tue Feb 10 2026
+!
+version 17.15
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+platform sslvpn use-pd
+platform console serial
+!
+hostname RT-02
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition clab-mgmt
+ description Containerlab management VRF (DO NOT DELETE)
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name example.com
+!
+!
+!
+login on-success log
+!
+!
+subscriber templating
+ipv6 unicast-routing
+!
+! 
+! 
+! 
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-200029672
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-200029672
+ revocation-check none
+ rsakeypair TP-self-signed-200029672
+ hash sha512
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-200029672
+ certificate self-signed 01
+  3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  30312E30 2C060355 04030C25 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303030 32393637 32301E17 0D323630 32313031 36313730 
+  395A170D 33363032 31303136 31373039 5A303031 2E302C06 03550403 0C25494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3230 30303239 
+  36373230 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 
+  82010100 C8791651 A02CD132 C9349DEB 7CCB93B0 2631EEE8 B6149EE8 8F248FC2 
+  F50E720E 03DF48EC 1342D0F6 0388AE7E EBF6B616 DFB9589C E097612A 3F80596F 
+  7CAD52D9 F75D3863 E7ED39B9 406796FD 653481EB 65FAE9A1 1EDB2C98 4CB19749 
+  F5F03928 384BA31B 3A05E0F2 AFEC07B5 AAE4CEEF 8B35CCCE 01844E07 0B7B70F1 
+  8420A311 C19D2C25 8727524E 84957F0C 0E3B88DB D267DF1D EFB2D016 1C8F9FB6 
+  43F83A48 5C5D5DAC 3488AA44 4A762C02 8F479E6D A48E97BE 5116986E DD22E874 
+  5C78FE8C BF93D61D 1ED24C55 1D6797E2 8906060A 6ED4B3B8 BE89374C DB22E0F7 
+  F73F2ECE 35B38347 67803DB1 CFEF3D9B 6723AD49 F6F278BE F8CBDFB5 1FD6F4D4 
+  EB6ABB55 02030100 01A35330 51301D06 03551D0E 04160414 B4AFFEAB A194FAA3 
+  C63170FC 24341B59 535BC91A 301F0603 551D2304 18301680 14B4AFFE ABA194FA 
+  A3C63170 FC24341B 59535BC9 1A300F06 03551D13 0101FF04 05300301 01FF300D 
+  06092A86 4886F70D 01010D05 00038201 0100426B A196F6E0 AF777634 A3810826 
+  BBCCFE42 7E69A5CC 1D32D269 B47DAAAE 1F567ED4 8EC54652 5DBB402C B3D0DBFC 
+  2FB2EA5C F5DE9BC5 6BDAF084 3EBE458F 532899BA 9A2D4277 7C3515DE 78D4073F 
+  169C2BD0 DEC10788 14BBB3D1 EC2721B4 914E9B46 B07ADB57 33C40A06 3ED5A25C 
+  3B21C94F D60EA306 B8988CE2 D83E29E3 ED54D230 41096DB6 122150F4 89FCEFAD 
+  1CC717BA F27362E1 8C555F35 F7F97A55 FF6ED840 1449B3F0 836B4315 E95D4DA8 
+  0BDD87D3 6AB4513A 4FDBB9DF C4B978B6 3DB2F5F6 0F72B7B4 CA16320E 16D635B4 
+  36481D8C A5AA3DE6 E4560352 92A7AFDA 2C8985F6 EE02138E DBC84BE5 BB927516 
+  32F352A0 A5FC0F67 EFB2EBD3 F26C1EFE A7E9
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid C8000V sn 98JGUS7KECR
+license boot level network-premier addon dna-premier
+memory free low-watermark processor 165741
+diagnostic bootup level minimal
+!
+!
+spanning-tree extend system-id
+!
+!
+username admin privilege 15 password 0 admin
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ ip address 2.2.2.2 255.255.255.255
+!
+interface GigabitEthernet1
+ description Containerlab management interface
+ vrf forwarding clab-mgmt
+ ip address 10.0.0.15 255.255.255.0
+ negotiation auto
+ ipv6 address 2001:DB8::2/64
+!
+interface GigabitEthernet2
+ ip address 10.0.12.2 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet3
+ ip address 10.0.23.2 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet4
+ ip address 10.0.24.2 255.255.255.0
+ negotiation auto
+!
+router ospf 57
+ network 2.2.2.2 0.0.0.0 area 0
+ network 10.0.23.2 0.0.0.0 area 0
+ network 10.0.24.2 0.0.0.0 area 0
+!
+router bgp 65002
+ bgp log-neighbor-changes
+ neighbor 10.0.12.1 remote-as 65001
+!
+ip forward-protocol nd
+!
+no ip http server
+ip http secure-server
+ip route vrf clab-mgmt 0.0.0.0 0.0.0.0 10.0.0.2
+ip ssh maxstartups 128
+ip ssh bulk-mode 131072
+ip ssh server algorithm mac hmac-sha2-512
+!
+ipv6 route vrf clab-mgmt ::/0 2001:DB8::1
+!
+!
+!
+control-plane
+!
+!
+mgcp behavior rsip-range tgcp-only
+mgcp behavior comedia-role none
+mgcp behavior comedia-check-media-src disable
+mgcp behavior comedia-sdp-force disable
+!
+mgcp profile default
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+ stopbits 1
+line aux 0
+line vty 0
+ logging synchronous
+ login local
+ transport input all
+line vty 1
+ logging synchronous
+ login local
+ length 0
+ transport input all
+line vty 2 4
+ logging synchronous
+ login local
+ transport input all
+!
+!
+netconf detailed-error
+netconf max-sessions 16
+!
+!
+!
+!
+!
+netconf-yang
+restconf
+end
+
+RT-02#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       10.0.12.2       YES TFTP   up                    up      
+GigabitEthernet3       10.0.23.2       YES TFTP   up                    up      
+GigabitEthernet4       10.0.24.2       YES TFTP   up                    up      
+Loopback0              2.2.2.2         YES TFTP   up                    up      
+RT-02#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.23.3, 08:20:49, GigabitEthernet3
+      2.0.0.0/32 is subnetted, 1 subnets
+C        2.2.2.2 is directly connected, Loopback0
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.23.3, 08:20:49, GigabitEthernet3
+      4.0.0.0/32 is subnetted, 1 subnets
+O        4.4.4.4 [110/2] via 10.0.24.4, 08:20:49, GigabitEthernet4
+      10.0.0.0/8 is variably subnetted, 8 subnets, 2 masks
+C        10.0.12.0/24 is directly connected, GigabitEthernet2
+L        10.0.12.2/32 is directly connected, GigabitEthernet2
+O        10.0.13.0/24 [110/2] via 10.0.23.3, 08:20:49, GigabitEthernet3
+C        10.0.23.0/24 is directly connected, GigabitEthernet3
+L        10.0.23.2/32 is directly connected, GigabitEthernet3
+C        10.0.24.0/24 is directly connected, GigabitEthernet4
+L        10.0.24.2/32 is directly connected, GigabitEthernet4
+O        10.0.34.0/24 [110/2] via 10.0.24.4, 08:20:49, GigabitEthernet4
+                      [110/2] via 10.0.23.3, 08:20:49, GigabitEthernet3
+B     192.168.10.0/24 [20/20] via 10.0.12.1, 08:20:35
+O     192.168.20.0/24 [110/2] via 10.0.24.4, 08:20:49, GigabitEthernet4
+RT-02#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+4.4.4.4           1   FULL/DR         00:00:30    10.0.24.4       GigabitEthernet4
+3.3.3.3           1   FULL/DR         00:00:33    10.0.23.3       GigabitEthernet3
+RT-02#show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          57    0               2.2.2.2/32         1     LOOP  0/0
+Gi4          57    0               10.0.24.2/24       1     BDR   1/1
+Gi3          57    0               10.0.23.2/24       1     BDR   1/1
+RT-02#show ip bgp summary
+BGP router identifier 2.2.2.2, local AS number 65002
+BGP table version is 2, main routing table version 2
+1 network entries using 248 bytes of memory
+1 path entries using 136 bytes of memory
+1/1 BGP path/bestpath attribute entries using 296 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 704 total bytes of memory
+BGP activity 1/0 prefixes, 1/0 paths, scan interval 60 secs
+1 networks peaked at 16:17:55 Feb 10 2026 UTC (08:20:39.900 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.12.1       4        65001     556     555        2    0    0 08:21:31        1
+RT-02#show ip bgp
+BGP table version is 2, local router ID is 2.2.2.2
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   192.168.10.0     10.0.12.1               20             0 65001 ?
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-03 =====
+3
+
+
+
+RT-03#enable
+RT-03#terminal length 0
+RT-03#show running-config
+Building configuration...
+
+Current configuration : 6722 bytes
+!
+! Last configuration change at 16:16:43 UTC Tue Feb 10 2026
+!
+version 17.15
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+platform sslvpn use-pd
+platform console serial
+!
+hostname RT-03
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition clab-mgmt
+ description Containerlab management VRF (DO NOT DELETE)
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name example.com
+!
+!
+!
+login on-success log
+!
+!
+subscriber templating
+ipv6 unicast-routing
+!
+! 
+! 
+! 
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-200029672
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-200029672
+ revocation-check none
+ rsakeypair TP-self-signed-200029672
+ hash sha512
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-200029672
+ certificate self-signed 01
+  3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  30312E30 2C060355 04030C25 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303030 32393637 32301E17 0D323630 32313031 36313730 
+  395A170D 33363032 31303136 31373039 5A303031 2E302C06 03550403 0C25494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3230 30303239 
+  36373230 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 
+  82010100 CEE735B3 EC60F708 E3566DAC CFF0685C ED94628D C4D37E68 2ED83629 
+  DD3373C0 1A8ACD24 8313E573 AA17F4F3 EFE763E2 0D356790 58CF6B9D A337B984 
+  0CFA9FF0 104CFBE5 DE474CC2 9D7647BA 550443A6 947806FA 7E470A53 8C6CBDF1 
+  73040BDA 535E6197 3B0E3D22 E899FB5F 80B4A49E 7CB65EDC 649658F4 FC17DE79 
+  390EFCD9 6B8470D3 F26289CB 3C5136C7 E3596938 4C509F4B 502DC39F FA99F862 
+  FA6F282F 5B749EB6 BE7DE4FF 340B45BD 9E23F9B8 B77C5BBF 3DBE9403 BE3FBEA6 
+  780BAE05 2657A18C 6A0AEC3A 6789C4C9 F2DB4E61 BCAAE151 5CFEA7E6 67E698F3 
+  7064EFA4 A4947498 E8E05563 484B634D 172F1670 D07A9B07 26AE984F 1BFCC3E7 
+  2C0EA369 02030100 01A35330 51301D06 03551D0E 04160414 D71CCFB4 963F43A9 
+  AEE3FE26 013482E3 D0F028A3 301F0603 551D2304 18301680 14D71CCF B4963F43 
+  A9AEE3FE 26013482 E3D0F028 A3300F06 03551D13 0101FF04 05300301 01FF300D 
+  06092A86 4886F70D 01010D05 00038201 01007776 38B6061E B144B17C C3F0A9CC 
+  B41EDE9C CED358FA D12A3070 C3954DA6 5A583EA9 25C3F904 9E6D0540 FBC3CC84 
+  0EA48CA1 CCB298E2 96932A87 D1CE2EF8 D9D72F2F BDCA98F5 25DB4BB7 FFC2CBB6 
+  76836CCD 06C8E89D DC520319 76DCAD77 DF4102DD 2662DDFF 52E488D6 54F3C362 
+  5D3F3396 50B168A9 31BC49E4 4C94D0E1 46C2E510 D0D315C3 167D6326 0E1961D2 
+  B2C5D1C5 0EF0FD2C C71D96D8 C982F348 5697D24C B6C21A79 2C6C5CA7 55AD5BB7 
+  42F1C119 F31598EB FE903485 8014058A 69F4A284 3A24D08D 8512E092 49FE1754 
+  69A85D57 592BE7A4 30ADCF73 CB4E3475 31DF2DA4 02195097 F67871BC 0E083CBF 
+  BBB01D11 691B8102 BBA7CF5D 42DA2C80 132F
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid C8000V sn 98JGUS7KECR
+license boot level network-premier addon dna-premier
+memory free low-watermark processor 165741
+diagnostic bootup level minimal
+!
+!
+spanning-tree extend system-id
+!
+!
+username admin privilege 15 password 0 admin
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+!
+interface GigabitEthernet1
+ description Containerlab management interface
+ vrf forwarding clab-mgmt
+ ip address 10.0.0.15 255.255.255.0
+ negotiation auto
+ ipv6 address 2001:DB8::2/64
+!
+interface GigabitEthernet2
+ ip address 10.0.13.3 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet3
+ ip address 10.0.23.3 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet4
+ ip address 10.0.34.3 255.255.255.0
+ negotiation auto
+!
+router ospf 57
+ network 3.3.3.3 0.0.0.0 area 0
+ network 10.0.13.3 0.0.0.0 area 0
+ network 10.0.23.3 0.0.0.0 area 0
+ network 10.0.34.3 0.0.0.0 area 0
+!
+ip forward-protocol nd
+!
+no ip http server
+ip http secure-server
+ip route vrf clab-mgmt 0.0.0.0 0.0.0.0 10.0.0.2
+ip ssh maxstartups 128
+ip ssh bulk-mode 131072
+ip ssh server algorithm mac hmac-sha2-512
+!
+ipv6 route vrf clab-mgmt ::/0 2001:DB8::1
+!
+!
+!
+control-plane
+!
+!
+mgcp behavior rsip-range tgcp-only
+mgcp behavior comedia-role none
+mgcp behavior comedia-check-media-src disable
+mgcp behavior comedia-sdp-force disable
+!
+mgcp profile default
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+ stopbits 1
+line aux 0
+line vty 0
+ logging synchronous
+ login local
+ transport input all
+line vty 1
+ logging synchronous
+ login local
+ length 0
+ transport input all
+line vty 2 4
+ logging synchronous
+ login local
+ transport input all
+!
+!
+netconf detailed-error
+netconf max-sessions 16
+!
+!
+!
+!
+!
+netconf-yang
+restconf
+end
+
+RT-03#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       10.0.13.3       YES TFTP   up                    up      
+GigabitEthernet3       10.0.23.3       YES TFTP   up                    up      
+GigabitEthernet4       10.0.34.3       YES TFTP   up                    up      
+Loopback0              3.3.3.3         YES TFTP   up                    up      
+RT-03#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/2] via 10.0.13.1, 08:21:06, GigabitEthernet2
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/2] via 10.0.23.2, 08:21:01, GigabitEthernet3
+      3.0.0.0/32 is subnetted, 1 subnets
+C        3.3.3.3 is directly connected, Loopback0
+      4.0.0.0/32 is subnetted, 1 subnets
+O        4.4.4.4 [110/2] via 10.0.34.4, 08:21:06, GigabitEthernet4
+      10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
+C        10.0.13.0/24 is directly connected, GigabitEthernet2
+L        10.0.13.3/32 is directly connected, GigabitEthernet2
+C        10.0.23.0/24 is directly connected, GigabitEthernet3
+L        10.0.23.3/32 is directly connected, GigabitEthernet3
+O        10.0.24.0/24 [110/2] via 10.0.23.2, 08:21:01, GigabitEthernet3
+C        10.0.34.0/24 is directly connected, GigabitEthernet4
+L        10.0.34.3/32 is directly connected, GigabitEthernet4
+O E1  192.168.10.0/24 [110/2] via 10.0.13.1, 08:21:06, GigabitEthernet2
+O     192.168.20.0/24 [110/2] via 10.0.34.4, 08:21:06, GigabitEthernet4
+RT-03#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+4.4.4.4           1   FULL/DR         00:00:35    10.0.34.4       GigabitEthernet4
+2.2.2.2           1   FULL/BDR        00:00:36    10.0.23.2       GigabitEthernet3
+1.1.1.1           1   FULL/BDR        00:00:39    10.0.13.1       GigabitEthernet2
+RT-03#show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          57    0               3.3.3.3/32         1     LOOP  0/0
+Gi4          57    0               10.0.34.3/24       1     BDR   1/1
+Gi3          57    0               10.0.23.3/24       1     DR    1/1
+Gi2          57    0               10.0.13.3/24       1     DR    1/1
+RT-03#show ip bgp summary
+% BGP not active
+
+RT-03#show ip bgp
+% BGP not active
+
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== RT-04 =====
+4
+
+
+
+RT-04>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       10.0.14.4       YES TFTP   up                    up      
+GigabitEthernet3       10.0.24.4       YES TFTP   up                    up      
+GigabitEthernet4       10.0.34.4       YES TFTP   up                    up      
+GigabitEthernet5       192.168.20.4    YES TFTP   up                    up      
+Loopback0              4.4.4.4         YES TFTP   up                    up      
+RT-04>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O        1.1.1.1 [110/3] via 10.0.34.3, 08:21:31, GigabitEthernet4
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/3] via 10.0.34.3, 08:21:26, GigabitEthernet4
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/2] via 10.0.34.3, 08:21:31, GigabitEthernet4
+      4.0.0.0/32 is subnetted, 1 subnets
+ --More--         
+RT-04>how ip ospf neighbor
+       ^
+% Invalid input detected at '^' marker.
+
+RT-04>show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          57    0               4.4.4.4/32         1     LOOP  0/0
+Gi5          57    0               192.168.20.4/24    1     DR    0/0
+Gi4          57    0               10.0.34.4/24       1     DR    1/1
+Gi3          57    0               10.0.24.4/24       3     DR    1/1
+RT-04>show ip bgp summary
+% BGP not active
+
+RT-04>show ip bgp
+% BGP not active
+
+RT-04>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== SV-01 PING TEST =====
+5
+[?2004hSV-01:~# ping -c 3 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=2 Packet filtered
+From 192.168.10.1 icmp_seq=3 Packet filtered
+
+--- 192.168.20.200 ping statistics ---
+3 packets transmitted, 0 received, +2 errors, 100% packet loss, time 2054ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

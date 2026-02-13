@@ -1,0 +1,38 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: 31f8161d221ab8691e2529ab181142d372bf90b9dd3aa525a4f050c98d993578
+Trace ID: d2eca27d201c6e7e05c84b9e4be50d83
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 1
+[?2004hPC-01:~# ip route
+[?2004ldefault via 192.168.1.1 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.22 
+192.168.1.0/24 dev eth1 proto kernel scope link src 192.168.1.2 
+[?2004hPC-01:~# ip -6 route
+[?2004l2001:db8:cafe:1:c01::/80 dev eth1 proto kernel metric 256 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+default via fe80::a8c1:abff:fe53:6a47 dev eth1 proto ra metric 1024 expires 1710sec hoplimit 64 pref medium
+[?2004hPC-01:~# ping -c 3 192.168.2.2
+[?2004lPING 192.168.2.2 (192.168.2.2) 56(84) bytes of data.
+From 192.168.1.1 icmp_seq=1 Destination Net Unreachable
+From 192.168.1.1 icmp_seq=2 Destination Net Unreachable
+From 192.168.1.1 icmp_seq=3 Destination Net Unreachable
+
+--- 192.168.2.2 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2086ms
+
+[?2004hPC-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

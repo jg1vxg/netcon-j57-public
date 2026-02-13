@@ -1,0 +1,134 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-12/investigate3.log
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Connect to RADIUS node (node 5) to understand the RADIUS server config
+send "5\r"
+expect -re {\$|#}
+sleep 1
+
+# Check FreeRADIUS config
+send "find /etc/freeradius/ /etc/raddb/ -type f 2>/dev/null | head -50\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/clients.conf 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/mods-config/files/authorize 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/users 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check sites-enabled/default for authorize/authenticate sections
+send "cat /etc/freeradius/3.0/sites-enabled/default 2>/dev/null | head -200\r"
+expect -re {\$|#}
+sleep 1
+
+# Check policy.d
+send "ls /etc/freeradius/3.0/policy.d/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/policy.d/filter 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /etc/freeradius/3.0/policy.d/canonicalization 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check mods-enabled
+send "ls /etc/freeradius/3.0/mods-enabled/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check EAP config
+send "cat /etc/freeradius/3.0/mods-enabled/eap 2>/dev/null\r"
+expect -re {\$|#}
+sleep 2
+
+# Check RADIUS log
+send "cat /var/log/freeradius/radius.log 2>/dev/null | tail -50\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if process is running
+send "pgrep -a freeradius 2>/dev/null || pgrep -a radiusd 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip addr show 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Now check AUTH node again - check hostapd_action.sh and bridge setup
+send "1\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /usr/local/bin/hostapd_action.sh\r"
+expect -re {\$|#}
+sleep 1
+
+# Check bridge interfaces
+send "brctl show 2>/dev/null || ip link show type bridge 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip addr show\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if hostapd is running
+send "pgrep -a hostapd 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd log
+send "journalctl -u hostapd --no-pager 2>/dev/null | tail -50\r"
+expect -re {\$|#}
+sleep 1
+
+# Check systemctl status
+send "systemctl status hostapd 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check FreeRADIUS on AUTH - is it also running on AUTH?
+send "pgrep -a radiusd 2>/dev/null || pgrep -a freeradius 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check systemctl for freeradius on AUTH
+send "systemctl status freeradius 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Does AUTH also have FreeRADIUS configured?
+send "cat /etc/freeradius/3.0/clients.conf 2>/dev/null | grep -A5 'client '\r"
+expect -re {\$|#}
+sleep 1
+
+# Check AUTH's authorize file
+send "cat /etc/freeradius/3.0/mods-config/files/authorize 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

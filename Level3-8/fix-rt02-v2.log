@@ -1,0 +1,89 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+Session ID: 7095f58b01ca312ab7bde0f5a7423c8cbc272de0d0f7604f89d48b45a5c01ade
+Trace ID: 432da1a963420db9aab014de64b5c69b
+nc_kaz-006-wbqpd@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-02
+     2: SV-01
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 04:26:50 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#configure terminal
+Wed Feb 11 04:27:39.868 UTC
+RP/0/RP0/CPU0:RT-02(config)#router ospf 57
+RP/0/RP0/CPU0:RT-02(config-ospf)#area 12
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#no virtual-link 1.1.1.1
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#exit
+RP/0/RP0/CPU0:RT-02(config-ospf)#area 234
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#virtual-link 234.234.234.234
+RP/0/RP0/CPU0:RT-02(config-ospf-ar-vl)#exit
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#exit
+RP/0/RP0/CPU0:RT-02(config-ospf)#exit
+RP/0/RP0/CPU0:RT-02(config)#commit
+Wed Feb 11 04:27:46.391 UTC
+RP/0/RP0/CPU0:RT-02(config)#end
+RP/0/RP0/CPU0:RT-02#show ip ospf virtual-links
+Wed Feb 11 04:27:54.586 UTC
+
+Virtual Links for OSPF 57
+
+Virtual Link OSPF_VL1 to router 234.234.234.234 is up
+  Run as demand circuit
+  DoNotAge LSA allowed.
+  Transit area 234, via interface GigabitEthernet0/0/0/1, Cost of using 2
+  Transmit Delay is 1 sec, State POINT_TO_POINT,
+  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    Hello due in 00:00:01:001
+    Adjacency State INIT (Hello suppressed)
+    Number of DBD retrans during last exchange 0
+    Index 0/0, retransmission queue length 0, number of retransmission 0
+    First 0(0)/0(0) Next 0(0)/0(0)
+    Last retransmission scan length is 0, maximum is 0
+    Last retransmission scan time is 0 msec, maximum is 0 msec
+RP/0/RP0/CPU0:RT-02#show ip ospf neighbor
+Wed Feb 11 04:27:56.783 UTC
+
+* Indicates MADJ interface
+# Indicates Neighbor awaiting BFD session up
+
+Neighbors for OSPF 57
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+234.234.234.234 1     FULL/  -        00:00:29    10.0.34.4       OSPF_VL1
+    Neighbor is up for 00:00:01
+1.1.1.1         1     FULL/BDR        00:00:38    10.0.12.1       GigabitEthernet0/0/0/0
+    Neighbor is up for 02:10:22
+3.3.3.3         1     FULL/DR         00:00:39    10.0.23.3       GigabitEthernet0/0/0/1
+    Neighbor is up for 02:10:22
+
+Total neighbor count: 3
+RP/0/RP0/CPU0:RT-02#show ip route
+Wed Feb 11 04:27:58.958 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+C    10.0.12.0/24 is directly connected, 02:10:34, GigabitEthernet0/0/0/0
+L    10.0.12.2/32 is directly connected, 02:10:34, GigabitEthernet0/0/0/0
+C    10.0.23.0/24 is directly connected, 02:10:34, GigabitEthernet0/0/0/1
+L    10.0.23.2/32 is directly connected, 02:10:34, GigabitEthernet0/0/0/1
+O    10.0.34.0/24 [110/2] via 10.0.23.3, 02:09:53, GigabitEthernet0/0/0/1
+C    100.64.0.0/10 is directly connected, 02:10:33, MgmtEth0/RP0/CPU0/0
+L    100.64.0.33/32 is directly connected, 02:10:33, MgmtEth0/RP0/CPU0/0
+O    192.168.10.0/24 [110/2] via 10.0.12.1, 02:09:49, GigabitEthernet0/0/0/0
+O    192.168.20.0/24 [110/3] via 10.0.23.3, 00:00:02, GigabitEthernet0/0/0/1
+RP/0/RP0/CPU0:RT-02#

@@ -1,0 +1,666 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: 29e08dc5903debfb23c185496601acc78c46448fa210df8294a0c6d82f01752f
+Trace ID: 6343eb176a71bfdb43a714d0ad424179
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show running-config all section router ospf
+router ospf 1
+   router-id 1.1.1.1
+   no shutdown
+   no auto-cost reference-bandwidth
+   no bfd default
+   no bfd adjacency state any
+   no interface unnumbered hello mask tx 0.0.0.0
+   distance ospf intra-area 110
+   distance ospf external 110
+   distance ospf inter-area 110
+   area 0.0.0.0 default-cost 10
+   no spf abr summary-lsa non-backbone ignore
+   network 10.1.2.0/24 area 0.0.0.0
+   network 10.1.3.0/24 area 0.0.0.0
+   max-lsa 12000 75 ignore-time 5 ignore-count 5 reset-time 5
+   adjacency exchange-start threshold 20
+   retransmission-threshold lsa 10
+   log-adjacency-changes
+   timers spf delay initial 0 5000 5000
+   timers lsa rx min interval 1000
+   timers lsa tx delay initial 1000 5000 5000
+   no timers out-delay
+   maximum-paths 128
+   no timers pacing flood
+   no max-metric router-lsa
+   point-to-point routes
+   no tunnel routes
+   no graceful-restart
+   no mpls ldp sync default
+   graceful-restart-helper
+   no ip access-group
+   no dn-bit-ignore disabled
+   no ecmp intra-area route multi-area next-hops
+   no counters rate period decay
+   no traffic-engineering
+   no segment-routing mpls
+   no fast-reroute ti-lfa mode
+   no timers local-convergence-delay
+no ip ospf router-id output-format hostnames
+router ospfv3
+   router-id 1.1.1.1
+   no bfd default
+   no bfd adjacency state any
+   no auto-cost reference-bandwidth
+   log-adjacency-changes
+   timers spf delay initial 0 5000 5000
+   timers lsa rx min interval 1000
+   timers lsa tx delay initial 1000 5000 5000
+   no timers pacing flood
+   adjacency exchange-start threshold 20
+   no timers out-delay
+   no graceful-restart
+   graceful-restart-helper
+   no dn-bit-ignore
+   no spf abr summary-lsa non-backbone ignore
+   no ipv6 access-group
+   !
+   address-family ipv6
+      default-metric 10
+      distance ospf intra-area 110
+      distance ospf external 110
+      area 0.0.0.0 default-cost 10
+      maximum-paths 128
+      no timers pacing flood
+      no distribute-list prefix-list
+      no distribute-list route-map
+      no graceful-restart
+      graceful-restart-helper
+      no dn-bit-ignore
+      no spf abr summary-lsa non-backbone ignore
+      no ipv6 access-group
+RT-01#show running-config all section interface Ethernet1
+interface Ethernet1
+   no description
+   no shutdown
+   default load-interval
+   no mtu
+   logging event link-status use-global
+   no dcbx mode
+   no l2-protocol forwarding profile
+   no platform tfa phy control-frame disabled
+   no link-debounce
+   no flowcontrol send
+   no flowcontrol receive
+   no l2 mtu
+   no l2 mru
+   default logging event congestion-drops
+   default unidirectional
+   no traffic-loopback
+   no mac-address
+   no speed
+   default error-correction encoding
+   no error-correction reed-solomon bypass
+   phy media 25gbase-cr negotiation standard consortium ieee
+   switchport dot1q ethertype 0x8100
+   no switchport
+   no encapsulation dot1q vlan
+   default switchport source-interface tx
+   no l2-protocol encapsulation dot1q vlan 0
+   no mac timestamp
+   no flow tracker firewall distributed
+   no flow tracker hardware
+   no flow tracker hardware egress
+   no flow tracker sampled
+   no flow tracker sampled egress
+   no flow-spec ipv4 ipv6
+   no flow-spec interface-set
+   snmp trap link-change
+   ip address 10.1.2.1/24
+   no ip routing address required
+   no ip proxy-arp
+   no ip local-proxy-arp
+   no arp gratuitous accept
+   no ip arp proxy reply virtual-router mac-address
+   no ip verify unicast
+   no ip directed-broadcast
+   ip attached-routes
+   default arp aging timeout
+   default arp cache dynamic capacity
+   default ipv6 nd cache expire
+   default ipv6 nd cache dynamic capacity
+   no ipv6 nd dad proxy
+   no arp aging refresh always
+   no ipv6 nd cache refresh always
+   bfd interval 300 min_rx 300 multiplier 3
+   no bfd echo
+   no bfd authentication mode
+   default ip dhcp relay all-subnets
+   default ipv6 dhcp relay all-subnets
+   no ip helper-address
+   no ipv6 dhcp relay destination
+   no ipv6 dhcp relay add vendor-option ccap-core
+   no ipv6 dhcp relay install routes
+   ip dhcp relay information option circuit-id Ethernet1
+   no ip dhcp relay information option remote-id
+   no dhcp relay ipv4 disabled
+   no dhcp relay ipv6 disabled
+   no dhcp server ipv4
+   no dhcp server ipv6
+   no ip igmp
+   ip igmp version 3
+   ip igmp last-member-query-count 2
+   ip igmp last-member-query-interval 10
+   igmp query-max-response-time 100
+   ip igmp query-interval 125
+   ip igmp startup-query-count 2
+   ip igmp startup-query-interval 310
+   no ip igmp querier address virtual
+   ip igmp router-alert optional connected
+   no ip igmp host-proxy
+   no ipv6 enable
+   default ipv6 nd dad
+   no ipv6 nd na unsolicited accept
+   ipv6 address 2001:db8:cafe:1:1000::1/80
+   no ipv6 nd ra rx accept default-route
+   no ipv6 nd ra rx accept route-preference
+   ipv6 attached-routes
+   no ipv6 verify unicast
+   no ipv6 nd ra disabled
+   ipv6 nd ra interval msec 200000
+   ipv6 nd ra lifetime 1800
+   no ipv6 nd ra mtu suppress
+   no ipv6 nd ra ns-interval unspecified
+   no ipv6 nd managed-config-flag
+   no ipv6 nd other-config-flag
+   ipv6 nd reachable-time 0
+   ipv6 nd router-preference medium
+   ipv6 nd ra dns-servers lifetime 300
+   ipv6 nd ra dns-suffixes lifetime 300
+   ipv6 nd ra hop-limit 64
+   no tcp mss ceiling
+   no lacp port-id
+   no channel-group
+   lacp timer normal
+   lacp timer multiplier 3
+   lacp port-priority 32768
+   default lacp rate-limit
+   no forwarding port-channel transmit disabled
+   lldp transmit
+   lldp receive
+   no lldp tlv transmit power-via-mdi fallback allocated-power 
+   no lldp tlv transmit ztp vlan 2
+   no lldp med network-policy
+   no mdns ipv4
+   no multicast ipv4 static
+   no multicast ipv6 static
+   mfib ipv4 fastdrop
+   no mld
+   no mld static-group access-list
+   mld query-interval 125
+   mld query-response-interval 10
+   no mld startup-query-interval
+   mld startup-query-count 2
+   mld robustness 2
+   mld last-listener-query-interval 1
+   mld last-listener-query-count 2
+   mpls ip
+   default mrp leave-timer
+   no msrp
+   no mvrp
+   default ntp serve
+   default ip ospf neighbor bfd
+   no ip ospf cost
+   ip ospf dead-interval 40
+   ip ospf hello-interval 10
+   ip ospf priority 1
+   ip ospf retransmit-interval 5
+   no ip ospf disabled
+   ip ospf transmit-delay 1
+   no ip ospf authentication
+   no ip ospf mtu-ignore
+   ip ospf area 0.0.0.0
+   no ip ospf fast-reroute ti-lfa mode
+   default ospfv3 ipv6 bfd
+   default ospfv3 ipv6 passive-interface
+   no ospfv3 ipv6 cost
+   ospfv3 ipv6 hello-interval 10
+   ospfv3 ipv6 dead-interval 40
+   ospfv3 ipv6 transmit-delay 1
+   ospfv3 ipv6 retransmit-interval 5
+   ospfv3 ipv6 priority 1
+   no ospfv3 ipv6 authentication
+   ospfv3 ipv6 area 0.0.0.0
+   no ospfv3 ipv6 mtu-ignore
+   no phy transmitter clock shift
+   no phy link detection aggressive
+   no phy link profile protection-switched
+   no phy link transmitter recovery
+   no phy link training
+   no phy link stabilization remote-fault disabled
+   no phy media base-t negotiation port type
+   no phy media base-t negotiation role
+   no phy media base-t receiver filter pre-distortion
+   no phy media base-t transmitter gain
+   no phy media base-t negotiation fast-retrain disabled
+   no phy media base-t negotiation unsupported speed
+   no phy media base-t negotiation downshifting disabled
+   no phy link serdes mapping direct
+   no phy media base-t polarity pair a
+   no phy media base-t polarity pair b
+   no phy media base-t polarity pair c
+   no phy media base-t polarity pair d
+   phy media base-t pair layout auto
+   no phy media base-x parallel-detection disabled
+   no phy receiver cdr mode
+   no pim ipv4 sparse-mode
+   no pim ipv4 bidirectional
+   no pim ipv4 border-router
+   pim ipv4 hello interval 30
+   pim ipv4 hello count 3.5
+   pim ipv4 dr-priority 1
+   pim ipv4 join-prune interval 60
+   pim ipv4 join-prune count 3.5
+   no pim ipv4 neighbor filter 
+   default pim ipv4 bfd
+   no  pim ipv4 join-prune transport sctp
+   no  pim ipv4 local-interface
+   no  pim ipv4 non-dr install-oifs
+   no pim ipv6 sparse-mode
+   no pim ipv6 border-router
+   pim ipv6 hello interval 30
+   pim ipv6 hello count 3.5
+   pim ipv6 dr-priority 1
+   pim ipv6 join-prune interval 60
+   pim ipv6 join-prune count 3.5
+   no pim ipv6 neighbor filter 
+   default pim ipv6 bfd
+   no pim bsr ipv4 border
+   no pim bsr ipv6 border
+   default qos trust
+   qos cos 0
+   qos dscp 0
+   no shape rate
+   no qos rewrite traffic-class to exp
+   no qos rewrite dscp mpls encapsulation disabled
+   !
+   mc-tx-queue 0
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   mc-tx-queue 1
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   mc-tx-queue 2
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   mc-tx-queue 3
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 0
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 1
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 2
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 3
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 4
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 5
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 6
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 7
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   no rip v2 multicast disable
+   no rip authentication algorithm md5 tx key-id
+   no rsvp bypass administrative-group
+   default sflow enable
+   default sflow egress enable
+   no node-segment ipv4 index
+   no node-segment ipv4 label
+   no node-segment ipv6 index
+   no node-segment ipv6 label
+RT-01#show running-config all section interface Ethernet2
+interface Ethernet2
+   no description
+   no shutdown
+   default load-interval
+   no mtu
+   logging event link-status use-global
+   no dcbx mode
+   no l2-protocol forwarding profile
+   no platform tfa phy control-frame disabled
+   no link-debounce
+   no flowcontrol send
+   no flowcontrol receive
+   no l2 mtu
+   no l2 mru
+   default logging event congestion-drops
+   default unidirectional
+   no traffic-loopback
+   no mac-address
+   no speed
+   default error-correction encoding
+   no error-correction reed-solomon bypass
+   phy media 25gbase-cr negotiation standard consortium ieee
+   switchport dot1q ethertype 0x8100
+   no switchport
+   no encapsulation dot1q vlan
+   default switchport source-interface tx
+   no l2-protocol encapsulation dot1q vlan 0
+   no mac timestamp
+   no flow tracker firewall distributed
+   no flow tracker hardware
+   no flow tracker hardware egress
+   no flow tracker sampled
+   no flow tracker sampled egress
+   no flow-spec ipv4 ipv6
+   no flow-spec interface-set
+   snmp trap link-change
+   ip address 10.1.3.1/24
+   no ip routing address required
+   no ip proxy-arp
+   no ip local-proxy-arp
+   no arp gratuitous accept
+   no ip arp proxy reply virtual-router mac-address
+   no ip verify unicast
+   no ip directed-broadcast
+   ip attached-routes
+   default arp aging timeout
+   default arp cache dynamic capacity
+   default ipv6 nd cache expire
+   default ipv6 nd cache dynamic capacity
+   no ipv6 nd dad proxy
+   no arp aging refresh always
+   no ipv6 nd cache refresh always
+   bfd interval 300 min_rx 300 multiplier 3
+   no bfd echo
+   no bfd authentication mode
+   default ip dhcp relay all-subnets
+   default ipv6 dhcp relay all-subnets
+   no ip helper-address
+   no ipv6 dhcp relay destination
+   no ipv6 dhcp relay add vendor-option ccap-core
+   no ipv6 dhcp relay install routes
+   ip dhcp relay information option circuit-id Ethernet2
+   no ip dhcp relay information option remote-id
+   no dhcp relay ipv4 disabled
+   no dhcp relay ipv6 disabled
+   no dhcp server ipv4
+   no dhcp server ipv6
+   no ip igmp
+   ip igmp version 3
+   ip igmp last-member-query-count 2
+   ip igmp last-member-query-interval 10
+   igmp query-max-response-time 100
+   ip igmp query-interval 125
+   ip igmp startup-query-count 2
+   ip igmp startup-query-interval 310
+   no ip igmp querier address virtual
+   ip igmp router-alert optional connected
+   no ip igmp host-proxy
+   no ipv6 enable
+   default ipv6 nd dad
+   no ipv6 nd na unsolicited accept
+   ipv6 address 2001:db8:cafe:1:1:1:1000:1/112
+   no ipv6 nd ra rx accept default-route
+   no ipv6 nd ra rx accept route-preference
+   ipv6 attached-routes
+   no ipv6 verify unicast
+   no ipv6 nd ra disabled
+   ipv6 nd ra interval msec 200000
+   ipv6 nd ra lifetime 1800
+   no ipv6 nd ra mtu suppress
+   no ipv6 nd ra ns-interval unspecified
+   no ipv6 nd managed-config-flag
+   no ipv6 nd other-config-flag
+   ipv6 nd reachable-time 0
+   ipv6 nd router-preference medium
+   ipv6 nd ra dns-servers lifetime 300
+   ipv6 nd ra dns-suffixes lifetime 300
+   ipv6 nd ra hop-limit 64
+   no tcp mss ceiling
+   no lacp port-id
+   no channel-group
+   lacp timer normal
+   lacp timer multiplier 3
+   lacp port-priority 32768
+   default lacp rate-limit
+   no forwarding port-channel transmit disabled
+   lldp transmit
+   lldp receive
+   no lldp tlv transmit power-via-mdi fallback allocated-power 
+   no lldp tlv transmit ztp vlan 2
+   no lldp med network-policy
+   no mdns ipv4
+   no multicast ipv4 static
+   no multicast ipv6 static
+   mfib ipv4 fastdrop
+   no mld
+   no mld static-group access-list
+   mld query-interval 125
+   mld query-response-interval 10
+   no mld startup-query-interval
+   mld startup-query-count 2
+   mld robustness 2
+   mld last-listener-query-interval 1
+   mld last-listener-query-count 2
+   mpls ip
+   default mrp leave-timer
+   no msrp
+   no mvrp
+   default ntp serve
+   default ip ospf neighbor bfd
+   no ip ospf cost
+   ip ospf dead-interval 40
+   ip ospf hello-interval 10
+   ip ospf priority 1
+   ip ospf retransmit-interval 5
+   no ip ospf disabled
+   ip ospf transmit-delay 1
+   no ip ospf authentication
+   no ip ospf mtu-ignore
+   ip ospf area 0.0.0.0
+   no ip ospf fast-reroute ti-lfa mode
+   default ospfv3 ipv6 bfd
+   default ospfv3 ipv6 passive-interface
+   no ospfv3 ipv6 cost
+   ospfv3 ipv6 hello-interval 10
+   ospfv3 ipv6 dead-interval 40
+   ospfv3 ipv6 transmit-delay 1
+   ospfv3 ipv6 retransmit-interval 5
+   ospfv3 ipv6 priority 1
+   no ospfv3 ipv6 authentication
+   ospfv3 ipv6 area 0.0.0.0
+   no ospfv3 ipv6 mtu-ignore
+   no phy transmitter clock shift
+   no phy link detection aggressive
+   no phy link profile protection-switched
+   no phy link transmitter recovery
+   no phy link training
+   no phy link stabilization remote-fault disabled
+   no phy media base-t negotiation port type
+   no phy media base-t negotiation role
+   no phy media base-t receiver filter pre-distortion
+   no phy media base-t transmitter gain
+   no phy media base-t negotiation fast-retrain disabled
+   no phy media base-t negotiation unsupported speed
+   no phy media base-t negotiation downshifting disabled
+   no phy link serdes mapping direct
+   no phy media base-t polarity pair a
+   no phy media base-t polarity pair b
+   no phy media base-t polarity pair c
+   no phy media base-t polarity pair d
+   phy media base-t pair layout auto
+   no phy media base-x parallel-detection disabled
+   no phy receiver cdr mode
+   no pim ipv4 sparse-mode
+   no pim ipv4 bidirectional
+   no pim ipv4 border-router
+   pim ipv4 hello interval 30
+   pim ipv4 hello count 3.5
+   pim ipv4 dr-priority 1
+   pim ipv4 join-prune interval 60
+   pim ipv4 join-prune count 3.5
+   no pim ipv4 neighbor filter 
+   default pim ipv4 bfd
+   no  pim ipv4 join-prune transport sctp
+   no  pim ipv4 local-interface
+   no  pim ipv4 non-dr install-oifs
+   no pim ipv6 sparse-mode
+   no pim ipv6 border-router
+   pim ipv6 hello interval 30
+   pim ipv6 hello count 3.5
+   pim ipv6 dr-priority 1
+   pim ipv6 join-prune interval 60
+   pim ipv6 join-prune count 3.5
+   no pim ipv6 neighbor filter 
+   default pim ipv6 bfd
+   no pim bsr ipv4 border
+   no pim bsr ipv6 border
+   default qos trust
+   qos cos 0
+   qos dscp 0
+   no shape rate
+   no qos rewrite traffic-class to exp
+   no qos rewrite dscp mpls encapsulation disabled
+   !
+   mc-tx-queue 0
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   mc-tx-queue 1
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   mc-tx-queue 2
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   mc-tx-queue 3
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 0
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 1
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 2
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 3
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 4
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 5
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 6
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   !
+   uc-tx-queue 7
+      priority strict
+      no bandwidth
+      no shape rate
+      no bandwidth guaranteed
+   no rip v2 multicast disable
+   no rip authentication algorithm md5 tx key-id
+   no rsvp bypass administrative-group
+   default sflow enable
+   default sflow egress enable
+   no node-segment ipv4 index
+   no node-segment ipv4 label
+   no node-segment ipv6 index
+   no node-segment ipv6 label
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

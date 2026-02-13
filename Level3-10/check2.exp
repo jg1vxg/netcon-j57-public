@@ -1,0 +1,115 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-011-6r6vz"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-10/check2.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-01 - check forwarding ============
+send "1\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check the BGP route details for 200.200.200.0/24
+send "show bgp vpnv4 unicast rd 65100:57 200.200.200.0/24\r"
+expect "#"
+sleep 1
+
+# Check IPv6 route to 3:3:3::3
+send "show route ipv6 3:3:3::3\r"
+expect "#"
+sleep 1
+
+# Check IPv6 route to 3:3:3::/48
+send "show route ipv6 3:3:3::/48\r"
+expect "#"
+sleep 1
+
+# Check CEF for VRF
+send "show cef vrf NETCON 200.200.200.0/24\r"
+expect "#"
+sleep 1
+
+send "show cef vrf NETCON 200.200.200.0/24 detail\r"
+expect "#"
+sleep 2
+
+# Check SRv6 locator and SID table
+send "show segment-routing srv6 locator J57 detail\r"
+expect "#"
+sleep 1
+
+# Check IPv6 neighbors
+send "show ipv6 neighbors\r"
+expect "#"
+sleep 1
+
+# Try ping from RT-01 to RT-03 loopback
+send "ping ipv6 3:3:3::3 source 1:1:1::1\r"
+expect {
+    "!!" {}
+    "...." {}
+    "#" {}
+    timeout {}
+}
+sleep 6
+
+send "\r"
+expect "#"
+sleep 1
+
+# Check interface counters
+send "show interfaces GigabitEthernet0/0/0/1\r"
+expect "#"
+sleep 2
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-02 - check transit ============
+send "2\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check IPv6 routes
+send "show route ipv6\r"
+expect "#"
+sleep 1
+
+# Check SRv6 SIDs
+send "show segment-routing srv6 sid\r"
+expect "#"
+sleep 1
+
+# Check CEF for SRv6
+send "show cef ipv6 1:1:1::/48\r"
+expect "#"
+sleep 1
+
+send "show cef ipv6 3:3:3::/48\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

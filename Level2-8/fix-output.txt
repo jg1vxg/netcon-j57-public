@@ -1,0 +1,200 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-006-nt48s@203.0.113.1
+Session ID: 4aba89edaed9f40d5c4c4546b46b4ed5490b6199f41f58961e2771dfb23e3fb0
+Trace ID: f4eb827092e02c6b10d3371b8df78f74
+nc_nag-006-nt48s@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 1
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#configure terminal
+RT-01(config)#no ip route 192.168.10.0/24 10.10.0.6
+RT-01(config)#end
+RT-01#show ip bgp
+BGP routing table information for VRF default
+Router identifier 1.1.1.1, local AS number 65100
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        3.3.3.3               0       -          100     0       i
+ * >      192.168.20.0/24        10.255.14.2           0       -          100     0       65200 i
+ *        192.168.20.0/24        2.2.2.2               0       -          50      0       65200 i
+RT-01#clear ip bgp * soft
+! Peerings for all neighbors were soft (in and out) reset
+RT-01#show ip bgp
+BGP routing table information for VRF default
+Router identifier 1.1.1.1, local AS number 65100
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        3.3.3.3               0       -          100     0       i
+ * >      192.168.20.0/24        10.255.14.2           0       -          100     0       65200 i
+ *        192.168.20.0/24        2.2.2.2               0       -          50      0       65200 i
+RT-01#show ip bgp neighbors 10.255.14.2 advertised-routes
+BGP routing table information for VRF default
+Router identifier 1.1.1.1, local AS number 65100
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Queued for advertisement
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        10.255.14.1           50      -          -       -       65100 i
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 4
+RT-04>enable
+RT-04#terminal length 0
+Pagination disabled.
+RT-04#clear ip bgp * soft
+! Peerings for all neighbors were soft (in and out) reset
+RT-04#show ip bgp
+BGP routing table information for VRF default
+Router identifier 4.4.4.4, local AS number 65200
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        10.255.14.1           50      -          100     0       65100 i
+ * >      192.168.20.0/24        6.6.6.6               0       -          100     0       i
+RT-04#show ip bgp 192.168.10.0/24
+BGP routing table information for VRF default
+Router identifier 4.4.4.4, local AS number 65200
+BGP routing table entry for 192.168.10.0/24
+ Paths: 1 available
+  65100
+    10.255.14.1 from 10.255.14.1 (1.1.1.1)
+      Origin IGP, metric 50, localpref 100, IGP metric 0, weight 0, tag 0
+      Received 00:00:10 ago, valid, external, best
+      Rx SAFI: Unicast
+RT-04#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 6
+RT-06>enable
+RT-06#terminal length 0
+Pagination disabled.
+RT-06#show ip bgp
+BGP routing table information for VRF default
+Router identifier 6.6.6.6, local AS number 65200
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        4.4.4.4               50      -          100     0       65100 i
+ * >      192.168.20.0/24        -                     -       -          -       0       i
+RT-06#show ip bgp 192.168.10.0/24
+BGP routing table information for VRF default
+Router identifier 6.6.6.6, local AS number 65200
+BGP routing table entry for 192.168.10.0/24
+ Paths: 1 available
+  65100
+    4.4.4.4 from 4.4.4.4 (4.4.4.4)
+      Origin IGP, metric 50, localpref 100, IGP metric 11, weight 0, tag 0
+      Received 00:00:11 ago, valid, internal, best
+      Rx SAFI: Unicast
+RT-06#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 8
+[?2004hSV-02:~# traceroute 192.168.10.1
+[?2004ltraceroute to 192.168.10.1 (192.168.10.1), 30 hops max, 46 byte packets
+ 1  192.168.20.254 (192.168.20.254)  0.006 ms  0.004 ms  0.003 ms
+ 2  10.20.0.10 (10.20.0.10)  0.985 ms  0.627 ms  0.763 ms
+ 3  10.255.14.1 (10.255.14.1)  1.075 ms  0.816 ms  1.327 ms
+ 4  10.10.0.9 (10.10.0.9)  2.368 ms  1.927 ms  2.035 ms
+ 5  192.168.10.1 (192.168.10.1)  2.861 ms  2.728 ms  2.267 ms
+[?2004hSV-02:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 7
+[?2004hSV-01:~# traceroute 192.168.20.1
+[?2004ltraceroute to 192.168.20.1 (192.168.20.1), 30 hops max, 46 byte packets
+ 1  192.168.10.254 (192.168.10.254)  0.005 ms  0.004 ms  0.003 ms
+ 2  10.10.0.10 (10.10.0.10)  1.012 ms  0.554 ms  0.496 ms
+ 3  10.255.14.2 (10.255.14.2)  1.026 ms  1.142 ms  1.028 ms
+ 4  10.20.0.9 (10.20.0.9)  1.489 ms  1.454 ms  1.444 ms
+ 5  192.168.20.1 (192.168.20.1)  2.187 ms  2.188 ms  2.106 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

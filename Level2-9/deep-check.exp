@@ -1,0 +1,67 @@
+#!/usr/bin/expect -f
+set timeout 20
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-002-gz7v4"
+set ssh_pass "P@ssw0rd"
+
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+send "2\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Run serviceout first
+send "serviceout\r"
+sleep 3
+expect "#"
+
+puts "\n===== RT-02 SHOW MAINTENANCE UNIT System ====="
+send "show maintenance unit System\r"
+expect "#"
+
+# Check BGP advertised routes - use different syntax
+puts "\n===== RT-02 SHOW BGP IPv4 DETAIL ====="
+send "show ip bgp detail\r"
+expect "#"
+
+# Check what's being sent to Et2 neighbor (RT-04)
+puts "\n===== RT-02 SHOW BGP PEER NETCON ====="
+send "show ip bgp peer-group NETCON advertised-routes\r"
+expect "#"
+
+# Check maintenance route-map
+puts "\n===== RT-02 SHOW ROUTE-MAP - ALL ====="
+send "show route-map | include .\r"
+expect "#"
+
+# Check maintenance BGP profile
+puts "\n===== RT-02 SHOW MAINTENANCE BGP PROFILE ====="
+send "show running-config all section maintenance\r"
+expect "#"
+
+# Check running-config section router bgp maintenance
+puts "\n===== RT-02 SHOW RC ROUTER BGP ====="
+send "show running-config all section router bgp\r"
+expect -timeout 30 "#"
+
+# servicein
+send "servicein\r"
+sleep 3
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,80 @@
+#!/usr/bin/expect -f
+set timeout 15
+
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-001-w4bcf"
+set ssh_pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+# === Fix RT-01 residual max-metric ===
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+
+send "configure terminal\r"
+expect "#"
+send "router ospf 1\r"
+expect "#"
+send "no max-metric router-lsa\r"
+expect "#"
+send "end\r"
+expect "#"
+
+sleep 3
+
+send "show ip route 10.1.0.0/24 detail\r"
+expect "#"
+
+send "show ip ospf\r"
+expect "#"
+
+send "show running-config section ospf\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === Clean RT-03 max-metric remnant ===
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "router ospf 3\r"
+expect "#"
+send "no max-metric router-lsa\r"
+expect "#"
+send "end\r"
+expect "#"
+
+sleep 3
+
+send "show ip ospf\r"
+expect "#"
+send "show running-config section ospf\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === Traceroute from SV-01 ===
+send "4\r"
+expect "\\$"
+send "traceroute 10.1.0.1\r"
+expect -timeout 60 "\\$"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

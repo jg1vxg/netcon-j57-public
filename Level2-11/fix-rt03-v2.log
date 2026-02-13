@@ -1,0 +1,164 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+Session ID: 7d4e527882f9e01f0a55f99e6e79d63279b0230624c7ca0da29f5d363d589883
+Trace ID: caa3e4db74ca5071da5e861803e1017d
+nc_kaz-007-fxtb7@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 1
+
+Cisco NX-OS Software
+Copyright (c) 2002-2025, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+RT-03# terminal length 0
+RT-03# show ip ospf ?
+  <CR>                      
+  1                         Process tag
+  >                         Redirect it to a file
+  >>                        Redirect it to a file in append mode
+  border-routers            Border routers
+  database                  Link-state Database Summary
+  event-history             Show various event logs of OSPF
+  interface                 OSPF enabled interface
+  internal                  Commands for internal use
+  lsa-content-changed-list  LSAs that changed contents
+  mpls                      MPLS related information
+  neighbors                 Neighbor list
+  policy                    Display Policy related information
+  request-list              Link state request list
+  retransmission-list       Link state retransmission list
+  route                     Internal OSPF routes
+  statistics                Event counters
+  summary-address           Summary-address redistribution information
+  traffic                   Packet counters
+  virtual-links             Virtual link information
+  vrf                       Display per-VRF information
+  |                         Pipe command output to filter
+
+[20D[JRT-03# show ip ospf 
+
+ Routing Process 1 with ID 3.3.3.3 VRF default
+ Routing Process Instance Number 1
+ Stateful High Availability enabled
+ Graceful-restart is configured
+   Grace period: 60 state: Inactive 
+   Last graceful restart exit status: None
+ Supports only single TOS(TOS0) routes
+ Supports opaque LSA
+ This router is an area border
+ Administrative distance 110
+ Reference Bandwidth is 40000 Mbps
+ SPF throttling delay time of 200.000 msecs,
+   SPF throttling hold time of 1000.000 msecs, 
+   SPF throttling maximum wait time of 5000.000 msecs
+ LSA throttling start time of 0.000 msecs,
+   LSA throttling hold interval of 5000.000 msecs, 
+   LSA throttling maximum wait time of 5000.000 msecs
+ Minimum LSA arrival 1000.000 msec
+ LSA group pacing timer 10 secs
+ Maximum paths to destination 8
+ Number of external LSAs 3, checksum sum 0x1bb99
+ Number of opaque AS LSAs 0, checksum sum 0
+ Number of areas is 2, 2 normal, 0 stub, 0 nssa
+ Number of active areas is 2, 2 normal, 0 stub, 0 nssa
+ Install discard route for summarized external routes.
+ Install discard route for summarized internal routes.
+ Number of new LSAs originated : 26
+ Number of new LSAs received : 28
+ RFC1583: Disabled, IOS Compatibility: Disabled
+   Area BACKBONE(0.0.0.0) 
+        Area has existed for 00:35:27
+        Interfaces in this area: 1 Active interfaces: 1
+        Passive interfaces: 0  Loopback interfaces: 0
+        No authentication available
+        SPF calculation has run 17 times
+         Last SPF ran for 0.000296s
+        Area ranges are
+        Number of LSAs: 6, checksum sum 0x26637
+   Area (0.0.0.57) 
+        Area has existed for 00:35:27
+        Interfaces in this area: 1 Active interfaces: 1
+        Passive interfaces: 0  Loopback interfaces: 0
+        No authentication available
+        SPF calculation has run 17 times
+         Last SPF ran for 0.000119s
+        Area ranges are
+        Number of LSAs: 7, checksum sum 0x4ce35
+RT-03# configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+RT-03(config)# router ospf 1
+RT-03(config-router)# ?
+  <CR>                        
+  area                        Configure area properties
+  auto-cost                   Calculate OSPF cost according to bandwidth
+  default-information         Control distribution of default route
+  default-metric (no abbrev)  Specify default metric for redistributed routes
+  default-route (no abbrev)   Control default-route addition
+  discard-route               Install discard route
+  distance                    OSPF administrative distance
+  flush-routes                Flush routes on a non-graceful controlled restart
+  graceful-restart            Configure graceful restart
+  ip                          IP events
+  isolate                     Isolate this router from OSPF perspective
+  log-adjacency-changes       Log changes in adjacency state
+  max-lsa                     Feature to limit the number of
+                              non-self-originated LSAs 
+  max-metric                  Maximize the cost metric
+  maximum-paths               Maximum paths per destination
+  name-lookup                 Display OSPF router ids as DNS names
+  no                          Negate a command or set its defaults
+  passive-interface           Suppress routing updates on the interface
+  redistribute                Redistribute information from another routing
+                              protocol 
+  rfc1583compatibility        Configure 1583 compatibility for external path
+                              preferences 
+  router-id                   Set OSPF process router-id
+  show                        Show running system information
+  shutdown                    Shutdown the OSPF protocol instance
+  summary-address             Configure route summarization for redistribution
+  table-map                   Policy for filtering/modifying OSPF routes before
+                              sending them to RIB 
+  timers                      Configure timer related constants
+  vrf                         Display per-VRF information
+  end                         Go to exec mode
+  exit                        Exit from command interpreter
+  pop                         Pop mode from stack or restore from name
+  push                        Push current mode to stack or save it under name
+  where                       Shows the cli context you are in
+
+[22D[JRT-03(config-router)# 
+RT-03(config-router)# end
+RT-03# exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

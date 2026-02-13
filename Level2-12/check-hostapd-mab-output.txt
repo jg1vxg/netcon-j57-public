@@ -1,0 +1,65 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: 832650adce33d9b5e5b4f6fd8efdaad709a350d8cc574501fda54cfacbc2f3dc
+Trace ID: 54af61bb0a2d168c98ad80bc8eb46ab7
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# dpkg -L hostapd 2>/dev/null | head -30
+[?2004l/.
+/etc
+/etc/default
+/etc/default/hostapd
+/etc/hostapd
+/etc/hostapd/ifupdown.sh
+/etc/init.d
+/etc/init.d/hostapd
+/etc/network
+/etc/network/if-post-down.d
+/etc/network/if-pre-up.d
+/lib
+/lib/systemd
+/lib/systemd/system
+/lib/systemd/system/hostapd.service
+/lib/systemd/system/hostapd@.service
+/usr
+/usr/sbin
+/usr/sbin/hostapd
+/usr/sbin/hostapd_cli
+/usr/share
+/usr/share/doc
+/usr/share/doc/hostapd
+/usr/share/doc/hostapd/NEWS.Debian.gz
+/usr/share/doc/hostapd/README-MULTI-AP.gz
+/usr/share/doc/hostapd/README-WPS.gz
+/usr/share/doc/hostapd/README.Debian
+/usr/share/doc/hostapd/README.gz
+/usr/share/doc/hostapd/changelog.Debian.gz
+/usr/share/doc/hostapd/changelog.gz
+[?2004hroot@auth:/# strings /usr/sbin/hostapd | grep -i 'mab\|mac_auth\|macauth' | head  -20
+[?2004lbash: strings: command not found
+[?2004hroot@auth:/# find / -name 'hostapd.conf*' -o -name 'wired.conf*' 2>/dev/null
+[?2004l/var/lib/dpkg/info/hostapd.conffiles
+/etc/hostapd/hostapd.conf
+[?2004hroot@auth:/# cat /usr/share/doc/hostapd/examples/hostapd.conf.gz 2>/dev/null | zccat | grep -A5 -i mab 2>/dev/null
+[?2004l
+gzip: stdin: unexpected end of file
+[?2004hroot@auth:/# zcat /usr/share/doc/hostapd/examples/hostapd.conf.gz 2>/dev/null | ggrep -A5 -i mab
+[?2004l[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,56 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/deploy-test.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re "\\$|#"
+sleep 1
+
+# Restore original files first
+send "cp /var/tmp/set-ospf-intLo-gnmic.yml /root/set-ospf-intLo-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 1
+
+send "cp /var/tmp/get-route-by-ospf-gnmic.yml /root/get-route-by-ospf-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 1
+
+# Deploy fixed set file via base64
+send "echo 'dXNlcm5hbWU6IGFkbWluCgpjb21tb25fc3JsX3N1YnNjcmlwdGlvbnM6ICZjb21tb25fc3JsX3N1YnMKICBza2lwLXZlcmlmeTogdHJ1ZQogIGluc2VjdXJlOiBmYWxzZQogIHBhc3N3b3JkOiBOb2tpYVNybDEhCgp0YXJnZXRzOgogIDE3Mi4xNi4wLjI1MTogKmNvbW1vbl9zcmxfc3VicwogIDE3Mi4xNi4wLjI1MjogKmNvbW1vbl9zcmxfc3VicwoKc2V0LXJlcGxhY2UtcGF0aDoKICAtIC9uZXR3b3JrLWluc3RhbmNlW25hbWU9ZGVmYXVsdF0vcHJvdG9jb2xzL29zcGYvaW5zdGFuY2VbbmFtZT1tYWluXS9hcmVhW2FyZWEtaWQ9MC4wLjAuMF0vaW50ZXJmYWNlW2ludGVyZmFjZS1uYW1lPWxvMC4wXS9hZG1pbi1zdGF0ZQoKc2V0LXJlcGxhY2UtdmFsdWU6CiAgLSBlbmFibGUK' | base64 -d > /root/set-ospf-intLo-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 2
+
+# Deploy fixed get file via base64
+send "echo 'dXNlcm5hbWU6IGFkbWluCgpjb21tb25fc3JsX3N1YnNjcmlwdGlvbnM6ICZjb21tb25fc3JsX3N1YnMKICBza2lwLXZlcmlmeTogdHJ1ZQogIGluc2VjdXJlOiBmYWxzZQogIHBhc3N3b3JkOiBOb2tpYVNybDEhCiAgZW5jb2Rpbmc6IGpzb25faWV0ZgoKdGFyZ2V0czoKICAxNzIuMTYuMC4yNTE6ICpjb21tb25fc3JsX3N1YnMKCmdldC1wYXRoOgogIC0gL25ldHdvcmstaW5zdGFuY2VbbmFtZT1kZWZhdWx0XS9yb3V0ZS10YWJsZS9pcHY0LXVuaWNhc3Qvcm91dGVbcm91dGUtdHlwZT1zcmxfbm9raWEtY29tbW9uOm9zcGZ2Ml0K' | base64 -d > /root/get-route-by-ospf-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 2
+
+# Verify the files
+send "echo '=== SET FILE ===' && cat /root/set-ospf-intLo-gnmic.yml && echo '=== END ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+send "echo '=== GET FILE ===' && cat /root/get-route-by-ospf-gnmic.yml && echo '=== END ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+# Test the set command
+send "gnmic --config /root/set-ospf-intLo-gnmic.yml set 2>&1\r"
+expect -re "\\$|#"
+sleep 15
+
+# Wait for OSPF convergence
+send "sleep 5\r"
+expect -re "\\$|#"
+sleep 6
+
+# Test the get command
+send "gnmic --config /root/get-route-by-ospf-gnmic.yml get 2>&1\r"
+expect -re "\\$|#"
+sleep 10
+
+send "exit\r"
+expect eof

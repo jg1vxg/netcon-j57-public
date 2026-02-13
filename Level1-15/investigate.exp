@@ -1,0 +1,72 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_snd-003-67xfx@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+# First check what nodes are available
+send "\r"
+expect "Your select:"
+# Connect to SV-01 first (typically node 1)
+send "1\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+# Check available SNMP tools and IP routes
+send "ip addr show\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+send "ip route\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+send "which snmpwalk snmpset snmpget 2>&1\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+# Try to discover RT-01 IP - check neighbors
+send "ip neigh\r"
+expect {
+    "\\$" {}
+    "#" {}
+}
+send "exit\r"
+expect "Your select:"
+# Connect to RT-01 (likely node 2 or find it)
+send "2\r"
+expect {
+    ">" {}
+    "#" {}
+}
+send "show running-config\r"
+expect {
+    ">" {}
+    "#" {}
+}
+sleep 1
+send "\r"
+expect {
+    ">" {}
+    "#" {}
+}
+send "show interfaces\r"
+expect {
+    ">" {}
+    "#" {}
+}
+sleep 1
+send "\r"
+expect {
+    ">" {}
+    "#" {}
+}
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

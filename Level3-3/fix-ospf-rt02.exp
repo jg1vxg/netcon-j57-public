@@ -1,0 +1,28 @@
+#!/usr/bin/expect -f
+set timeout 15
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "(config)#"
+send "router ospf 1\r"
+expect "(config-ospf)#"
+send "area 0\r"
+expect "(config-ospf-ar)#"
+send "interface Loopback0\r"
+expect "(config-ospf-ar-if)#"
+send "cost 0\r"
+expect "#"
+send "commit\r"
+expect "#"
+send "end\r"
+expect "#"
+send "show ospf interface brief\r"
+expect "#"
+send "exit\r"
+expect eof

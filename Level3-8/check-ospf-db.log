@@ -1,0 +1,186 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+Session ID: 903ef41a7b3f9ffd3851363939009e5613c38f889c38e11f74c324e764517a3a
+Trace ID: 6119ca13c39025da31c3c25857042c65
+nc_kaz-006-wbqpd@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-02
+     2: SV-01
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 04:26:22 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#show ip ospf database
+Wed Feb 11 04:26:52.218 UTC
+
+
+            OSPF Router with ID (2.2.2.2) (Process ID 57)
+
+		Router Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+2.2.2.2         2.2.2.2         22          0x80000001 0x00052e 0
+
+		Router Link States (Area 12)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+1.1.1.1         1.1.1.1         1745        0x80000005 0x00145f 2
+2.2.2.2         2.2.2.2         1661        0x80000005 0x0039b5 1
+
+		Net Link States (Area 12)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+10.0.12.2       2.2.2.2         1661        0x80000004 0x00c842
+
+		Router Link States (Area 234)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+2.2.2.2         2.2.2.2         1661        0x80000005 0x0036a1 1
+3.3.3.3         3.3.3.3         1748        0x80000006 0x00d687 2
+234.234.234.234 234.234.234.234 1737        0x80000005 0x002d49 1
+
+		Net Link States (Area 234)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+10.0.23.3       3.3.3.3         1748        0x80000004 0x007b77
+10.0.34.4       234.234.234.234 1737        0x80000004 0x00386b
+
+		Summary Net Link States (Area 234)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+192.168.20.0    234.234.234.234 1737        0x80000004 0x007798
+RP/0/RP0/CPU0:RT-02#show ip ospf database router
+Wed Feb 11 04:26:54.413 UTC
+
+
+            OSPF Router with ID (2.2.2.2) (Process ID 57)
+
+		Router Link States (Area 0)
+
+  LS age: 25
+  Options: (No TOS-capability, DC)
+  LS Type: Router Links
+  Link State ID: 2.2.2.2
+  Advertising Router: 2.2.2.2
+  LS Seq Number: 80000001
+  Checksum: 0x52e
+  Length: 24
+   Number of Links: 0
+
+
+
+		Router Link States (Area 12)
+
+  Routing Bit Set on this LSA
+  LS age: 1747
+  Options: (No TOS-capability, DC)
+  LS Type: Router Links
+  Link State ID: 1.1.1.1
+  Advertising Router: 1.1.1.1
+  LS Seq Number: 80000005
+  Checksum: 0x145f
+  Length: 48
+   Number of Links: 2
+
+    Link connected to: a Stub Network
+     (Link ID) Network/subnet number: 192.168.10.0
+     (Link Data) Network Mask: 255.255.255.0
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.12.2
+     (Link Data) Router Interface address: 10.0.12.1
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+
+  LS age: 1664
+  Options: (No TOS-capability, DC)
+  LS Type: Router Links
+  Link State ID: 2.2.2.2
+  Advertising Router: 2.2.2.2
+  LS Seq Number: 80000005
+  Checksum: 0x39b5
+  Length: 36
+   Number of Links: 1
+
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.12.2
+     (Link Data) Router Interface address: 10.0.12.2
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+
+
+		Router Link States (Area 234)
+
+  LS age: 1664
+  Options: (No TOS-capability, DC)
+  LS Type: Router Links
+  Link State ID: 2.2.2.2
+  Advertising Router: 2.2.2.2
+  LS Seq Number: 80000005
+  Checksum: 0x36a1
+  Length: 36
+   Number of Links: 1
+
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.23.3
+     (Link Data) Router Interface address: 10.0.23.2
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+
+  Routing Bit Set on this LSA
+  LS age: 1750
+  Options: (No TOS-capability, DC)
+  LS Type: Router Links
+  Link State ID: 3.3.3.3
+  Advertising Router: 3.3.3.3
+  LS Seq Number: 80000006
+  Checksum: 0xd687
+  Length: 48
+   Number of Links: 2
+
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.23.3
+     (Link Data) Router Interface address: 10.0.23.3
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.34.4
+     (Link Data) Router Interface address: 10.0.34.3
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+
+  Routing Bit Set on this LSA
+  LS age: 1739
+  Options: (No TOS-capability, DC)
+  LS Type: Router Links
+  Link State ID: 234.234.234.234
+  Advertising Router: 234.234.234.234
+  LS Seq Number: 80000005
+  Checksum: 0x2d49
+  Length: 36
+  Area Border Router
+   Number of Links: 1
+
+    Link connected to: a Transit Network
+     (Link ID) Designated Router address: 10.0.34.4
+     (Link Data) Router Interface address: 10.0.34.4
+      Number of TOS metrics: 0
+       TOS 0 Metrics: 1
+
+
+RP/0/RP0/CPU0:RT-02#show ip ospf database summary
+Wed Feb 11 04:26:56.400 UTC
+
+
+            OSPF Router with ID (2.2.2.2) (Process ID 57)
+
+		Summary Ne

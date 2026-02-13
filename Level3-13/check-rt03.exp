@@ -1,0 +1,41 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-010-dpt42@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "3\r"
+expect -re {[#>$]}
+send "enable\r"
+expect -re {[Pp]assword:|[#>]}
+sleep 1
+send "\r"
+expect -re {[#>$]}
+send "terminal length 0\r"
+expect -re {[#>$]}
+
+send "show version\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show running-config\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show ip interface brief\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show ip route\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show ip bgp summary\r"
+expect -re {[#>$]}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

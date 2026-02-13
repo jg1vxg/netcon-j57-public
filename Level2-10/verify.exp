@@ -1,0 +1,28 @@
+#!/usr/bin/expect -f
+set timeout 15
+set ssh_info [exec cat /tmp/ssh-info-9488b7e4-6196-4f4c-8cbf-216800898f1b.txt]
+regexp {"user":\s*"([^"]+)"} $ssh_info -> user
+regexp {"host":\s*"([^"]+)"} $ssh_info -> host
+regexp {"port":\s*"([^"]+)"} $ssh_info -> port
+regexp {"password":\s*"([^"]+)"} $ssh_info -> password
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$password\r"
+expect "Your select:"
+sleep 1
+
+# ==== Test ping from SV-01 - second attempt (ARP should be cached) ====
+puts "\n\n===== PING TEST 2 ====="
+send "5\r"
+expect { "\\$" {} "#" {} ">" {} }
+sleep 1
+send "ping -c 5 192.168.20.200\r"
+expect { "\\$" {} "#" {} ">" {} }
+sleep 10
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

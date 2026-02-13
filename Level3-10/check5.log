@@ -1,0 +1,147 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: ec4b7772b808d3cf8c83be4697d0237865b36e564b10815ebdc15df75abe4cfe
+Trace ID: 18e5dc7f35d67d92c679732623e70e2e
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:19:39 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:20:55.177 UTC
+RP/0/RP0/CPU0:RT-01#ping vrf NETCON 200.200.200.1 source 100.100.100.254 count 3
+Wed Feb 11 06:20:56.247 UTC
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 200.200.200.1 timeout is 2 seconds:
+...
+Success rate is 0 percent (0/3)
+RP/0/RP0/CPU0:RT-01#show cef vrf NETCON ipv4 200.200.200.0/24
+Wed Feb 11 06:21:10.554 UTC
+200.200.200.0/24, version 3, internal 0x5000001 0x30 (ptr 0x9d050b30) [1], 0x0 (0x0), 0x0 (0x0)
+ Updated Feb 11 06:12:47.165 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 24, traffic index 0, precedence n/a, priority 3
+  gateway array (0x9d052098) reference count 1, flags 0x2010, source rib (7), 0 backups
+                [1 type 3 flags 0x48501 (0x89446220) ext 0x0 (0x0) (collapsed)]
+  LW-LDI[type=0, refc=0, ptr=0x0, sh-ldi=0x0]
+  gateway array update type-time 1 Feb 11 06:12:47.165
+ LDI Update time Feb 11 06:12:47.195
+   via 3:3:3::3/128, 2 dependencies, recursive [flags 0x6000]
+    path-idx 0 NHID 0x0 [0x8832f4f8 0x0]
+    next hop VRF - 'default', table - 0xe0800000
+    next hop 3:3:3::3/128 via 3:3:3::3/128
+
+    Load distribution: 0 (refcount 1)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fec3:d50a
+RP/0/RP0/CPU0:RT-01#show segment-routing traffic-eng policy
+Wed Feb 11 06:21:11.557 UTC
+RP/0/RP0/CPU0:RT-01#show cef ipv6 3:3:3:e001::
+Wed Feb 11 06:21:12.561 UTC
+3:3:3::/48, version 26, internal 0x1000001 0x220 (ptr 0x8832f258) [1], 0x400 (0x89758ad8), 0x0 (0x0)
+ Updated Feb 11 06:12:37.491 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 48, traffic index 0, precedence n/a, priority 2
+  gateway array (0x895f1198) reference count 5, flags 0x0, source rib (7), 0 backups
+                [6 type 3 flags 0x8401 (0x89694b98) ext 0x0 (0x0)]
+  LW-LDI[type=3, refc=1, ptr=0x89758ad8, sh-ldi=0x89694b98]
+  gateway array update type-time 1 Feb 11 06:12:37.491
+ LDI Update time Feb 11 06:12:37.491
+ LW-LDI-TS Feb 11 06:12:37.491
+ Accounting: Disabled
+   via fe80::a8c1:abff:fec3:d50a/128, GigabitEthernet0/0/0/1, 8 dependencies, weight 0, class 0 [flags 0x0]
+    path-idx 0 NHID 0x20002 [0x9ca941f0 0x0]
+    next hop fe80::a8c1:abff:fec3:d50a/128
+    local adjacency
+
+    Load distribution: 0 (refcount 6)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fec3:d50a
+RP/0/RP0/CPU0:RT-01#show cef drops location 0/RP0/CPU0
+Wed Feb 11 06:21:13.552 UTC
+CEF Drop Statistics
+Node: 0/RP0/CPU0
+  Unresolved drops     packets :               0
+  Unsupported drops    packets :               0
+  Null0 drops          packets :               0
+  No route drops       packets :               3
+  No Adjacency drops   packets :               0
+  Checksum error drops packets :               0
+  RPF drops            packets :               0
+  RPF suppressed drops packets :               0
+  RP destined drops    packets :               0
+  Discard drops        packets :               0
+  GRE lookup drops     packets :               0
+  GRE processing drops packets :               0
+  LISP punt drops      packets :               0
+  LISP encap err drops packets :               0
+  LISP decap err drops packets :               0
+RP/0/RP0/CPU0:RT-01#clear counters GigabitEthernet0/0/0/2
+                                   ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-01#ping vrf NETCON 200.200.200.1 source 100.100.100.254 count 3
+Wed Feb 11 06:21:15.589 UTC
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 200.200.200.1 timeout is 2 seconds:
+...
+Success rate is 0 percent (0/3)
+RP/0/RP0/CPU0:RT-01#show interface GigabitEthernet0/0/0/2 accounting
+Wed Feb 11 06:21:29.933 UTC
+GigabitEthernet0/0/0/2
+  Protocol              Pkts In         Chars In     Pkts Out        Chars Out
+  IPV4_UNICAST                3              294            3              288
+  ARP                         3              126            4              168
+
+
+RP/0/RP0/CPU0:RT-01#show interface GigabitEthernet0/0/0/1 accounting
+Wed Feb 11 06:21:30.943 UTC
+GigabitEthernet0/0/0/1
+  Protocol              Pkts In         Chars In     Pkts Out        Chars Out
+  IPV6_UNICAST               26             2622           30             2529
+  IPV6_MULTICAST             34             3748            0                0
+  IPV6_ND                    35             3762           37             3416
+  CLNS                      452           667743          451           668158
+
+
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 4
+[?2004hSV-01:~# ping -c 3 -W 3 200.200.200.1
+[?2004lPING 200.200.200.1 (200.200.200.1) 56(84) bytes of data.
+
+--- 200.200.200.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2047ms
+
+[?2004hSV-01:~# traceroute -n 200.200.200.1
+[?2004ltraceroute to 200.200.200.1 (200.200.200.1), 30 hops max, 46 byte packets
+ 1  100.100.100.254  1.014 ms  0.635 ms  0.429 ms
+ 2  *  *  *
+ 3  *  *  *
+ 4  *  *exit
+  *
+ 5  *  *  *
+ 6  *  *  *
+ 70
+  *  *  *
+ 8  *  *  *
+ 9

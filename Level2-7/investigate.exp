@@ -1,0 +1,113 @@
+#!/usr/bin/expect -f
+set timeout 15
+
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-001-w4bcf"
+set ssh_pass "P@ssw0rd"
+
+# SSH into jump host
+spawn ssh -o StrictHostKeyChecking=no -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+# === SV-01 (node 4) ===
+send "4\r"
+expect "\\$"
+
+send "traceroute 10.1.0.1\r"
+expect -timeout 60 "\\$"
+
+send "ip route\r"
+expect "\\$"
+
+send "exit\r"
+expect "Your select:"
+
+# === RT-01 (node 1) ===
+send "1\r"
+expect "#"
+
+send "vtysh\r"
+expect "#"
+
+send "show ip route\r"
+expect "#"
+
+send "show ip ospf neighbor\r"
+expect "#"
+
+send "show ip ospf interface\r"
+expect "#"
+
+send "show running-config\r"
+expect "#"
+
+send "show ip ospf route\r"
+expect "#"
+
+send "show ip ospf database\r"
+expect "#"
+
+send "exit\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# === RT-03 (node 2) ===
+send "2\r"
+expect "#"
+
+send "vtysh\r"
+expect "#"
+
+send "show ip route\r"
+expect "#"
+
+send "show ip ospf neighbor\r"
+expect "#"
+
+send "show ip ospf interface\r"
+expect "#"
+
+send "show running-config\r"
+expect "#"
+
+send "show ip ospf route\r"
+expect "#"
+
+send "exit\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# === RT-04 (node 3) ===
+send "3\r"
+expect "#"
+
+send "vtysh\r"
+expect "#"
+
+send "show ip route\r"
+expect "#"
+
+send "show ip ospf neighbor\r"
+expect "#"
+
+send "show ip ospf interface\r"
+expect "#"
+
+send "show running-config\r"
+expect "#"
+
+send "exit\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

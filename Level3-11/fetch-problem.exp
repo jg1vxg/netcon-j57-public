@@ -1,0 +1,2 @@
+#!/usr/bin/expect -f
+# Just use playwright to get the actual problem text

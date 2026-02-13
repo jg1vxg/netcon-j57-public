@@ -1,0 +1,110 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === RT-L-01 deep investigation ===
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "show bgp evpn\r"
+expect "#"
+sleep 1
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+send "show bgp evpn route-type mac-ip\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan address-table\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-02 deep investigation ===
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "show bgp evpn\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan address-table\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-03 deep investigation ===
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "show bgp evpn\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan address-table\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === RT-S-01 (spine) ===
+send "5\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

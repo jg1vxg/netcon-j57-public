@@ -1,0 +1,192 @@
+#!/usr/bin/expect -f
+set timeout 15
+set host "203.0.113.1"
+set port "2222"
+set user "nc_enk-004-vdst4"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-5/gather-all.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect {
+    "password:" { send "$pass\r" }
+    timeout { puts "SSH timeout"; exit 1 }
+}
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Get list of devices
+send "show\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Connect to Spine-01
+send "connect Spine-01\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan vtep\r"
+expect "#"
+sleep 1
+send "show vxlan vni\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Connect to Leaf-01
+send "connect Leaf-01\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan vtep\r"
+expect "#"
+sleep 1
+send "show vxlan vni\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Connect to Leaf-02
+send "connect Leaf-02\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan vtep\r"
+expect "#"
+sleep 1
+send "show vxlan vni\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+# Connect to Leaf-03
+send "connect Leaf-03\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show interfaces vxlan 1\r"
+expect "#"
+sleep 1
+send "show vxlan vtep\r"
+expect "#"
+sleep 1
+send "show vxlan vni\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect {
+    ">" { }
+    "#" { }
+    "$" { }
+}
+sleep 1
+
+send "exit\r"
+expect eof

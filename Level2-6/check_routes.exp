@@ -1,0 +1,52 @@
+#!/usr/bin/expect -f
+set timeout 15
+set host "203.0.113.1"
+set port "2222"
+set user "nc_enk-002-7xf9h"
+set pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "assword:"
+send "$pass\r"
+expect "select:"
+
+# RT-01 full route table
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show route\r"
+expect "#"
+send "show isis route\r"
+expect "#"
+send "ping 4.4.4.4 source 1.1.1.1\r"
+expect "#"
+send "exit\r"
+expect "select:"
+
+# RT-04 full route table
+send "4\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show route\r"
+expect "#"
+send "show isis route\r"
+expect "#"
+send "exit\r"
+expect "select:"
+
+# RT-02 full route table and L2 database detail
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show route\r"
+expect "#"
+send "show isis database detail\r"
+expect "#"
+send "exit\r"
+expect "select:"
+
+send "0\r"
+expect eof

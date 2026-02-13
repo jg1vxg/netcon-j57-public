@@ -1,0 +1,73 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-11/check-rt03.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect {
+    ">" {
+        send "enable\r"
+        expect "#"
+        send "terminal length 0\r"
+        expect "#"
+        send "show running-config\r"
+        expect "#"
+        sleep 1
+        send "show ip route\r"
+        expect "#"
+        sleep 1
+        send "show ip bgp summary\r"
+        expect "#"
+        sleep 1
+        send "show ip ospf neighbor\r"
+        expect "#"
+        sleep 1
+        send "show ip ospf database\r"
+        expect "#"
+        sleep 1
+        send "show interfaces status\r"
+        expect "#"
+        sleep 1
+        send "show ip interface brief\r"
+        expect "#"
+        sleep 1
+        send "show ip bgp\r"
+        expect "#"
+        sleep 1
+        send "exit\r"
+        expect ">"
+        send "exit\r"
+    }
+    "#" {
+        send "terminal length 0\r"
+        expect "#"
+        send "show running-config\r"
+        expect "#"
+        sleep 1
+        send "show ip route\r"
+        expect "#"
+        sleep 1
+        send "exit\r"
+    }
+    "\\$" {
+        send "ip route\r"
+        expect "\\$"
+        sleep 1
+        send "exit\r"
+    }
+    "@" {
+        send "show configuration | display set | no-more\r"
+        expect ">"
+        sleep 1
+        send "show route | no-more\r"
+        expect ">"
+        sleep 1
+        send "exit\r"
+    }
+}
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,279 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+Session ID: caecd93159945b53efdb8fdbddeaba92af094c9d37691eb7c68f8da1e1bc80e9
+Trace ID: a9d63a6b7a46b00ee59c672f871384ce
+nc_nag-004-cg68d@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 1
+[?2004hSV-01:~# gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path '/network-instance[name=default]/protocols/ospf' 2>&1
+[?2004l[
+  {
+    "source": "172.16.0.251:57400",
+    "timestamp": 1770792901354033380,
+    "time": "2026-02-11T06:55:01.35403338Z",
+    "updates": [
+      {
+        "Path": "srl_nokia-network-instance:network-instance[name=default]/protocols/srl_nokia-ospf:ospf",
+        "values": {
+          "srl_nokia-network-instance:network-instance/protocols/srl_nokia-ospf:ospf": {
+            "instance": [
+              {
+                "admin-state": "enable",
+                "area": [
+                  {
+                    "active-interfaces": 1,
+                    "advertise-router-capability": true,
+                    "area-bdr-rtr-count": 0,
+                    "area-id": "0.0.0.0",
+                    "as-bdr-rtr-count": 0,
+                    "blackhole-aggregate": true,
+                    "full-spf-runs": 2,
+                    "interface": [
+                      {
+                        "admin-state": "enable",
+                        "advertise-router-capability": true,
+                        "advertise-subnet": true,
+                        "bdr-id": "0.0.0.0",
+                        "dead-interval": 40,
+                        "dr-id": "0.0.0.0",
+                        "events": 5,
+                        "failure-detection": {
+                          "enable-bfd": false
+                        },
+                        "hello-interval": 10,
+                        "interface-name": "ethernet-1/1.0",
+                        "interface-type": "point-to-point",
+                        "last-enabled-time": "2026-02-11T02:16:33.000Z",
+                        "last-event-time": "2026-02-11T02:16:33.000Z",
+                        "link-lsa-cksum-sum": "0x0",
+                        "link-lsa-count": 0,
+                        "local-ip-address": "192.168.1.1",
+                        "lsa-filter-out": "none",
+                        "metric": 4,
+                        "mtu": 1500,
+                        "neighbor": [
+                          {
+                            "address": "192.168.1.2",
+                            "adjacency-state": "srl_nokia-ospf-types:full",
+                            "backup-designated-router": "0.0.0.0",
+                            "dead-time": 35,
+                            "designated-router": "0.0.0.0",
+                            "last-established-time": "2026-02-11T02:16:33.300Z",
+                            "last-event-time": "2026-02-11T02:16:33.100Z",
+                            "optional-capabilities": "42",
+                            "priority": 1,
+                            "restart-helper-status": "not-helping",
+                            "retransmission-queue-length": 0,
+                            "router-id": "10.10.10.2",
+                            "state-changes": 5,
+                            "statistics": {
+                              "bad-mtu": 0,
+                              "bad-nbr-states": 0,
+                              "bad-packets": 0,
+                              "bad-seq-nums": 0,
+                              "duplicates": 0,
+                              "events": 6,
+                              "lsa-install-failed": 0,
+                              "lsa-not-in-lsdbs": 0,
+                              "num-restarts": 0,
+                              "option-mismatches": 0
+                            },
+                            "up-time": 1670800
+                          }
+                        ],
+                        "neighbor-count": 1,
+                        "oper-state": "point-to-point",
+                        "packets": {
+                          "discarded": 0,
+                          "retransmits": 0,
+                          "rx-db-description": 2,
+                          "rx-hello": 1669,
+                          "rx-ls-ack": 10,
+                          "rx-ls-request": 1,
+                          "rx-ls-update": 10,
+                          "rx-total": 1692,
+                          "tx-db-description": 3,
+                          "tx-hello": 1676,
+                          "tx-ls-ack": 9,
+                          "tx-ls-request": 1,
+                          "tx-ls-update": 11,
+                          "tx-total": 1700
+                        },
+                        "priority": 1,
+                        "retransmit-interval": 5,
+                        "transit-delay": 1
+                      }
+                    ],
+                    "last-spf-run-time": "2026-02-11T02:16:34.100Z",
+                    "lsa-filter-totals": {
+                      "export-filtered": 0,
+                      "import-filtered": 0
+                    },
+                    "lsa-totals": {
+                      "router-lsa": 2,
+                      "total": 2,
+                      "total-lsa-cksum-sum": "0x7189"
+                    },
+                    "lsdb": {
+                      "identifier": "0.0.0.0",
+                      "lsa-types": {
+                        "lsa-type": [
+                          {
+                            "lsas": {
+                              "lsa": [
+                                {
+                                  "advertisement": "02f102010a0a0a010a0a0a018000000d3bc10030000000020a0a0a02c0a8010101000004c0a80100ffffff0003000004",
+                                  "advertising-router": "10.10.10.1",
+                                  "age": 753,
+                                  "checksum": "0x3bc1",
+                                  "link-state-id": "10.10.10.1",
+                                  "options": "0x2",
+                                  "router-lsa": {
+                                    "flags": 0,
+                                    "links": [
+                                      {
+                                        "link-data": "192.168.1.1",
+                                        "link-id": "10.10.10.2",
+                                        "metric": 4,
+                                        "number-tos-metrics": 0,
+                                        "type": "srl_nokia-ospf-types:router-lsa-p2p"
+                                      },
+                                      {
+                                        "link-data": "255.255.255.0",
+                                        "link-id": "192.168.1.0",
+                                        "metric": 4,
+                                        "number-tos-metrics": 0,
+                                        "type": "srl_nokia-ospf-types:router-lsa-stub-network"
+                                      }
+                                    ],
+                                    "number-links": 2
+                                  },
+                                  "sequence-number": "0x8000000d"
+                                },
+                                {
+                                  "advertisement": "054002010a0a0a020a0a0a028000000a35c80030000000020a0a0a01c0a8010201000004c0a80100ffffff0003000004",
+                                  "advertising-router": "10.10.10.2",
+                                  "age": 1344,
+                                  "checksum": "0x35c8",
+                                  "link-state-id": "10.10.10.2",
+                                  "options": "0x2",
+                                  "router-lsa": {
+                                    "flags": 0,
+                                    "links": [
+                                      {
+                                        "link-data": "192.168.1.2",
+                                        "link-id": "10.10.10.1",
+                                        "metric": 4,
+                                        "number-tos-metrics": 0,
+                                        "type": "srl_nokia-ospf-types:router-lsa-p2p"
+                                      },
+                                      {
+                                        "link-data": "255.255.255.0",
+                                        "link-id": "192.168.1.0",
+                                        "metric": 4,
+                                        "number-tos-metrics": 0,
+                                        "type": "srl_nokia-ospf-types:router-lsa-stub-network"
+                                      }
+                                    ],
+                                    "number-links": 2
+                                  },
+                                  "sequence-number": "0x8000000a"
+                                }
+                              ]
+                            },
+                            "type": "srl_nokia-ospf-types:router-lsa"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "area-border-router": false,
+                "as-border-router": false,
+                "backbone-router": true,
+                "extern-lsa-cksum-sum": "0x0",
+                "extern-lsa-count": 0,
+                "external-preference": 150,
+                "graceful-restart": {
+                  "helper-mode": false,
+                  "strict-lsa-checking": false
+                },
+                "instance-id": 0,
+                "last-disabled-reason": "None",
+                "last-enabled-time": "2026-02-11T02:16:27.900Z",
+                "last-overload-enter-code": "none",
+                "last-overload-exit-code": "none",
+                "max-ecmp-paths": 1,
+                "name": "main",
+                "new-lsas-originated": 3,
+                "new-lsas-received": 10,
+                "opaque-lsa-support": true,
+                "oper-state": "enable",
+                "overflow": false,
+                "overload": {
+                  "active": false,
+                  "overload-include-ext-1": false,
+                  "overload-include-ext-2": false,
+                  "overload-include-stub": false,
+                  "rtr-adv-lsa-limit": {
+                    "warning-threshold": 0
+                  }
+                },
+                "overload-state": "no-overload",
+                "ovld-lsa-limit-rem-interval": 0,
+                "preference": 10,
+                "reference-bandwidth": "400000000",
+                "router-id": "10.10.10.1",
+                "spf": {
+                  "avg-spf-run-interval": 0,
+                  "ext-spf-runs": 0,
+                  "full-spf-runs": 2,
+                  "incremental-ext-spf-runs": 0,
+                  "incremental-inter-spf-runs": 0,
+                  "last-full-spf": {
+                    "extern-spf-time": 0,
+                    "inter-spf-time": 0,
+                    "intra-spf-time": 0,
+                    "rtm-update-time": 0,
+                    "run-time": "2026-02-11T02:16:34.100Z",
+                    "total-time": 0
+                  },
+                  "max-spf-run-interval": 0,
+                  "min-spf-run-interval": 0,
+                  "spf-attempts-failed": 0
+                },
+                "timers": {
+                  "incremental-spf-wait": 1000,
+                  "lsa-accumulate": 1000,
+                  "lsa-arrival": 1000,
+                  "lsa-generate": {
+                    "lsa-initial-wait": 5000,
+                    "lsa-second-wait": 5000,
+                    "max-lsa-wait": 5000
+                  },
+                  "redistribute-delay": 1000,
+                  "spf-wait": {
+                    "spf-initial-wait": 1000,
+                    "spf-max-wait": 10000,
+                    "spf-second-wait": 1000
+                  }
+                },
+                "total-exported-routes": 0,
+                "version": "srl_nokia-ospf-types:ospf-v2"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 

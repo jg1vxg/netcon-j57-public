@@ -1,0 +1,51 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "zcat /usr/share/doc/hostapd/README.gz 2>/dev/null | grep -i -A5 'mab'\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /usr/share/doc/hostapd/README.Debian\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Try to read /usr/share/doc/hostapd for hints
+send "ls /usr/share/doc/hostapd/\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Search for wired 802.1X related conf
+send "cat /usr/share/doc/hostapd/examples/ 2>/dev/null; ls /usr/share/doc/hostapd/examples/ 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# try to get config options by trying to start hostapd with a bad config
+send "echo 'test_config=bad' > /tmp/test.conf && hostapd -t /tmp/test.conf 2>&1 | head -10\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check the installed version more precisely
+send "dpkg -s hostapd 2>/dev/null | head -10\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Try the actual MAB config - hostapd from Debian 12 should support it
+# In hostapd v2.10, mab is supported for wired 802.1X
+# The format options: 0=lowercase no separator, 1=XX:XX:XX:XX:XX:XX, 2=XX-XX-XX-XX-XX-XX, 3=XXXXXXXXXXXX uppercase
+send "echo 'interface=br0' > /tmp/hostapd_test.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "echo 'driver=wired' >> /tmp/hostapd_test.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "echo 'mab=1' >> /tmp/hostapd_test.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd -t -d /tmp/hostapd_test.conf 2>&1 | head -20\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

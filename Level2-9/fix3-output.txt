@@ -1,0 +1,122 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 0fae71aec35616ac4d69f0c7490b20986eccfac5eb6cd964fc1c8ceb8625aee2
+Trace ID: 4c7f17647c4b60a9f4e09114b448c46c
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#profile bgp MAINT_BGP
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map ?
+  WORD  Route map name
+
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map 
+initiator route-map MAINT_OUT ?
+% Incomplete command
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map MAINT_OUT ?
+  in     Apply inbound only
+  inout  Apply inbound and outbound
+  out    Apply outbound only
+
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map MAINT_OUT 
+initiator route-map MAINT_OUT inout ?
+initiator route-map MAINT_OUT inout
+% Incomplete command
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map MAINT_OUT inout ?
+  <cr>  
+
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map MAINT_OUT inout 
+exit
+unit System
+RT-02(config-profile-bgp-MAINT_BGP)#initiator route-map MAINT_OUT inout
+profile ?
+RT-02(config-profile-bgp-MAINT_BGP)#exit
+profile bgp ?
+RT-02(config-maintenance)#unit System
+profile bgp MAINT_BGP
+RT-02(config-builtin-unit-System)#profile ?
+  unit  Configure unit
+
+RT-02(config-builtin-unit-System)#profile 
+exit
+exit
+% Incomplete command
+RT-02(config-builtin-unit-System)#profile bgp ?
+  WORD  name of the profile
+
+RT-02(config-builtin-unit-System)#profile bgp 
+
+===== RT-02 SHOW RUNNING-CONFIG SECTION MAINTENANCE =====
+end
+show running-config section maintenance
+% Incomplete command
+RT-02(config-builtin-unit-System)#profile bgp MAINT_BGP
+
+===== TESTING SERVICEOUT =====
+serviceout
+RT-02(config-profile-bgp-MAINT_BGP)#exit
+RT-02(config-maintenance)#exit
+RT-02(config)#end
+RT-02#show running-config section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   unit System
+RT-02#serviceout
+RT-02#
+===== RT-02 SHOW MAINTENANCE =====
+
+===== RT-02 SHOW IP BGP DETAIL =====
+show maintenance
+Flags:
+o - On-boot maintenance
+v - Violating traffic threshold
+
+                                      Time since    Aggregate Rate (Mbps)      
+Unit Name        Status               last change           In        Out Flags
+---------------- ------------------ --------------- ---------- ---------- -----
+System           Entering             0:00:04 ago         0.00       0.00      
+                 Maintenance                                                   
+
+RT-02#show ip bgp detail
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65002
+BGP routing table entry for 10.1.0.0/24
+ Paths: 1 available
+  65001
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:20:30 ago, valid, external, best
+      Rx SAFI: Unicast
+BGP routing table entry for 10.2.0.0/24
+ Paths: 1 available
+  65004
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:20:30 ago, valid, external, best
+      Rx SAFI: Unicast
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

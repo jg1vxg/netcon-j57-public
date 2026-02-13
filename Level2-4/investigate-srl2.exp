@@ -1,0 +1,54 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/investigate-srl2.log
+set timeout 10
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+# Just wait long enough for SR Linux to be ready
+sleep 8
+
+# Switch to basic CLI
+send "environment cli-engine type basic\r"
+sleep 3
+
+# Dump BGP config
+send "info network-instance default protocols bgp | as-text\r"
+sleep 5
+
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+
+send "info routing-policy | as-text\r"
+sleep 5
+
+send "info interface ethernet-1/1 | as-text\r"
+sleep 3
+
+send "quit\r"
+expect "Your select:"
+
+# RT-02
+send "2\r"
+sleep 8
+
+send "environment cli-engine type basic\r"
+sleep 3
+
+send "info network-instance default protocols bgp | as-text\r"
+sleep 5
+
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+
+send "info routing-policy | as-text\r"
+sleep 5
+
+send "info interface ethernet-1/1 | as-text\r"
+sleep 3
+
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

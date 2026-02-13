@@ -1,0 +1,167 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 3a1863cbc743e1f6ff45efb4f5ca511d5e19b91c2f7c7dbb5686125fc437ca96
+Trace ID: bed7cf2c6295f39903c04cb5dde23497
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 3
+RT-03>enable
+RT-03#terminal length 0
+Pagination disabled.
+RT-03#
+===== RT-03 ALIASES =====
+show aliases
+servicein
+   10	configure terminal
+   20	maintenance
+   30	no unit System
+   40	end
+serviceout
+   10	configure terminal
+   20	maintenance
+   30	unit System
+   40	quiesce
+   50	end
+RT-03#
+===== RT-03 RUNNING CONFIG =====
+show running-config
+! Command: show running-config
+! device: RT-03 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$lKWwqn3dBmB3gBFt$FW6T5t1fE/ypN18dul.VaTg1ILSQZww0ubyKmqgOTQREH0VvBhpgge.9RD7fA.tqGet6wpLCLiO0FlhXtUd4X0
+!
+management api http-commands
+   no shutdown
+!
+alias servicein
+   10 configure terminal
+   20 maintenance
+   30 no unit System
+   40 end
+!
+alias serviceout
+   10 configure terminal
+   20 maintenance
+   30 unit System
+   40 quiesce
+   50 end
+!
+switchport default mode routed
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-03
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.0.0.3/32
+!
+interface Management0
+   ip address 100.64.0.29/10
+!
+ip routing ipv6 interfaces 
+!
+ip prefix-list ALL_ROUTE
+   seq 10 permit 10.0.0.0/10 le 32
+!
+ipv6 unicast-routing
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+route-map PERMIT_ALL permit 10
+   match ip address prefix-list ALL_ROUTE
+!
+router bgp 65003
+   router-id 10.0.0.3
+   bgp default ipv4-unicast transport ipv6
+   timers bgp 3 9
+   bgp always-compare-med
+   maximum-paths 64
+   neighbor NETCON peer group
+   neighbor interface Et1 peer-group NETCON remote-as 65001
+   neighbor interface Et2 peer-group NETCON remote-as 65004
+   !
+   address-family ipv4
+      neighbor NETCON activate
+      neighbor NETCON route-map PERMIT_ALL in
+      neighbor NETCON route-map PERMIT_ALL out
+      neighbor NETCON next-hop address-family ipv6 originate
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-03#
+===== RT-03 BGP =====
+show ip bgp
+BGP routing table information for VRF default
+Router identifier 10.0.0.3, local AS number 65003
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      10.1.0.0/24            fe80::a8c1:abff:feb5:b5b%Et1 0       -          100     0       65001 i
+ *        10.1.0.0/24            fe80::a8c1:abff:feda:891a%Et2 0       -          100     0       65004 65002 65001 i
+ * >      10.2.0.0/24            fe80::a8c1:abff:feda:891a%Et2 0       -          100     0       65004 i
+ *        10.2.0.0/24            fe80::a8c1:abff:feb5:b5b%Et1 0       -          100     0       65001 65002 65004 i
+RT-03#
+===== RT-03 ROUTE-MAP =====
+show route-map
+route-map PERMIT_ALL permit 10
+  Description:
+  Match clauses:
+    match ip address prefix-list ALL_ROUTE
+  SubRouteMap:
+  Set clauses:
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

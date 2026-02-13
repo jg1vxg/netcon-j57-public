@@ -1,0 +1,37 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+
+# Wait very long for SR Linux
+sleep 15
+
+# Try to switch to basic CLI
+send "environment cli-engine type basic\r"
+sleep 5
+
+# Simple test
+send "show version\r"
+sleep 10
+
+# Capture all buffered output
+set buffer ""
+expect {
+    -re ".+" {
+        append buffer $expect_out(buffer)
+        exp_continue
+    }
+    timeout {}
+}
+
+puts "\n\n=== CAPTURED OUTPUT ==="
+puts $buffer
+puts "=== END CAPTURED ==="
+
+send "quit\r"
+sleep 3
+send "0\r"
+expect eof

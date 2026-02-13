@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_snd-002-dg45s@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Fix RT-01: static ARP mapping 10.0.0.3 to RT-02's MAC
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "(config)#"
+send "arp 10.0.0.3 0000.5e00.5302 arpa\r"
+expect "(config)#"
+send "end\r"
+expect "#"
+send "show arp\r"
+expect "#"
+send "write memory\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Now test: ping from RT-04 to RT-01
+send "5\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "ping 192.0.2.1 source 192.0.2.4\r"
+expect "#"
+send "traceroute 192.0.2.1 source 192.0.2.4\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

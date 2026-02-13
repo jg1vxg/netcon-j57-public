@@ -1,0 +1,182 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-003-7gwbh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# First, let's see the menu
+send "\r"
+expect "Your select:"
+
+# Check node 1
+send "1\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "hostname\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "ip addr\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "ip route\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "cat /etc/network/interfaces 2>/dev/null; cat /etc/netplan/*.yaml 2>/dev/null; ip neigh\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "traceroute -n 8.8.8.8 2>/dev/null || tracepath -n 8.8.8.8 2>/dev/null\r"
+sleep 3
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "exit\r"
+expect "Your select:"
+
+# Check node 2
+send "2\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "hostname\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "ip addr\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "ip route\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "cat /etc/network/interfaces 2>/dev/null; cat /etc/netplan/*.yaml 2>/dev/null; ip neigh\r"
+sleep 1
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "traceroute -n 200.0.0.10 2>/dev/null || tracepath -n 200.0.0.10 2>/dev/null\r"
+sleep 3
+expect {
+    "#" {}
+    ">" {}
+    timeout {}
+}
+send "exit\r"
+expect "Your select:"
+
+# Check node 3 (if exists)
+send "3\r"
+sleep 1
+expect {
+    "#" {
+        send "hostname\r"
+        sleep 1
+        expect "#"
+        send "ip addr\r"
+        sleep 1
+        expect "#"
+        send "ip route\r"
+        sleep 1
+        expect "#"
+        send "show ip route\r"
+        sleep 1
+        expect {
+            "#" {}
+            ">" {}
+            timeout {}
+        }
+        send "exit\r"
+        expect "Your select:"
+    }
+    ">" {
+        send "hostname\r"
+        sleep 1
+        expect ">"
+        send "show ip route\r"
+        sleep 1
+        expect ">"
+        send "show running-config\r"
+        sleep 2
+        expect ">"
+        send "exit\r"
+        expect "Your select:"
+    }
+    "Invalid" {
+    }
+    "Your select:" {
+    }
+    timeout {}
+}
+
+# Check node 4 (if exists)
+send "4\r"
+sleep 1
+expect {
+    "#" {
+        send "hostname\r"
+        sleep 1
+        expect "#"
+        send "ip addr\r"
+        sleep 1
+        expect "#"
+        send "ip route\r"
+        sleep 1
+        expect "#"
+        send "exit\r"
+        expect "Your select:"
+    }
+    ">" {
+        send "show ip route\r"
+        sleep 1
+        expect ">"
+        send "exit\r"
+        expect "Your select:"
+    }
+    "Invalid" {
+    }
+    "Your select:" {
+    }
+    timeout {}
+}
+
+send "0\r"
+expect eof

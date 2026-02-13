@@ -1,0 +1,328 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+Session ID: 05c0d613a0179937c107672dda129a206affcba8f94869dcea27b553db8bde41
+Trace ID: 98dc354aaca6e1eb6ab7f53c622641ef
+nc_hir-004-q956q@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 3
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-1090-kvm x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Feb 11 05:13:25 CET 2026
+
+  System load:             0.0
+  Usage of /:              39.5% of 3.70GB
+  Memory usage:            30%
+  Swap usage:              0%
+  Processes:               70
+  Users logged in:         0
+  IPv4 address for enp1s0: 10.0.0.15
+  IPv6 address for enp1s0: fec0::e00:71ff:fe37:c300
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ dns-test
+[?2004ldns-test: command not found
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ 
+[?2004l[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ cat /etc/resolv.conf
+[?2004l# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ exit
+[?2004llogout
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 2
+# cat /etc/unbound/unbound.conf
+# Unbound configuration for internal DNS resolver
+# Note: Currently using UDP/53 which creates many NAPT sessions
+
+server:
+    interface: 0.0.0.0
+    port: 53
+    access-control: 192.168.1.0/24 allow
+    access-control: 127.0.0.0/8 allow
+
+    # Disable default local zone for .test TLD (RFC 6761)
+    # Required to forward *.load.test queries to external DNS
+    local-zone: "test." nodefault
+
+    # Logging for troubleshooting
+    verbosity: 1
+    log-queries: yes
+    log-replies: yes
+    log-servfail: yes
+
+    # Performance settings
+    num-threads: 2
+    msg-cache-size: 16m
+    rrset-cache-size: 32m
+
+    # Cache settings
+    cache-min-ttl: 60
+    cache-max-ttl: 86400
+
+    # Security settings
+    hide-identity: yes
+    hide-version: yes
+
+    # TLS certificate for DoT verification (prepared but not used)
+    tls-cert-bundle: /etc/unbound/certs/ca.pem
+
+# Forward all queries to external DNS server
+# Currently using UDP/53 - each query creates a new NAPT session
+forward-zone:
+    name: "."
+    forward-addr: 203.0.113.53
+# ps aux | grep unbound
+unbound       25  0.0  0.0 102520 13904 ?        Ssl  01:22   0:00 unbound -c /etc/unbound/unbound.conf
+root          35  0.0  0.0   3472  1600 pts/1    S+   04:13   0:00 grep unbound
+# ip addr show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr b2a1:ba5e:8d37::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1495: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 8a:b7:06:5d:b2:87 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.27/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1500: eth1@if1499: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:c1:ab:f3:fc:8e brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.1.53/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fef3:fc8e/64 scope link 
+       valid_lft forever preferred_lft forever
+# cat /etc/resolv.conf
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver 127.0.0.11
+search localdomain
+options edns0 trust-ad ndots:0
+
+# Based on host file: '/etc/resolv.conf' (internal resolver)
+# ExtServers: [host(127.0.0.53)]
+# Overrides: []
+# Option ndots from: internal
+# exit
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 1
+~ # [6niptables -L -n -v
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+~ # [6niptables -t nat -L -n -v
+Chain PREROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER_OUTPUT  all  --  *      *       0.0.0.0/0            127.0.0.11          
+
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER_POSTROUTING  all  --  *      *       0.0.0.0/0            127.0.0.11          
+
+Chain DOCKER_OUTPUT (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DNAT       tcp  --  *      *       0.0.0.0/0            127.0.0.11           tcp dpt:53 to:127.0.0.11:46605
+    0     0 DNAT       udp  --  *      *       0.0.0.0/0            127.0.0.11           udp dpt:53 to:127.0.0.11:54514
+
+Chain DOCKER_POSTROUTING (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 SNAT       tcp  --  *      *       127.0.0.11           0.0.0.0/0            tcp spt:46605 to::53
+    0     0 SNAT       udp  --  *      *       127.0.0.11           0.0.0.0/0            udp spt:54514 to::53
+~ # [6nsysctl net.netfilter.nf_conntrack_max 2>/dev/null; sysctl net.ipv4.netfilter
+.ip_conntrack_max 2>/dev/null; sysctl net.nf_conntrack_max 2>/dev/null
+net.netfilter.nf_conntrack_max = 262144
+~ # [6ncat /proc/sys/net/netfilter/nf_conntrack_max 2>/dev/null
+262144
+~ # [6ncat /proc/sys/net/netfilter/nf_conntrack_count 2>/dev/null
+0
+~ # [6niptables -t raw -L -n -v
+Chain PREROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+~ # [6nip addr show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 66ff:553e:f68b::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1497: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether de:12:b7:67:fa:2d brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.33/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1507: eth1@if1506: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:c1:ab:e7:03:e6 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.1.101/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fee7:3e6/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+~ # [6nsysctl -a 2>/dev/null | grep conntrack
+net.netfilter.nf_conntrack_acct = 0
+net.netfilter.nf_conntrack_buckets = 262144
+net.netfilter.nf_conntrack_checksum = 1
+net.netfilter.nf_conntrack_count = 0
+net.netfilter.nf_conntrack_dccp_loose = 1
+net.netfilter.nf_conntrack_dccp_timeout_closereq = 64
+net.netfilter.nf_conntrack_dccp_timeout_closing = 64
+net.netfilter.nf_conntrack_dccp_timeout_open = 43200
+net.netfilter.nf_conntrack_dccp_timeout_partopen = 480
+net.netfilter.nf_conntrack_dccp_timeout_request = 240
+net.netfilter.nf_conntrack_dccp_timeout_respond = 480
+net.netfilter.nf_conntrack_dccp_timeout_timewait = 240
+net.netfilter.nf_conntrack_events = 2
+net.netfilter.nf_conntrack_expect_max = 4096
+net.netfilter.nf_conntrack_frag6_high_thresh = 4194304
+net.netfilter.nf_conntrack_frag6_low_thresh = 3145728
+net.netfilter.nf_conntrack_frag6_timeout = 60
+net.netfilter.nf_conntrack_generic_timeout = 600
+net.netfilter.nf_conntrack_gre_timeout = 30
+net.netfilter.nf_conntrack_gre_timeout_stream = 180
+net.netfilter.nf_conntrack_icmp_timeout = 30
+net.netfilter.nf_conntrack_icmpv6_timeout = 30
+net.netfilter.nf_conntrack_log_invalid = 0
+net.netfilter.nf_conntrack_max = 262144
+net.netfilter.nf_conntrack_sctp_timeout_closed = 10
+net.netfilter.nf_conntrack_sctp_timeout_cookie_echoed = 3
+net.netfilter.nf_conntrack_sctp_timeout_cookie_wait = 3
+net.netfilter.nf_conntrack_sctp_timeout_established = 210
+net.netfilter.nf_conntrack_sctp_timeout_heartbeat_sent = 30
+net.netfilter.nf_conntrack_sctp_timeout_shutdown_ack_sent = 3
+net.netfilter.nf_conntrack_sctp_timeout_shutdown_recd = 3
+net.netfilter.nf_conntrack_sctp_timeout_shutdown_sent = 3
+net.netfilter.nf_conntrack_tcp_be_liberal = 0
+net.netfilter.nf_conntrack_tcp_ignore_invalid_rst = 0
+net.netfilter.nf_conntrack_tcp_loose = 1
+net.netfilter.nf_conntrack_tcp_max_retrans = 3
+net.netfilter.nf_conntrack_tcp_timeout_close = 10
+net.netfilter.nf_conntrack_tcp_timeout_close_wait = 60
+net.netfilter.nf_conntrack_tcp_timeout_established = 432000
+net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120
+net.netfilter.nf_conntrack_tcp_timeout_last_ack = 30
+net.netfilter.nf_conntrack_tcp_timeout_max_retrans = 300
+net.netfilter.nf_conntrack_tcp_timeout_syn_recv = 60
+net.netfilter.nf_conntrack_tcp_timeout_syn_sent = 120
+net.netfilter.nf_conntrack_tcp_timeout_time_wait = 120
+net.netfilter.nf_conntrack_tcp_timeout_unacknowledged = 300
+net.netfilter.nf_conntrack_timestamp = 0
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 120
+~ # [6nip route
+default via 192.168.1.1 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.33 
+192.168.1.0/24 dev eth1 proto kernel scope link src 192.168.1.101 
+~ # [6nexit
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 4
+Please input collect value.
+Your select: ps aux
+Please input collect value.
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

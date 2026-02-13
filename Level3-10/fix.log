@@ -1,0 +1,127 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 2678ac8f6e1e4df1895bcbe89d6de1f15675795c9276ec54f0b1e0f5ed713c00
+Trace ID: 6208d5cc02b995083de5529e4d57d3e3
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:11:29 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:12:27.203 UTC
+RP/0/RP0/CPU0:RT-01#configure terminal
+Wed Feb 11 06:12:28.265 UTC
+RP/0/RP0/CPU0:RT-01(config)#router isis 1
+RP/0/RP0/CPU0:RT-01(config-isis)#no net 49.0000.0000.0000.0001.00
+RP/0/RP0/CPU0:RT-01(config-isis)#net 49.0001.0000.0000.0001.00
+RP/0/RP0/CPU0:RT-01(config-isis)#commit
+Wed Feb 11 06:12:32.685 UTC
+RP/0/RP0/CPU0:RT-01(config-isis)#end
+RP/0/RP0/CPU0:RT-01#show isis neighbors
+Wed Feb 11 06:12:36.956 UTC
+
+IS-IS 1 neighbors:
+System Id      Interface        SNPA           State Holdtime Type IETF-NSF
+RT-02          Gi0/0/0/1        *PtoP*         Up    28       L1   Capable 
+
+Total neighbor count: 1
+RP/0/RP0/CPU0:RT-01#show isis neighbors
+Wed Feb 11 06:12:40.016 UTC
+
+IS-IS 1 neighbors:
+System Id      Interface        SNPA           State Holdtime Type IETF-NSF
+RT-02          Gi0/0/0/1        *PtoP*         Up    27       L1   Capable 
+
+Total neighbor count: 1
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:12:25 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:12:43.888 UTC
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast summary
+Wed Feb 11 06:12:44.950 UTC
+BGP router identifier 1.1.1.1, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 6
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer     bRIB/RIB     LabelVer    ImportVer    SendTblVer   StandbyVer
+Speaker            6             6             6             6             6             0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+3:3:3::3          0 65100       2       2            0    0    0 00:00:02          0
+
+RP/0/RP0/CPU0:RT-01#show route vrf NETCON
+Wed Feb 11 06:12:46.065 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+C    100.100.100.0/24 is directly connected, 00:56:08, GigabitEthernet0/0/0/2
+L    100.100.100.254/32 is directly connected, 00:56:08, GigabitEthernet0/0/0/2
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 4
+[?2004hSV-01:~# ping -c 5 200.200.200.1
+[?2004lPING 200.200.200.1 (200.200.200.1) 56(84) bytes of data.
+
+--- 200.200.200.1 ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 4090ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

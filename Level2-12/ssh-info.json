@@ -1,0 +1,7 @@
+{
+  "command": "ssh nc_shi-001-jk6tn@203.0.113.1 -p 2222",
+  "user": "nc_shi-001-jk6tn",
+  "host": "203.0.113.1",
+  "port": "2222",
+  "password": "P@ssw0rd"
+}

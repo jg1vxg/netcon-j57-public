@@ -1,0 +1,209 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+Session ID: d655c0dfa863ad8ea2dd688d93b139c20f1c53738ab7ba645cd6eb418daf8a7c
+Trace ID: e1498b6d6d441f75c604b80ef403788e
+nc_hir-004-q956q@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 3
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-1090-kvm x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Feb 11 05:15:15 CET 2026
+
+  System load:             0.01
+  Usage of /:              40.9% of 3.70GB
+  Memory usage:            31%
+  Swap usage:              0%
+  Processes:               71
+  Users logged in:         0
+  IPv4 address for enp1s0: 10.0.0.15
+  IPv6 address for enp1s0: fec0::e00:71ff:fe37:c300
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+New release '24.04.3 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+Last login: Wed Feb 11 05:13:26 2026 from 100.64.0.1
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 0c:00:71:37:c3:00 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.0.15/24 brd 10.0.0.255 scope global enp1s0
+       valid_lft forever preferred_lft forever
+    inet6 fec0::e00:71ff:fe37:c300/64 scope site dynamic mngtmpaddr noprefixroute 
+       valid_lft 86317sec preferred_lft 14317sec
+    inet6 fe80::e00:71ff:fe37:c300/64 scope link 
+       valid_lft forever preferred_lft forever
+3: ens2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether aa:c1:ab:9e:cc:36 brd ff:ff:ff:ff:ff:ff
+    altname enp1s2
+    inet 192.168.1.1/24 scope global ens2
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe9e:cc36/64 scope link 
+       valid_lft forever preferred_lft forever
+4: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether aa:c1:ab:d9:3a:2f brd ff:ff:ff:ff:ff:ff
+    altname enp1s3
+    inet 203.0.113.1/24 scope global ens3
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fed9:3a2f/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ ip route
+[?2004ldefault via 10.0.0.2 dev enp1s0 proto static 
+10.0.0.0/24 dev enp1s0 proto kernel scope link src 10.0.0.15 
+192.168.1.0/24 dev ens2 proto kernel scope link src 192.168.1.1 
+203.0.113.0/24 dev ens3 proto kernel scope link src 203.0.113.1 
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ iptables -t nat -L -n -v --line-numbers
+[?2004liptables v1.8.7 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)
+
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ iptables -L -n -v --line-numbers
+[?2004liptables v1.8.7 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)
+
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ sysctl net.ipv4.ip_forward
+[?2004lnet.ipv4.ip_forward = 1
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ cat /proc/sys/net/ipv4/ip_forward
+[?2004l1
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ iptables-save
+[?2004liptables-save v1.8.7 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)
+
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ whoami
+[?2004lclab
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ exit
+[?2004llogout
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 1
+~ # [6ncat /etc/resolv.conf
+nameserver 192.168.1.53
+~ # [6nwhich dns-test
+/usr/local/bin/dns-test
+~ # [6ncat /usr/bin/dns-test 2>/dev/null || cat /usr/local/bin/dns-test 2>/dev/null
+ || which dns-test 2>/dev/null
+#!/bin/sh
+#
+# DNS Connection Test Script
+#
+
+DNS_SERVER="${DNS_SERVER:-192.168.1.53}"
+TEST_COUNT=200
+
+echo ""
+echo "=============================================="
+echo "  DNS Connection Test"
+echo "=============================================="
+echo ""
+echo "  DNS Server: $DNS_SERVER"
+echo "  Test Count: $TEST_COUNT"
+echo ""
+
+echo "  Sending $TEST_COUNT queries..."
+
+# Use timestamp prefix to avoid DNS cache hits
+PREFIX=$(date +%s)
+
+# Run concurrent queries
+for i in $(seq 1 $TEST_COUNT); do
+    dig @$DNS_SERVER ${PREFIX}-$i.load.test +short +time=5 +tries=1 > /tmp/dns_$i 2>&1 &
+done
+wait
+
+# Count success
+success=0
+for i in $(seq 1 $TEST_COUNT); do
+    if grep -q "99.99" /tmp/dns_$i 2>/dev/null; then
+        success=$((success + 1))
+    fi
+    rm -f /tmp/dns_$i
+done
+
+echo ""
+echo "  Result: $success / $TEST_COUNT"
+echo ""
+
+echo "=============================================="
+echo "  Result"
+echo "=============================================="
+echo ""
+
+if [ "$success" -eq "$TEST_COUNT" ]; then
+    echo "  +------------------------------------------+"
+    echo "  |                    OK                    |"
+    echo "  +------------------------------------------+"
+else
+    echo "  +------------------------------------------+"
+    echo "  |                    NG                    |"
+    echo "  +------------------------------------------+"
+fi
+
+echo ""
+echo "=============================================="
+~ # [6nfile $(which dns-test 2>/dev/null)
+/usr/local/bin/dns-test: POSIX shell script, ASCII text executable
+~ # [6ndig @192.168.1.53 example.com +short
+93.184.216.34
+~ # [6ndns-test 2>&1
+
+==============================================
+  DNS Connection Test
+==============================================
+
+  DNS Server: 192.168.1.53
+  Test Count: 200
+
+  Sending 200 queries...
+
+  Result: 198 / 200
+
+==============================================
+  Result
+==============================================
+
+  +------------------------------------------+
+  |                    NG                    |
+  +------------------------------------------+
+
+==============================================
+~ # [6n
+~ # [6nexit
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

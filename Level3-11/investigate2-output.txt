@@ -1,0 +1,764 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 96b718d17d39da0b307e0f2eb643c78c8c09ed46c868f9529eadc784c5a5c603
+Trace ID: ec67f98a732ee25a50469c9a6a109638
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 2
+RT-L-02>enable
+RT-L-02#terminal length 0
+Pagination disabled.
+RT-L-02#show running-config
+! Command: show running-config
+! device: RT-L-02 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$G3j4kCVyjWrQrAy0$SvduDC78MrtK0NN28M5xBQUuzWMZwAC6wZwLm.KBtd4f8Ne57b2XRctbwz6u1CH/ShIrBkHm6YtMvaLH43KUH.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-L-02
+!
+spanning-tree mode rapid-pvst
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 20
+   name VLAN20
+!
+vrf instance MGMT
+!
+vrf instance l3vni-3000
+   rd 3000:30
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Ethernet3
+   switchport access vlan 20
+!
+interface Loopback0
+   ip address 10.1.254.22/32
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.60/10
+!
+interface Vlan20
+   vrf l3vni-3000
+   ip address virtual 192.168.20.254/24
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 20 vni 1020
+   vxlan vrf l3vni-3000 vni 3000
+!
+ip virtual-router mac-address aa:bb:cc:00:02:54
+!
+ip routing ipv6 interfaces 
+no ip routing vrf MGMT
+ip routing vrf l3vni-3000
+!
+ip prefix-list PREFIX_LOOPBACK seq 5 permit 10.1.254.0/24 ge 32
+!
+ipv6 unicast-routing
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map ACCEPT_PREFIX_LOOPBACK permit 10
+   match ip address prefix-list PREFIX_LOOPBACK
+!
+router bgp 65202
+   router-id 10.1.254.22
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   maximum-paths 10
+   neighbor EVPN peer group
+   neighbor EVPN remote-as 65100
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop
+   neighbor EVPN send-community extended
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65100
+   neighbor SPINE bfd
+   neighbor 10.1.254.11 peer group EVPN
+   neighbor 10.1.254.12 peer group EVPN
+   neighbor interface Et1-2 peer-group SPINE
+   !
+   vlan 20
+      rd 10.1.254.22:1020
+      route-target both 20:1020
+      redistribute learned
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor SPINE next-hop address-family ipv6 originate
+      network 10.1.254.22/32
+   !
+   vrf l3vni-3000
+      route-target import evpn 3000:30
+      route-target export evpn 3000:30
+      router-id 10.1.254.22
+      bgp bestpath as-path multipath-relax
+      redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-L-02#show ip virtual-router
+IP virtual router is configured with MAC address: aabb.cc00.0254
+IP virtual router address subnet routes not enabled
+MAC address advertisement interval: 30 seconds
+No interface with virtual IP address
+RT-L-02#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.22, local AS number 65202
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.11 4 65100            181       177    0    0 02:11:44 Estab   3      3      3
+  10.1.254.12 4 65100            180       173    0    0 02:11:44 Estab   3      3      2
+RT-L-02#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP              Tunnel Type(s)
+----------------- --------------
+10.1.254.24       flood         
+
+Total number of remote VTEPS:  1
+RT-L-02#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI        VLAN       Source       Interface       802.1Q Tag
+---------- ---------- ------------ --------------- ----------
+1020       20         static       Ethernet3       untagged  
+                                   Vxlan1          20        
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI        VLAN       VRF              Source       
+---------- ---------- ---------------- ------------ 
+3000       4097       l3vni-3000       evpn         
+
+RT-L-02#disable
+RT-L-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 3
+RT-L-03>enable
+RT-L-03#terminal length 0
+Pagination disabled.
+RT-L-03#show running-config
+! Command: show running-config
+! device: RT-L-03 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$G3j4kCVyjWrQrAy0$SvduDC78MrtK0NN28M5xBQUuzWMZwAC6wZwLm.KBtd4f8Ne57b2XRctbwz6u1CH/ShIrBkHm6YtMvaLH43KUH.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-L-03
+!
+spanning-tree mode rapid-pvst
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name VLAN10
+!
+vrf instance MGMT
+!
+vrf instance l3vni-3000
+   rd 3000:30
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Ethernet3
+   switchport access vlan 10
+!
+interface Loopback0
+   ip address 10.1.254.23/32
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.61/10
+!
+interface Vlan10
+   vrf l3vni-3000
+   ip address 192.168.10.254/24
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 1010
+   vxlan vrf l3vni-3000 vni 3000
+!
+ip virtual-router mac-address aa:bb:cc:00:02:54
+!
+ip routing ipv6 interfaces 
+no ip routing vrf MGMT
+ip routing vrf l3vni-3000
+!
+ip prefix-list PREFIX_LOOPBACK seq 5 permit 10.1.254.0/24 ge 32
+!
+ipv6 unicast-routing
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map ACCEPT_PREFIX_LOOPBACK permit 10
+   match ip address prefix-list PREFIX_LOOPBACK
+!
+router bgp 65203
+   router-id 10.1.254.23
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   maximum-paths 10
+   neighbor EVPN peer group
+   neighbor EVPN remote-as 65100
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop
+   neighbor EVPN send-community extended
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65100
+   neighbor SPINE bfd
+   neighbor 10.1.254.11 peer group EVPN
+   neighbor 10.1.254.12 peer group EVPN
+   neighbor interface Et1-2 peer-group SPINE
+   !
+   vlan 10
+      rd 10.1.254.23:1010
+      route-target both 10:1010
+      redistribute learned
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor SPINE next-hop address-family ipv6 originate
+      network 10.1.254.23/32
+   !
+   vrf l3vni-3000
+      route-target import evpn 3000:30
+      route-target export evpn 3000:30
+      router-id 10.1.254.23
+      bgp bestpath as-path multipath-relax
+      redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-L-03#show ip virtual-router
+IP virtual router is configured with MAC address: aabb.cc00.0254
+IP virtual router address subnet routes not enabled
+MAC address advertisement interval: 30 seconds
+No interface with virtual IP address
+RT-L-03#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.23, local AS number 65203
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.11 4 65100            178       173    0    0 02:11:50 Estab   3      3      3
+  10.1.254.12 4 65100            177       177    0    0 02:11:51 Estab   3      3      2
+RT-L-03#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP              Tunnel Type(s)
+----------------- --------------
+10.1.254.21       flood         
+
+Total number of remote VTEPS:  1
+RT-L-03#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI        VLAN       Source       Interface       802.1Q Tag
+---------- ---------- ------------ --------------- ----------
+1010       10         static       Ethernet3       untagged  
+                                   Vxlan1          10        
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI        VLAN       VRF              Source       
+---------- ---------- ---------------- ------------ 
+3000       4097       l3vni-3000       evpn         
+
+RT-L-03#disable
+RT-L-03>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 4
+RT-L-04>enable
+RT-L-04#terminal length 0
+Pagination disabled.
+RT-L-04#show running-config
+! Command: show running-config
+! device: RT-L-04 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$G3j4kCVyjWrQrAy0$SvduDC78MrtK0NN28M5xBQUuzWMZwAC6wZwLm.KBtd4f8Ne57b2XRctbwz6u1CH/ShIrBkHm6YtMvaLH43KUH.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-L-04
+!
+spanning-tree mode rapid-pvst
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 20
+   name VLAN20
+!
+vrf instance MGMT
+!
+vrf instance l3vni-3000
+   rd 3000:30
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Ethernet3
+   switchport access vlan 20
+!
+interface Loopback0
+   ip address 10.1.254.24/32
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.59/10
+!
+interface Vlan20
+   vrf l3vni-3000
+   ip address virtual 192.168.20.254/24
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 20 vni 1020
+   vxlan vrf l3vni-3000 vni 3000
+!
+ip virtual-router mac-address aa:bb:cc:00:02:54
+!
+ip routing ipv6 interfaces 
+no ip routing vrf MGMT
+ip routing vrf l3vni-3000
+!
+ip prefix-list PREFIX_LOOPBACK seq 5 permit 10.1.254.0/24 ge 32
+!
+ipv6 unicast-routing
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map ACCEPT_PREFIX_LOOPBACK permit 10
+   match ip address prefix-list PREFIX_LOOPBACK
+!
+router bgp 65204
+   router-id 10.1.254.24
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   maximum-paths 10
+   neighbor EVPN peer group
+   neighbor EVPN remote-as 65100
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop
+   neighbor EVPN send-community extended
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65100
+   neighbor SPINE bfd
+   neighbor 10.1.254.11 peer group EVPN
+   neighbor 10.1.254.12 peer group EVPN
+   neighbor interface Et1-2 peer-group SPINE
+   !
+   vlan 20
+      rd 10.1.254.24:1020
+      route-target both 20:1020
+      redistribute learned
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor SPINE next-hop address-family ipv6 originate
+      network 10.1.254.24/32
+   !
+   vrf l3vni-3000
+      route-target import evpn 3000:30
+      route-target export evpn 3000:30
+      router-id 10.1.254.24
+      bgp bestpath as-path multipath-relax
+      redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-L-04#show ip virtual-router
+IP virtual router is configured with MAC address: aabb.cc00.0254
+IP virtual router address subnet routes not enabled
+MAC address advertisement interval: 30 seconds
+No interface with virtual IP address
+RT-L-04#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.24, local AS number 65204
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.11 4 65100            177       183    0    0 02:11:56 Estab   3      3      3
+  10.1.254.12 4 65100            176       181    0    0 02:11:57 Estab   3      3      2
+RT-L-04#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP              Tunnel Type(s)
+----------------- --------------
+10.1.254.22       flood         
+
+Total number of remote VTEPS:  1
+RT-L-04#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI        VLAN       Source       Interface       802.1Q Tag
+---------- ---------- ------------ --------------- ----------
+1020       20         static       Ethernet3       untagged  
+                                   Vxlan1          20        
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI        VLAN       VRF              Source       
+---------- ---------- ---------------- ------------ 
+3000       4097       l3vni-3000       evpn         
+
+RT-L-04#disable
+RT-L-04>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 7
+[?2004hSV-01:~# ip neigh show
+[?2004l[?2004hSV-01:~# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 6237:25ce:e6e8::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1835: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 02:a5:8b:fd:a9:4c brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.26/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1841: eth1@if1840: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:bb:cc:10:10:01 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.1/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8bb:ccff:fe10:1001/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+[?2004hSV-01:~# ip route show
+[?2004ldefault via 192.168.10.254 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.26 
+192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.1 
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 8
+[?2004hSV-02:~# ip neigh show
+[?2004l[?2004hSV-02:~# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr aafc:a56f:12c3::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1837: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 7e:36:7b:83:e0:92 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.55/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1846: eth1@if1845: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:bb:cc:10:20:02 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.20.2/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8bb:ccff:fe10:2002/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+[?2004hSV-02:~# ip route show
+[?2004ldefault via 192.168.20.254 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.55 
+192.168.20.0/24 dev eth1 proto kernel scope link src 192.168.20.2 
+[?2004hSV-02:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 9
+[?2004hSV-03:~# ip neigh show
+[?2004l[?2004hSV-03:~# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 36a9:86e5:aafa::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1838: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 22:1b:f4:c4:de:ec brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.56/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1852: eth1@if1851: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:bb:cc:10:10:03 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.3/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8bb:ccff:fe10:1003/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+[?2004hSV-03:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 10
+[?2004hSV-04:~# ip neigh show
+[?2004l[?2004hSV-04:~# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr e80:3c63:9f56::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1836: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 4e:40:47:f0:c0:f9 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.54/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1843: eth1@if1842: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:bb:cc:10:20:04 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.20.4/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8bb:ccff:fe10:2004/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+[?2004hSV-04:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

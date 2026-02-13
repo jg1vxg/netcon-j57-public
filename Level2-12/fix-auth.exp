@@ -1,0 +1,57 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check current hostapd.conf
+send "cat /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check what hostapd options are available for MAB
+send "hostapd_cli -i br0 help 2>&1 | grep -i mab\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check hostapd compile options (does it support MAB?)
+send "hostapd -h 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Look at hostapd man page or documentation for mab setting
+send "grep -r 'mab' /usr/share/doc/hostapd/ 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check sample hostapd configs
+send "find / -name 'hostapd*.conf*' 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Add MAB settings - first check what the RADIUS user expects
+# The user in RADIUS is "mab-0242ac1000c8" with password "mab"
+# This means hostapd needs mab=1 and the username format with "mab-" prefix
+# Let's add the config
+send "cat >> /etc/hostapd/hostapd.conf << 'EOF'\n\n# MAC Authentication Bypass\nmab=1\nEOF\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Verify the config
+send "cat /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Restart hostapd to apply
+send "hostapd_cli -i br0 terminate 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd -B /etc/hostapd/hostapd.conf 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Wait for it to initialize
+sleep 3
+send "hostapd_cli -i br0 status 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

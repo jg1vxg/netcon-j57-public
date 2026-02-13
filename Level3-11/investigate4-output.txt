@@ -1,0 +1,200 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 703020d9fded5d49d8a89d51068509aa0d56d2ed9815fe602fb37f21ccf4034a
+Trace ID: a00aa8fac7eb2c2a6919773e6823ebfd
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#ping 10.1.254.22 source 10.1.254.21
+PING 10.1.254.22 (10.1.254.22) from 10.1.254.21 : 72(100) bytes of data.
+80 bytes from 10.1.254.22: icmp_seq=1 ttl=64 time=2.04 ms
+80 bytes from 10.1.254.22: icmp_seq=2 ttl=64 time=1.44 ms
+80 bytes from 10.1.254.22: icmp_seq=3 ttl=64 time=1.22 ms
+80 bytes from 10.1.254.22: icmp_seq=4 ttl=64 time=1.10 ms
+80 bytes from 10.1.254.22: icmp_seq=5 ttl=64 time=1.11 ms
+
+--- 10.1.254.22 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 8ms
+rtt min/avg/max/mdev = 1.104/1.382/2.038/0.348 ms, ipg/ewma 2.039/1.691 ms
+RT-L-01#ping 10.1.254.24 source 10.1.254.21
+PING 10.1.254.24 (10.1.254.24) from 10.1.254.21 : 72(100) bytes of data.
+80 bytes from 10.1.254.24: icmp_seq=1 ttl=64 time=2.14 ms
+80 bytes from 10.1.254.24: icmp_seq=2 ttl=64 time=1.62 ms
+80 bytes from 10.1.254.24: icmp_seq=3 ttl=64 time=1.26 ms
+80 bytes from 10.1.254.24: icmp_seq=4 ttl=64 time=1.22 ms
+80 bytes from 10.1.254.24: icmp_seq=5 ttl=64 time=1.19 ms
+
+--- 10.1.254.24 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 8ms
+rtt min/avg/max/mdev = 1.192/1.486/2.142/0.362 ms, ipg/ewma 2.058/1.794 ms
+RT-L-01#show ip route vrf l3vni-3000
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ B E      192.168.10.3/32 [200/0]
+           via VTEP 10.1.254.23 VNI 3000 router-mac 00:1c:73:0a:f6:b0 local-interface Vxlan1
+ C        192.168.10.0/24
+           directly connected, Vlan10
+ B E      192.168.20.2/32 [200/0]
+           via VTEP 10.1.254.22 VNI 3000 router-mac 00:1c:73:57:b3:d4 local-interface Vxlan1
+ B E      192.168.20.4/32 [200/0]
+           via VTEP 10.1.254.24 VNI 3000 router-mac 00:1c:73:71:91:2f local-interface Vxlan1
+
+RT-L-01#ping vrf l3vni-3000 192.168.20.2 source 192.168.10.254
+PING 192.168.20.2 (192.168.20.2) from 192.168.10.254 : 72(100) bytes of data.
+
+--- 192.168.20.2 ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 40ms
+
+RT-L-01#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+RT-L-01#show ip route vrf l3vni-3000 192.168.20.0/24
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+
+RT-L-01#show running-config section vrf
+management api http-commands
+   vrf MGMT
+      no shutdown
+vrf instance MGMT
+vrf instance l3vni-3000
+   rd 3000:30
+management api gnmi
+   transport grpc default
+      vrf MGMT
+management api netconf
+   transport ssh default
+      vrf MGMT
+interface Management0
+   vrf MGMT
+interface Vlan10
+   vrf l3vni-3000
+interface Vxlan1
+   vxlan vrf l3vni-3000 vni 3000
+no ip routing vrf MGMT
+ip routing vrf l3vni-3000
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+router bgp 65201
+   vrf l3vni-3000
+      route-target import evpn 3000:30
+      route-target export evpn 3000:30
+      router-id 10.1.254.21
+      bgp bestpath as-path multipath-relax
+      redistribute connected
+RT-L-01#show running-config section router bgp
+router bgp 65201
+   router-id 10.1.254.21
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   maximum-paths 10
+   neighbor EVPN peer group
+   neighbor EVPN remote-as 65100
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop
+   neighbor EVPN send-community extended
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65100
+   neighbor SPINE bfd
+   neighbor 10.1.254.11 peer group EVPN
+   neighbor 10.1.254.12 peer group EVPN
+   neighbor interface Et1-2 peer-group SPINE
+   !
+   vlan 10
+      rd 10.1.254.21:1010
+      route-target both 10:1010
+      redistribute learned
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor SPINE next-hop address-family ipv6 originate
+      network 10.1.254.21/32
+   !
+   vrf l3vni-3000
+      route-target import evpn 3000:30
+      route-target export evpn 3000:30
+      router-id 10.1.254.21
+      bgp bestpath as-path multipath-relax
+      redistribute connected
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

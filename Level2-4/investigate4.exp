@@ -1,0 +1,70 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/rt01-output.log
+
+spawn ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=10 -p 2222 nc_inu-002-7dkh5@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+
+# Wait for SR Linux CLI to fully load
+sleep 8
+
+# Disable pagination
+send "environment cli-engine type basic\r"
+sleep 2
+
+send -- "show network-instance default protocols bgp neighbor\r"
+sleep 4
+
+send -- "info from running /network-instance default protocols bgp\r"
+sleep 4
+
+send -- "info from running /interface ethernet-1/1\r"
+sleep 4
+
+send -- "info from running /network-instance default\r"
+sleep 4
+
+send -- "info from running /routing-policy\r"
+sleep 4
+
+send -- "show interface ethernet-1/1\r"
+sleep 4
+
+log_file
+send "quit\r"
+expect "Your select:"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/rt02-output.log
+send "2\r"
+sleep 8
+
+send "environment cli-engine type basic\r"
+sleep 2
+
+send -- "show network-instance default protocols bgp neighbor\r"
+sleep 4
+
+send -- "info from running /network-instance default protocols bgp\r"
+sleep 4
+
+send -- "info from running /interface ethernet-1/1\r"
+sleep 4
+
+send -- "info from running /network-instance default\r"
+sleep 4
+
+send -- "info from running /routing-policy\r"
+sleep 4
+
+send -- "show interface ethernet-1/1\r"
+sleep 4
+
+log_file
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

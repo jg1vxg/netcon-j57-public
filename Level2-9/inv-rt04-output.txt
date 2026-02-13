@@ -1,0 +1,185 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: d5baac5b0a5e217273da6167d9f3fa1aadf1086287fab72f3d94e4984c392566
+Trace ID: 24cf4624b0cc5e7eff816f1624019fa7
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 4
+RT-04>enable
+RT-04#terminal length 0
+Pagination disabled.
+RT-04#
+===== RT-04 RUNNING CONFIG =====
+show running-config
+! Command: show running-config
+! device: RT-04 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$lKWwqn3dBmB3gBFt$FW6T5t1fE/ypN18dul.VaTg1ILSQZww0ubyKmqgOTQREH0VvBhpgge.9RD7fA.tqGet6wpLCLiO0FlhXtUd4X0
+!
+management api http-commands
+   no shutdown
+!
+switchport default mode routed
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-04
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.0.0.4/32
+!
+interface Loopback1
+   ip address 10.2.0.1/24
+!
+interface Management0
+   ip address 100.64.0.34/10
+!
+ip routing ipv6 interfaces 
+!
+ip prefix-list ALL_ROUTE
+   seq 10 permit 10.0.0.0/10 le 32
+!
+ipv6 unicast-routing
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+route-map PERMIT_ALL permit 10
+   match ip address prefix-list ALL_ROUTE
+!
+router bgp 65004
+   router-id 10.0.0.4
+   bgp default ipv4-unicast transport ipv6
+   timers bgp 3 9
+   bgp always-compare-med
+   maximum-paths 64
+   neighbor NETCON peer group
+   neighbor interface Et1 peer-group NETCON remote-as 65002
+   neighbor interface Et2 peer-group NETCON remote-as 65003
+   !
+   address-family ipv4
+      neighbor NETCON activate
+      neighbor NETCON route-map PERMIT_ALL in
+      neighbor NETCON route-map PERMIT_ALL out
+      neighbor NETCON next-hop address-family ipv6 originate
+      network 10.2.0.0/24
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-04#
+===== RT-04 IP ROUTE =====
+show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        10.0.0.4/32 [0/0]
+           via Loopback0, directly connected
+ B E      10.1.0.0/24 [200/0]
+           via fe80::a8c1:abff:fe20:18f2, Ethernet1
+           via fe80::a8c1:abff:fe3d:ab79, Ethernet2
+ C        10.2.0.0/24 [0/0]
+           via Loopback1, directly connected
+ C        100.64.0.0/10 [0/0]
+           via Management0, directly connected
+
+RT-04#
+===== RT-04 BGP =====
+show ip bgp
+BGP routing table information for VRF default
+Router identifier 10.0.0.4, local AS number 65004
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >Ec    10.1.0.0/24            fe80::a8c1:abff:fe20:18f2%Et1 0       -          100     0       65002 65001 i
+ *  ec    10.1.0.0/24            fe80::a8c1:abff:fe3d:ab79%Et2 0       -          100     0       65003 65001 i
+ * >      10.2.0.0/24            -                     -       -          -       0       i
+RT-04#
+===== RT-04 BGP DETAIL 10.1.0.0 =====
+show ip bgp 10.1.0.0/24
+BGP routing table information for VRF default
+Router identifier 10.0.0.4, local AS number 65004
+BGP routing table entry for 10.1.0.0/24
+ Paths: 2 available
+  65002 65001
+    fe80::a8c1:abff:fe20:18f2%Et1 from fe80::a8c1:abff:fe20:18f2%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:12:35 ago, valid, external, ECMP head, ECMP, best, ECMP contributor
+      Rx SAFI: Unicast
+  65003 65001
+    fe80::a8c1:abff:fe3d:ab79%Et2 from fe80::a8c1:abff:fe3d:ab79%Et2 (10.0.0.3)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:12:33 ago, valid, external, ECMP, ECMP contributor
+      Rx SAFI: Unicast
+RT-04#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

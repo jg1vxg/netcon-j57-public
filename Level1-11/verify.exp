@@ -1,0 +1,71 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-002-8df5t@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Check SV-01 ping to SV-02
+send "5\r"
+expect "~#"
+send "ping -c 5 192.168.20.200\r"
+expect "~#"
+send "traceroute -n 192.168.20.200\r"
+expect "~#"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-01 route table
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-02 route table
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip bgp summary\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-03 route table
+send "3\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-04 route table
+send "4\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

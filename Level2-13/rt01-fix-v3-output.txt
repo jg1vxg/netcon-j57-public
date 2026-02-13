@@ -1,0 +1,38 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: 3e9bc5577b00972b521cb85ba02ac84fb2c773710f9fbd21a7be248268f3843d
+Trace ID: deab21b82e0862bfdaa01414d38ed95c
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show agents
+% Invalid input
+RT-01#configure terminal
+RT-01(config)#router ospf 1
+RT-01(config-router-ospf)#shutdown
+RT-01(config-router-ospf)#no shutdown
+RT-01(config-router-ospf)#end
+RT-01#show ip ospf neighbor
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+RT-01#show ip ospf neighbor
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+RT-01#show ip ospf interface brief
+   Interface          Instance VRF        Area            IP Address         Cost  State      Nbrs
+   Et1                1        default    0.0.0.0         10.1.2.1/24        10    Waiting    0
+   Et2                1        default    0.0.0.0         10.1.3.1/24        10    Waiting    0
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

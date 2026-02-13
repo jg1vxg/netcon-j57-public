@@ -1,0 +1,107 @@
+#!/usr/bin/expect -f
+set timeout 30
+
+# SSH into gateway
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_shi-001-jk6tn@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "#"
+
+# List nodes
+send "show\r"
+expect "#"
+
+# Connect to AUTH node (node 1)
+send "connect 1\r"
+expect {
+    "#" {}
+    "/ #" {}
+}
+sleep 1
+
+# Step 1: Check current mab.conf
+send "cat /config/mab.conf\r"
+expect "#"
+
+# Step 2: Fix RADIUS shared secret
+send "sed -i 's/secret=netconnetconnetcon/secret=netcon123/' /config/mab.conf\r"
+expect "#"
+
+# Verify change
+send "cat /config/mab.conf\r"
+expect "#"
+
+# Step 3: Check current mabd.py (the relevant section)
+send "grep -n 'Service-Type\\|Message-Authenticator' /usr/local/bin/mabd.py\r"
+expect "#"
+
+# Step 4: Add Message-Authenticator attribute to mabd.py
+# Insert after Service-Type line
+send "sed -i '/Service-Type = Framed-User/a\\        f\"Message-Authenticator = 0x00\",' /usr/local/bin/mabd.py\r"
+expect "#"
+
+# Verify change
+send "grep -n -A2 'Service-Type\\|Message-Authenticator' /usr/local/bin/mabd.py\r"
+expect "#"
+
+# Step 5: Restart MAB daemon
+send "pkill -f mabd.py\r"
+expect "#"
+sleep 2
+send "python3 /usr/local/bin/mabd.py &\r"
+expect "#"
+sleep 1
+send "\r"
+expect "#"
+
+# Wait for MAB to re-authenticate IoT device
+sleep 10
+
+# Step 6: Check if MAB daemon is running
+send "ps aux | grep mabd\r"
+expect "#"
+
+# Step 7: Check logs for MAB success
+send "cat /var/log/mabd.log 2>/dev/null || echo 'no log file'\r"
+expect "#"
+
+send "exit\r"
+expect "#"
+
+# Now test from PC node (node 4)
+send "connect 4\r"
+expect {
+    "#" {}
+    "/ #" {}
+}
+sleep 1
+
+send "ping -c 3 8.8.8.8\r"
+expect {
+    "packet loss" {}
+    timeout { puts "PING TIMEOUT" }
+}
+expect "#"
+
+send "exit\r"
+expect "#"
+
+# Test from IoT node (node 3)
+send "connect 3\r"
+expect {
+    "#" {}
+    "/ #" {}
+}
+sleep 1
+
+send "ping -c 5 8.8.8.8\r"
+expect {
+    "packet loss" {}
+    timeout { puts "PING TIMEOUT" }
+}
+expect "#"
+
+send "exit\r"
+expect "#"
+send "exit\r"
+expect eof

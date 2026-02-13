@@ -1,0 +1,118 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+Session ID: 1ce2423fbd1ede2f6e8258b5c8a93134a639b953892e628c00c04967516448a6
+Trace ID: 59dec4a900b570a7690ed5d4f3e87844
+nc_nag-004-cg68d@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 1
+[?2004hSV-01:~# gnmic --help 2>&1 | head -50
+[?2004lrun gnmi rpcs from the terminal (https://gnmic.openconfig.net)
+
+Usage:
+  gnmic [command]
+
+Available Commands:
+  capabilities query targets gnmi capabilities
+  completion   generate completion script
+  diff         run a diff comparison between targets
+  generate     generate paths or JSON/YAML objects from YANG
+  get          run gnmi get on targets
+  getset       run gnmi get then set on targets
+  help         Help about any command
+  listen       listens for telemetry dialout updates from the node
+  path         generate gnmi or xpath style from yang file
+  processor    apply a list of processors
+  prompt       enter the interactive gnmic prompt mode
+  proxy        run a gNMI server that proxies gNMI requests towards known targets
+  set          run gnmi set on targets
+  subscribe    subscribe to gnmi updates on targets
+  version      show gnmic version
+
+Flags:
+  -a, --address strings                  comma separated gnmi targets addresses
+      --api string                       gnmic api address
+      --auth-scheme string               authentication scheme to use for the target's username/password
+      --calculate-latency                calculate the delta between each message timestamp and the receive timestamp. JSON format only
+      --cluster-name string              cluster name the gnmic instance belongs to, this is used for target loadsharing via a locker (default "default-cluster")
+      --config string                    main config file
+  -d, --debug                            debug mode
+      --dir stringArray                  YANG dir(s)
+      --enable-pprof                     enable go pprof
+  -e, --encoding string                  one of ["json" "bytes" "proto" "ascii" "json_ietf"]. Case insensitive (default "json")
+      --exclude stringArray              YANG module names to be excluded
+      --file stringArray                 YANG file(s)
+      --format string                    output format, one of: ["json" "protojson" "prototext" "event" "proto" "flat"]
+      --gzip                             enable gzip compression on gRPC connections
+  -h, --help                             help for gnmic
+      --insecure                         insecure connection
+      --instance-name string             gnmic instance name
+      --log                              write log messages to stderr
+      --log-file string                  log file path
+      --log-tls-secret                   enable logging of a TLS pre-master secret to a file
+      --max-msg-size int                 max grpc msg size (default 536870912)
+  -H, --metadata key=value               add metadata to gRPC requests (key=value) (default [])
+      --no-prefix                        do not add [ip:port] prefix to print output in case of multiple targets
+  -p, --password string                  password
+      --port string                      gRPC port (default "57400")
+      --pprof-addr string                pprof host/IP and port to listen on (default "127.0.0.1:6060")
+      --print-request                    print request as well as the response(s)
+[?2004hSV-01:~# gnmic -a 100.64.0.16:57400 -u admin -p NokiaSrl1! --skip-verify capabilities 2>&1 | head -30
+[?2004ltarget "100.64.0.16:57400", capabilities request failed: "100.64.0.16:57400" CapabilitiesRequest failed: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 100.64.0.16:57400: connect: connection refused"
+Error: one or more requests failed
+[?2004hSV-01:~# gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify capabilities 2>&1 | head -30
+[?2004lgNMI version: 0.10.0
+supported models:
+  - urn:ietf:params:xml:ns:yang:ietf-netconf-monitoring:ietf-netconf-monitoring, IETF NETCONF (Network Configuration) Working Group, 2010-10-04
+  - urn:ietf:params:xml:ns:yang:ietf-yang-library:ietf-yang-library, IETF NETCONF (Network Configuration) Working Group, 2019-01-04
+  - urn:nokia.com:srlinux:aaa:aaa:srl_nokia-aaa, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:aaa:aaa-password:srl_nokia-aaa-password, Nokia, 2025-07-31
+  - urn:nokia.com:srlinux:aaa:aaa-types:srl_nokia-aaa-types, Nokia, 2023-03-31
+  - urn:nokia.com:srlinux:acl:acl:srl_nokia-acl, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:acl:acl-gbp:srl_nokia-acl-gbp, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:acl:acl-policers:srl_nokia-acl-policers, Nokia, 2025-03-31
+  - urn:nokia.com:srlinux:acl:acl-qos:srl_nokia-acl-qos, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:fib:aft:srl_nokia-aft, Nokia, 2025-07-31
+  - urn:nokia.com:srlinux:static-route:aggregate-routes:srl_nokia-aggregate-routes, Nokia, 2024-07-31
+  - urn:nokia.com:srlinux:app:app-mgmt:srl_nokia-app-mgmt, Nokia, 2025-07-31
+  - urn:nokia.com:srlinux:bfd:bfd:srl_nokia-bfd, Nokia, 2025-07-31
+  - urn:nokia.com:srlinux:bgp:bgp:srl_nokia-bgp, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:net-inst:bgp-evpn:srl_nokia-bgp-evpn, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:mcid:bgp-evpn-bgp-instance-mpls-bridge-table-multicast-destinations:srl_nokia-bgp-evpn-bgp-instance-mpls-bridge-table-multicast-destinations, Nokia, 2023-10-31
+  - urn:nokia.com:srlinux:l2-mac:bgp-evpn-bgp-instance-mpls-bridge-table-statistics:srl_nokia-bgp-evpn-bgp-instance-mpls-bridge-table-statistics, Nokia, 2022-03-31
+  - urn:nokia.com:srlinux:l2-mac:bgp-evpn-bgp-instance-mpls-bridge-table-unicast-destinations:srl_nokia-bgp-evpn-bgp-instance-mpls-bridge-table-unicast-destinations, Nokia, 2025-07-31
+  - urn:nokia.com:srlinux:evpn:bgp-evpn-bgp-instance-vpws-destinations-remote-ac:srl_nokia-bgp-evpn-bgp-instance-vpws-destinations-remote-ac, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:net-inst:bgp-ipvpn:srl_nokia-bgp-ipvpn, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:bgp:bgp-vpn:srl_nokia-bgp-vpn, Nokia, 2025-10-31
+  - urn:nokia.com:srlinux:chassis:boot:srl_nokia-boot, Nokia, 2025-07-31
+  - urn:nokia.com:srlinux:net-inst:bridge-table:srl_nokia-bridge-table, Nokia, 2024-07-31
+  - urn:nokia.com:srlinux:net-inst:bridge-table-mac-duplication:srl_nokia-bridge-table-mac-duplication, Nokia, 2021-03-31
+  - urn:nokia.com:srlinux:l2-mac:bridge-table-mac-duplication-entries:srl_nokia-bridge-table-mac-duplication-entries, Nokia, 2021-03-31
+  - urn:nokia.com:srlinux:net-inst:bridge-table-mac-learning:srl_nokia-bridge-table-mac-learning, Nokia, 2020-06-30
+  - urn:nokia.com:srlinux:l2-mac-learn:bridge-table-mac-learning-entries:srl_nokia-bridge-table-mac-learning-entries, Nokia, 2021-03-31
+  - urn:nokia.com:srlinux:net-inst:bridge-table-mac-limit:srl_nokia-bridge-table-mac-limit, Nokia, 2024-03-31
+[?2004hSV-01:~# gnmic -a clab-ospf-RT-01:57400 -u admin -p NokiaSrl1! --skip-verify capabilities 2>&1 | head -10
+[?2004ltarget "clab-ospf-RT-01:57400", capabilities request failed: "clab-ospf-RT-01:57400" CapabilitiesRequest failed: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp: lookup clab-ospf-RT-01 on 127.0.0.11:53: server misbehaving"
+Error: one or more requests failed
+[?2004hSV-01:~# ping -c 1 -W 2 100.64.0.16 2>&1
+[?2004lPING 100.64.0.16 (100.64.0.16) 56(84) bytes of data.
+64 bytes from 100.64.0.16: icmp_seq=1 ttl=64 time=0.072 ms
+
+--- 100.64.0.16 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.072/0.072/0.072/0.000 ms
+[?2004hSV-01:~# ping -c 1 -W 2 100.64.0.7 2>&1
+[?2004lPING 100.64.0.7 (100.64.0.7) 56(84) bytes of data.
+64 bytes from 100.64.0.7: icmp_seq=1 ttl=64 time=1.01 ms
+
+--- 100.64.0.7 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 1.010/1.010/1.010/0.000 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 

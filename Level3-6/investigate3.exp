@@ -1,0 +1,211 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+expect "Your select:"
+
+# === RT01 (node 3) - check iptables with sudo ===
+send "3\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "sudo iptables-save\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 2
+
+send "sudo iptables -t nat -L -n -v --line-numbers\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo iptables -L -n -v --line-numbers\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo iptables -t mangle -L -n -v\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo iptables -t raw -L -n -v\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo sysctl net.netfilter.nf_conntrack_max\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo cat /proc/sys/net/netfilter/nf_conntrack_max\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo conntrack -L 2>/dev/null | head -20\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo conntrack -C 2>/dev/null\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check nf_conntrack module loaded
+send "lsmod | grep nf_conntrack\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check if there's any rate limiting
+send "sudo iptables -t filter -L -n -v\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sudo dmesg | tail -30\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === DNS01 (node 2) - check unbound config details ===
+send "2\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+# Check unbound detailed config and possible issues
+send "cat /etc/unbound/unbound.conf\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ls -la /etc/unbound/\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ls -la /etc/unbound/unbound.conf.d/ 2>/dev/null\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "unbound-checkconf /etc/unbound/unbound.conf 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check actual runtime settings
+send "unbound-control status 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Try to see unbound-control stats
+send "unbound-control stats_noreset 2>&1 | head -30\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check if we can see outgoing ports range
+send "unbound-control get_option outgoing-range 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "unbound-control get_option outgoing-port-permit 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "unbound-control get_option num-queries-per-thread 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "unbound-control get_option jostle-timeout 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ip route\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check default gateway / routing
+send "ip route show default\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

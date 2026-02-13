@@ -1,0 +1,145 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-012-9hsnh@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 2085e5d963c719c93d83e0570eeac34bee75df6e4e75aafc4d84770fc3cae27e
+Trace ID: 5f1cc510cfebf421829ed3be2e189e53
+nc_kaz-012-9hsnh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== FIXING RT-02 =====
+2
+
+
+RT-02#enable
+RT-02#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-02(config)#router bgp 65002
+RT-02(config-router)#redistribute ospf 57 match internal external 1 external $e ospf 57 match internal external 1 external 2         
+RT-02(config-router)#end
+RT-02#show ip bgp
+BGP table version is 11, local router ID is 2.2.2.2
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   1.1.1.1/32       10.0.23.3                3         32768 ?
+ *>   2.2.2.2/32       0.0.0.0                  0         32768 ?
+ *>   3.3.3.3/32       10.0.23.3                2         32768 ?
+ *>   4.4.4.4/32       10.0.24.4                2         32768 ?
+ *>   10.0.13.0/24     10.0.23.3                2         32768 ?
+ *>   10.0.23.0/24     0.0.0.0                  0         32768 ?
+ *>   10.0.24.0/24     0.0.0.0                  0         32768 ?
+ *>   10.0.34.0/24     10.0.24.4                2         32768 ?
+ *>   192.168.10.0     10.0.12.1               20             0 65001 ?
+ *>   192.168.20.0     10.0.24.4                2         32768 ?
+RT-02#show ip bgp neighbors 10.0.12.1 advertised-routes
+BGP table version is 11, local router ID is 2.2.2.2
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   1.1.1.1/32       10.0.23.3                3         32768 ?
+ *>   2.2.2.2/32       0.0.0.0                  0         32768 ?
+ *>   3.3.3.3/32       10.0.23.3                2         32768 ?
+ *>   4.4.4.4/32       10.0.24.4                2         32768 ?
+ *>   10.0.13.0/24     10.0.23.3                2         32768 ?
+ *>   10.0.23.0/24     0.0.0.0                  0         32768 ?
+ *>   10.0.24.0/24     0.0.0.0                  0         32768 ?
+ *>   10.0.34.0/24     10.0.24.4                2         32768 ?
+ *>   192.168.20.0     10.0.24.4                2         32768 ?
+
+Total number of prefixes 9 
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== VERIFY RT-01 =====
+1
+
+
+RT-01>terminal length 0
+RT-01>show ip route 192.168.20.0
+Routing entry for 192.168.20.0/24
+  Known via "bgp 65001", distance 20, metric 2
+  Tag 65002, type external
+  Last update from 10.0.12.2 00:00:40 ago
+  Routing Descriptor Blocks:
+  * 10.0.12.2, from 10.0.12.2, 00:00:40 ago
+      opaque_ptr 0x76C5B572E2E0 
+      Route metric is 2, traffic share count is 1
+      AS Hops 1
+      Route tag 65002
+      MPLS label: none
+RT-01>show ip bgp
+BGP table version is 11, local router ID is 1.1.1.1
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ r>   1.1.1.1/32       10.0.12.2                3             0 65002 ?
+ *>   2.2.2.2/32       10.0.12.2                0             0 65002 ?
+ *>   3.3.3.3/32       10.0.12.2                2             0 65002 ?
+ *>   4.4.4.4/32       10.0.12.2                2             0 65002 ?
+ r>   10.0.13.0/24     10.0.12.2                2             0 65002 ?
+ *>   10.0.23.0/24     10.0.12.2                0             0 65002 ?
+ *>   10.0.24.0/24     10.0.12.2                0             0 65002 ?
+ *>   10.0.34.0/24     10.0.12.2                2             0 65002 ?
+ *>   192.168.10.0     0.0.0.0                 20         32768 ?
+ *>   192.168.20.0     10.0.12.2                2             0 65002 ?
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 
+
+===== PING TEST =====
+5
+[?2004hSV-01:~# ping -c 5 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+
+--- 192.168.20.200 ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 4086ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

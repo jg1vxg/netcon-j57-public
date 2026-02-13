@@ -1,0 +1,75 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Check RT-L-01 for Type-5 export status
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Check EVPN detail for ip-prefix routes from local
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+
+# Check if there are any VRF routes being exported to EVPN
+send "show bgp evpn instance vlan 10\r"
+expect "#"
+sleep 1
+
+# Check EVPN instance detail
+send "show bgp evpn instance\r"
+expect "#"
+sleep 1
+
+# Show the BGP VRF detail
+send "show ip bgp vrf l3vni-3000 detail\r"
+expect "#"
+sleep 1
+
+# Maybe we need to check if the VRF routes are really being advertised as EVPN
+send "show bgp evpn route-type ip-prefix vrf l3vni-3000\r"
+expect "#"
+sleep 1
+
+# Check if there's an issue with the EVPN export
+send "show bgp neighbors 10.1.254.11 evpn advertised-routes\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Check Spine for Type-5 routes
+send "5\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+
+send "show bgp evpn route-type ip-prefix detail\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

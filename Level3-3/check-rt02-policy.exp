@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout 15
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config route-policy\r"
+expect "#"
+send "exit\r"
+expect eof

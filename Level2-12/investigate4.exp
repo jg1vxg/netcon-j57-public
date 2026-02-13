@@ -1,0 +1,179 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-12/investigate4.log
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Connect to AUTH
+send "1\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd version and capabilities
+send "hostapd -v 2>&1 || true\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if there's a tr-mgmt tool
+send "which tr-mgmt 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "file /usr/local/bin/tr-mgmt 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check all scripts in /usr/local/bin
+send "ls -la /usr/local/bin/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check init.d/hostapd
+send "cat /etc/init.d/hostapd 2>/dev/null | head -30\r"
+expect -re {\$|#}
+sleep 1
+
+# Check default/hostapd
+send "cat /etc/default/hostapd 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if there are cron jobs or startup scripts
+send "ls -la /etc/init.d/ 2>/dev/null | grep -v '^d'\r"
+expect -re {\$|#}
+sleep 1
+
+# Check running processes
+send "ls /proc/*/exe 2>/dev/null | xargs readlink 2>/dev/null | sort -u\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd_cli status if hostapd is running
+send "hostapd_cli -i br0 status 2>/dev/null || echo 'hostapd_cli failed'\r"
+expect -re {\$|#}
+sleep 1
+
+# Check bridge port membership
+send "bridge link show 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check the auth.log
+send "cat /var/log/netcon/auth.log 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check syslog for hostapd
+send "cat /var/log/syslog 2>/dev/null | grep -i 'hostapd\\|radius\\|auth\\|mab' | tail -30\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd conf again - full detail
+send "cat /etc/hostapd/hostapd.conf\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if there's a hostapd wired MAB config
+send "cat /etc/hostapd/wired.conf 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check all conf files in /etc/hostapd
+send "ls -la /etc/hostapd/\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd options for MAB
+send "hostapd --help 2>&1 | head -20 || true\r"
+expect -re {\$|#}
+sleep 1
+
+# Check the FreeRADIUS authorize file on AUTH
+send "cat /etc/freeradius/3.0/mods-config/files/authorize 2>/dev/null | grep -v '^#' | grep -v '^$'\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if hostapd uses eapol
+send "cat /proc/net/packet 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Is hostapd daemon running?
+send "ls -la /var/run/hostapd/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check hostapd_cli all_sta
+send "hostapd_cli -i br0 all_sta 2>/dev/null || echo 'not running'\r"
+expect -re {\$|#}
+sleep 1
+
+# Try radtest to check MAB auth from AUTH to RADIUS
+send "which radtest 2>/dev/null && radtest mab-0242ac1000c8 mab 192.168.20.10 0 netcon123 2>&1 || echo 'radtest not available'\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check iot node to understand what's happening
+send "3\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip addr show\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip route\r"
+expect -re {\$|#}
+sleep 1
+
+send "ping -c 1 8.8.8.8 2>&1\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check pc node
+send "4\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip addr show\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip route\r"
+expect -re {\$|#}
+sleep 1
+
+send "ping -c 1 8.8.8.8 2>&1\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check GW
+send "2\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip addr show\r"
+expect -re {\$|#}
+sleep 1
+
+send "ip route\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

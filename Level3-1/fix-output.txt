@@ -1,0 +1,176 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-007-jrwhn@203.0.113.1
+Session ID: 4ab8fc09d8dcec5dc0b64a24ffc6bdd5f5a88b00a9c191d78a8e3f232e5f7db8
+Trace ID: 488ec015f2145b5fe82ff101c214c5f3
+nc_nag-007-jrwhn@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+RT-S-01>enable
+RT-S-01#configure terminal
+RT-S-01(config)#router bgp 65100
+RT-S-01(config-router-bgp)#neighbor EVPN send-community extended
+RT-S-01(config-router-bgp)#address-family ipv4
+RT-S-01(config-router-bgp-af)#no network 10.1.255.11/32
+RT-S-01(config-router-bgp-af)#network 10.1.254.11/32
+RT-S-01(config-router-bgp-af)#end
+RT-S-01#write memory
+Copy completed successfully.
+RT-S-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ C        10.1.254.11/32 [0/0]
+           via Loopback0, directly connected
+ B E      10.1.254.21/32 [200/0]
+           via fe80::a8c1:abff:fefb:f803, Ethernet1
+ B E      10.1.254.22/32 [200/0]
+           via fe80::a8c1:abff:fe5b:be01, Ethernet2
+
+RT-S-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+RT-S-01#disable
+RT-S-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ B E      10.1.254.11/32 [200/0]
+           via fe80::a8c1:abff:fe05:e3be, Ethernet1
+ C        10.1.254.21/32 [0/0]
+           via Loopback0, directly connected
+ B E      10.1.254.22/32 [200/0]
+           via fe80::a8c1:abff:fe05:e3be, Ethernet1
+
+RT-L-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.11 4 65100              0         0    0    0 14:33:38 Idle(NoIf)
+RT-L-01#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP       Tunnel Type(s)
+---------- --------------
+
+Total number of remote VTEPS:  0
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 2
+RT-L-02>enable
+RT-L-02#terminal length 0
+Pagination disabled.
+RT-L-02#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.22, local AS number 65202
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.11 4 65100              0         0    0    0 14:33:40 Idle(NoIf)
+RT-L-02#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP       Tunnel Type(s)
+---------- --------------
+
+Total number of remote VTEPS:  0
+RT-L-02#disable
+RT-L-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 4
+[?2004hSV-01:~# ping -c 5 192.168.10.2
+[?2004lPING 192.168.10.2 (192.168.10.2) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=1 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=3 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=4 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=5 Destination Host Unreachable
+
+--- 192.168.10.2 ping statistics ---
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4074ms
+pipe 3
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

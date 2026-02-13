@@ -1,0 +1,32 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "5\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/sites-enabled/default\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ls /etc/freeradius/3.0/mods-enabled/\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /etc/freeradius/3.0/sites-enabled/inner-tunnel 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /var/log/freeradius/radius.log 2>/dev/null | tail -50\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ip addr\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "freeradius -v 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

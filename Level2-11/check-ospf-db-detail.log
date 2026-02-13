@@ -1,0 +1,270 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-007-fxtb7@203.0.113.1
+Session ID: e6978479d565e581aa4f0c76a2c5fa71b829032d424655b21db4c6811528bca1
+Trace ID: 511b5ea2a92d14256f3a14a147352a8d
+nc_kaz-007-fxtb7@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 1
+
+Cisco NX-OS Software
+Copyright (c) 2002-2025, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+RT-03# terminal length 0
+RT-03# show ip ospf database external detail
+        OSPF Router with ID (3.3.3.3) (Process ID 1 VRF default)
+
+                Type-5 AS External Link States 
+
+   LS age: 179
+   Options: 0x20 (No TOS-capability, DC)
+   LS Type: Type-5 AS-External
+   Link State ID: 192.168.10.0 (Network address)
+   Advertising Router: 1.1.1.1
+   LS Seq Number: 0x80000002
+   Checksum: 0xa780
+   Length: 36
+   Network Mask: /24
+         Metric Type: 2 (Larger than any link state path)
+         TOS: 0
+         Metric: 20
+         Forward Address: 0.0.0.0
+         External Route Tag: 0
+
+   LS age: 1850
+   Options: 0x20 (No TOS-capability, DC)
+   LS Type: Type-5 AS-External
+   Link State ID: 192.168.20.0 (Network address)
+   Advertising Router: 1.1.1.1
+   LS Seq Number: 0x80000001
+   Checksum: 0x3be3
+   Length: 36
+   Network Mask: /24
+         Metric Type: 2 (Larger than any link state path)
+         TOS: 0
+         Metric: 20
+         Forward Address: 0.0.0.0
+         External Route Tag: 0
+
+   LS age: 159
+   Options: 0x20 (No TOS-capability, DC)
+   LS Type: Type-5 AS-External
+   Link State ID: 192.168.20.0 (Network address)
+   Advertising Router: 4.4.4.4
+   LS Seq Number: 0x80000002
+   Checksum: 0xde33
+   Length: 36
+   Network Mask: /24
+         Metric Type: 2 (Larger than any link state path)
+         TOS: 0
+         Metric: 20
+         Forward Address: 0.0.0.0
+         External Route Tag: 0
+
+
+RT-03# show ip ospf database summary detail
+        OSPF Router with ID (3.3.3.3) (Process ID 1 VRF default)
+
+                Summary Network Link States (Area 0.0.0.0)
+
+   LS age: 29
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: Network Summary
+   Link State ID: 10.0.12.0 (Network address)
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000003
+   Checksum: 0x8329
+   Length: 28
+   Network Mask: /24
+      TOS:   0 Metric: 140
+
+   LS age: 69
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: Network Summary
+   Link State ID: 10.0.23.0 (Network address)
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000003
+   Checksum: 0x1ee7
+   Length: 28
+   Network Mask: /24
+      TOS:   0 Metric: 40
+
+
+                Summary Network Link States (Area 0.0.0.57)
+
+   LS age: 69
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: Network Summary
+   Link State ID: 10.0.34.0 (Network address)
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000003
+   Checksum: 0xa456
+   Length: 28
+   Network Mask: /24
+      TOS:   0 Metric: 40
+
+
+RT-03# show ip ospf database asbr-summary detail
+        OSPF Router with ID (3.3.3.3) (Process ID 1 VRF default)
+
+                Summary ASBR Link States (Area 0.0.0.0)
+
+   LS age: 30
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: ASBR Summary
+   Link State ID: 1.1.1.1 (AS Boundary Router address)
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000003
+   Checksum: 0x4e6f
+   Length: 28
+   Network Mask: /0
+      TOS:   0 Metric: 140
+
+
+                Summary ASBR Link States (Area 0.0.0.57)
+
+   LS age: 30
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: ASBR Summary
+   Link State ID: 4.4.4.4 (AS Boundary Router address)
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000003
+   Checksum: 0xd73e
+   Length: 28
+   Network Mask: /0
+      TOS:   0 Metric: 40
+
+
+RT-03# show ip ospf database router detail
+        OSPF Router with ID (3.3.3.3) (Process ID 1 VRF default)
+
+                Router Link States (Area 0.0.0.0)
+
+   LS age: 31
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: Router Links
+   Link State ID: 3.3.3.3 
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000004
+   Checksum: 0x9c14
+   Length: 36
+   Area border router
+    Number of links: 1
+
+     Link connected to: a Transit Network
+      (Link ID) Designated Router address: 10.0.34.4
+      (Link Data) Router Interface address: 10.0.34.3
+       Number of TOS metrics: 0
+         TOS   0 Metric: 40
+
+   LS age: 1847
+   Options: 0x22 (No TOS-capability, DC)
+   LS Type: Router Links
+   Link State ID: 4.4.4.4 
+   Advertising Router: 4.4.4.4
+   LS Seq Number: 0x80000002
+   Checksum: 0xc2ec
+   Length: 36
+   AS border router
+    Number of links: 1
+
+     Link connected to: a Transit Network
+      (Link ID) Designated Router address: 10.0.34.4
+      (Link Data) Router Interface address: 10.0.34.4
+       Number of TOS metrics: 0
+         TOS   0 Metric: 1
+
+
+                Router Link States (Area 0.0.0.57)
+
+   LS age: 183
+   Options: 0x22 (No TOS-capability, DC)
+   LS Type: Router Links
+   Link State ID: 1.1.1.1 
+   Advertising Router: 1.1.1.1
+   LS Seq Number: 0x80000003
+   Checksum: 0x8176
+   Length: 36
+   AS border router
+    Number of links: 1
+
+     Link connected to: a Transit Network
+      (Link ID) Designated Router address: 10.0.12.2
+      (Link Data) Router Interface address: 10.0.12.1
+       Number of TOS metrics: 0
+         TOS   0 Metric: 1
+
+   LS age: 1851
+   Options: 0x22 (No TOS-capability, DC)
+   LS Type: Router Links
+   Link State ID: 2.2.2.2 
+   Advertising Router: 2.2.2.2
+   LS Seq Number: 0x80000003
+   Checksum: 0xd85e
+   Length: 48
+    Number of links: 2
+
+     Link connected to: a Transit Network
+      (Link ID) Designated Router address: 10.0.12.2
+      (Link Data) Router Interface address: 10.0.12.2
+       Number of TOS metrics: 0
+         TOS   0 Metric: 100
+
+     Link connected to: a Transit Network
+      (Link ID) Designated Router address: 10.0.23.2
+      (Link Data) Router Interface address: 10.0.23.2
+       Number of TOS metrics: 0
+         TOS   0 Metric: 1
+
+   LS age: 31
+   Options: 0x2 (No TOS-capability, No DC)
+   LS Type: Router Links
+   Link State ID: 3.3.3.3 
+   Advertising Router: 3.3.3.3
+   LS Seq Number: 0x80000004
+   Checksum: 0x9533
+   Length: 36
+   Area border router
+    Number of links: 1
+
+     Link connected to: a Transit Network
+      (Link ID) Designated Router address: 10.0.23.2
+      (Link Data) Router Interface address: 10.0.23.3
+       Number of TOS metrics: 0
+         TOS   0 Metric: 40
+
+
+RT-03# exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-03
+     2: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

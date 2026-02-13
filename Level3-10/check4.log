@@ -1,0 +1,430 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: fcc553a1e3b36fec98fe9df8073159743589c702f625639c52ae068241274a4b
+Trace ID: 34d817bd57f30ec51cc54ac4e87d5ec8
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:16:03 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:19:41.064 UTC
+RP/0/RP0/CPU0:RT-01#show route ipv6
+Wed Feb 11 06:19:42.120 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+s    1:1:1::/48, SRv6 Endpoint uN (shift) 
+      [0/0] via ::, 3d11h
+s    1:1:1::/64, SRv6 Endpoint uN (PSP/USD) 
+      [0/0] via ::, 3d11h
+L    1:1:1::1/128 is directly connected,
+      01:03:04, Loopback0
+s    1:1:1:1::/64 
+      [0/0] via ::, 3d11h, Null0
+s    1:1:1:e000::/64, SRv6 Endpoint uDT4 
+      [0/0] via ::ffff:0.0.0.0 (nexthop in vrf NETCON), 00:58:02
+s    1:1:1:e001::/64, SRv6 Endpoint uA (shift) 
+      [0/0] via fe80::a8c1:abff:fec3:d50a, 00:07:08, GigabitEthernet0/0/0/1
+s    1:1:1:e001::/80, SRv6 Endpoint uA (PSP/USD) 
+      [0/0] via fe80::a8c1:abff:fec3:d50a, 00:07:08, GigabitEthernet0/0/0/1
+s    1:1:e001::/48, SRv6 Endpoint uA (shift) 
+      [0/0] via fe80::a8c1:abff:fec3:d50a, 00:07:08, GigabitEthernet0/0/0/1
+s    1:1:e001::/64, SRv6 Endpoint uA (PSP/USD) 
+      [0/0] via fe80::a8c1:abff:fec3:d50a, 00:07:08, GigabitEthernet0/0/0/1
+i L1 2:2:2::/48 
+      [115/11] via fe80::a8c1:abff:fec3:d50a, 00:07:04, GigabitEthernet0/0/0/1
+i L1 2:2:2::2/128 
+      [115/10] via fe80::a8c1:abff:fec3:d50a, 00:07:04, GigabitEthernet0/0/0/1
+i L1 3:3:3::/48 
+      [115/21] via fe80::a8c1:abff:fec3:d50a, 00:07:04, GigabitEthernet0/0/0/1
+i L1 3:3:3::3/128 
+      [115/20] via fe80::a8c1:abff:fec3:d50a, 00:07:04, GigabitEthernet0/0/0/1
+C    12:12:12::/64 is directly connected,
+      01:03:04, GigabitEthernet0/0/0/1
+L    12:12:12::1/128 is directly connected,
+      01:03:04, GigabitEthernet0/0/0/1
+i L1 23:23:23::/64 
+      [115/20] via fe80::a8c1:abff:fec3:d50a, 00:07:04, GigabitEthernet0/0/0/1
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 locator
+Wed Feb 11 06:19:44.192 UTC
+Name                  ID       Algo  Prefix                    Status   Flags   
+--------------------  -------  ----  ------------------------  -------  --------
+J57                   1        0     1:1:1::/48                Up       U       
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 manager
+Wed Feb 11 06:19:45.254 UTC
+Parameters:
+  SRv6 Enabled: Yes
+  SRv6 Operational Mode: 
+    Micro-segment:
+      SID Base Block: 1::/24
+  Encapsulation:
+    Source Address:
+      Configured: 1:1:1::1
+      Default: 1:1:1::1
+    Hop-Limit: Default 
+    Traffic-class: Default 
+  SID Formats:
+    f3216 <32B/16NFA> (2)
+      uSID LIB Range:
+        LIB Start   : 0xe000
+        ELIB Start  : 0xfe00
+      uSID WLIB Range:
+        EWLIB Start : 0xfff7
+Summary:
+  Number of Locators: 1 (1 operational)
+  Number of SIDs: 2 (0 stale)
+  Max SID resources: 9000
+  Number of free SID resources: 8998
+  OOR:
+    Thresholds (resources): Green 450, Warning 270
+    Status: Resource Available
+        History: (0 cleared, 0 warnings, 0 full)
+    Block 1:1::/32:
+        Number of SIDs free: 7678
+        Max SIDs: 7680
+        Thresholds: Green 384, Warning 231
+        Status: Resource Available
+            History: (0 cleared, 0 warnings, 0 full)
+    Block 1:ff::/32:
+        Number of SIDs free: 7680
+        Max SIDs: 7680
+        Thresholds: Green 384, Warning 231
+        Status: Resource Available
+            History: (0 cleared, 0 warnings, 0 full)
+Platform Capabilities:
+  SRv6: Yes
+  TILFA: Yes
+  Microloop-Avoidance: Yes
+  Endpoint behaviors: 
+    End.DX6
+    End.DX4
+    End.DT6
+    End.DT4
+    End.DT46
+    End.DX2
+    End.DT2U
+    End.DT2M
+    End (PSP/USD)
+    End.X (PSP/USD)
+    uN (shift)
+    uN (PSP/USD)
+    uA (shift)
+    uA (PSP/USD)
+    uDX6
+    uDX4
+    uDT6
+    uDT4
+    uDT46
+    uDX2
+    uDT2U
+    uDT2M
+    uB6 (Insert.Red)
+    uB6 (Encaps.Red)
+    uB6 (PSP/USD Insert.Red)
+    uB6 (PSP/USD Encaps.Red)
+    uTEF
+  Headend behaviors: 
+    T
+    H.Insert.Red
+    H.Encaps.Red
+    H.Encaps.L2.Red
+  Security rules: 
+    SEC-1
+    SEC-2
+    SEC-3
+  Counters: 
+    CNT-3
+  Signaled parameters: 
+    Max-SL          : 255
+    Max-End-Pop-SRH : 255
+    Max-H-Insert    : 10 sids
+    Max-H-Encap     : 10 sids
+    Max-End-D       : 255
+  Configurable parameters (under srv6): 
+    Ranges: 
+      LIB           : Yes
+      WLIB          : Yes
+    Encapsulation: 
+      Source Address: Yes
+      Hop-Limit     : value=Yes, propagate=Yes
+      Traffic-class : value=Yes, propagate=Yes
+  Default parameters (under srv6): 
+    Encapsulation: 
+      Hop-Limit     : value=0, propagate=No
+      Traffic-class : value=0, propagate=No
+  Max Locators: 16
+  Max SIDs: 9000
+  SID Holdtime: 3 mins
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast rd 65100:57 200.200.200.0/24 bestpath-compare
+Wed Feb 11 06:19:46.307 UTC
+BGP routing table entry for 200.200.200.0/24, Route Distinguisher: 65100:57
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                  8            8
+    Flags: 0x00041001+0x00000000+0x00000000 
+Last Modified: Feb 11 06:12:47.252 for 00:06:59
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x2000000085060005+0x00, import: 0x39f
+  Not advertised to any peer
+  Local
+    3:3:3::3 (metric 20) from 3:3:3::3 (3.3.3.3), if-handle 0x00000000
+      Received Label 0xe0010
+      Origin IGP, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, imported
+      Received Path ID 0, Local Path ID 1, version 8
+      Extended community: RT:65100:57 
+      PSID-Type:L3, SubTLV Count:1, R:0x00,
+       SubTLV:
+        T:1(Sid information), Sid:3:3:3::(Transposed), F:0x00, R2:0x00, Behavior:63, R3:0x00, SS-TLV Count:1
+         SubSubTLV:
+          T:1(Sid structure):
+           Length [Loc-blk,Loc-node,Func,Arg]:[32,16,16,0], Tpose-len:16, Tpose-offset:48
+      best of local AS, Overall best
+      Source AFI: VPNv4 Unicast, Source VRF: NETCON, Source Route Distinguisher: 65100:57
+RP/0/RP0/CPU0:RT-01#show vrf NETCON detail
+Wed Feb 11 06:19:47.380 UTC
+
+VRF NETCON; RD 65100:57; VPN ID not set
+VRF mode: Regular
+Description not set
+Interfaces:
+  GigabitEthernet0/0/0/2
+Address family IPV4 Unicast
+  Import VPN route-target communities:
+    RT:65100:57
+  Export VPN route-target communities:
+    RT:65100:57
+  No import route policy
+  No export route policy
+Address family IPV6 Unicast
+  No import VPN route-target communities
+  No export VPN route-target communities
+  No import route policy
+  No export route policy
+RP/0/RP0/CPU0:RT-01#show cef ipv6 3:3:3:e001::/64
+Wed Feb 11 06:19:48.374 UTC
+%Prefix not found or IP is not running. VRF default.
+RP/0/RP0/CPU0:RT-01#show interfaces GigabitEthernet0/0/0/2
+Wed Feb 11 06:19:49.380 UTC
+GigabitEthernet0/0/0/2 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is aac1.abc9.70df (bia aac1.abc9.70df)
+  Internet address is 100.100.100.254/24
+  MTU 1514 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability 255/255, txload 0/255, rxload 0/255
+  Encapsulation ARPA,
+  Full-duplex, 1000Mb/s, unknown, link type is force-up
+  output flow control is off, input flow control is off
+  Carrier delay (up) is 10 msec
+  loopback not set,
+  Last link flapped 01:03:11
+  ARP type ARPA, ARP timeout 04:00:00
+  Last input 00:05:15, output 00:05:15
+  Last clearing of "show interface" counters never
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     20 packets input, 1624 bytes, 0 total input drops
+     0 drops for unrecognized upper-level protocol
+     Received 1 broadcast packets, 6 multicast packets
+              0 runts, 0 giants, 0 throttles, 0 parity
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     7 packets output, 498 bytes, 0 total output drops
+     Output 1 broadcast packets, 0 multicast packets
+     0 output errors, 0 underruns, 0 applique, 0 resets
+     0 output buffer failures, 0 output buffers swapped out
+     1 carrier transitions
+
+
+RP/0/RP0/CPU0:RT-01#show run interface GigabitEthernet0/0/0/1
+Wed Feb 11 06:19:51.380 UTC
+interface GigabitEthernet0/0/0/1
+ ipv6 address 12:12:12::1/64
+!
+
+RP/0/RP0/CPU0:RT-01#show run interface GigabitEthernet0/0/0/2
+Wed Feb 11 06:19:52.387 UTC
+interface GigabitEthernet0/0/0/2
+ vrf NETCON
+ ipv4 address 100.100.100.254 255.255.255.0
+!
+
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 2
+Last login: Wed Feb 11 06:15:27 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#terminal length 0
+Wed Feb 11 06:19:56.106 UTC
+RP/0/RP0/CPU0:RT-02#show run interface GigabitEthernet0/0/0/1
+Wed Feb 11 06:19:57.160 UTC
+interface GigabitEthernet0/0/0/1
+ ipv6 address 12:12:12::2/64
+!
+
+RP/0/RP0/CPU0:RT-02#show run interface GigabitEthernet0/0/0/2
+Wed Feb 11 06:19:58.382 UTC
+interface GigabitEthernet0/0/0/2
+ ipv6 address 23:23:23::2/64
+!
+
+RP/0/RP0/CPU0:RT-02#show interfaces GigabitEthernet0/0/0/1
+Wed Feb 11 06:19:59.611 UTC
+GigabitEthernet0/0/0/1 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is aac1.abc3.d50a (bia aac1.abc3.d50a)
+  Internet address is Unknown
+  MTU 1514 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability 255/255, txload 0/255, rxload 0/255
+  Encapsulation ARPA,
+  Full-duplex, 1000Mb/s, unknown, link type is force-up
+  output flow control is off, input flow control is off
+  Carrier delay (up) is 10 msec
+  loopback not set,
+  Last link flapped 01:03:21
+  Last input 00:00:00, output 00:00:04
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 0 packets/sec
+  5 minute output rate 1000 bits/sec, 0 packets/sec
+     505 packets input, 667335 bytes, 0 total input drops
+     0 drops for unrecognized upper-level protocol
+     Received 0 broadcast packets, 473 multicast packets
+              0 runts, 0 giants, 0 throttles, 0 parity
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     500 packets output, 666446 bytes, 0 total output drops
+     Output 0 broadcast packets, 475 multicast packets
+     0 output errors, 0 underruns, 0 applique, 0 resets
+     0 output buffer failures, 0 output buffers swapped out
+     1 carrier transitions
+
+
+RP/0/RP0/CPU0:RT-02#show interfaces GigabitEthernet0/0/0/2
+Wed Feb 11 06:20:01.712 UTC
+GigabitEthernet0/0/0/2 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is aac1.ab8a.c301 (bia aac1.ab8a.c301)
+  Internet address is Unknown
+  MTU 1514 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability 255/255, txload 0/255, rxload 0/255
+  Encapsulation ARPA,
+  Full-duplex, 1000Mb/s, unknown, link type is force-up
+  output flow control is off, input flow control is off
+  Carrier delay (up) is 10 msec
+  loopback not set,
+  Last link flapped 01:03:23
+  Last input 00:00:06, output 00:00:00
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 0 packets/sec
+  5 minute output rate 1000 bits/sec, 0 packets/sec
+     508 packets input, 667413 bytes, 0 total input drops
+     0 drops for unrecognized upper-level protocol
+     Received 0 broadcast packets, 483 multicast packets
+              0 runts, 0 giants, 0 throttles, 0 parity
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     518 packets output, 671668 bytes, 0 total output drops
+     Output 0 broadcast packets, 486 multicast packets
+     0 output errors, 0 underruns, 0 applique, 0 resets
+     0 output buffer failures, 0 output buffers swapped out
+     1 carrier transitions
+
+
+RP/0/RP0/CPU0:RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+Last login: Wed Feb 11 06:14:17 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-03#terminal length 0
+Wed Feb 11 06:20:06.572 UTC
+RP/0/RP0/CPU0:RT-03#show run interface GigabitEthernet0/0/0/1
+Wed Feb 11 06:20:07.636 UTC
+interface GigabitEthernet0/0/0/1
+ ipv6 address 23:23:23::3/64
+!
+
+RP/0/RP0/CPU0:RT-03#show run interface GigabitEthernet0/0/0/2
+Wed Feb 11 06:20:08.857 UTC
+interface GigabitEthernet0/0/0/2
+ vrf NETCON
+ ipv4 address 200.200.200.254 255.255.255.0
+!
+
+RP/0/RP0/CPU0:RT-03#show interfaces GigabitEthernet0/0/0/1
+Wed Feb 11 06:20:10.083 UTC
+GigabitEthernet0/0/0/1 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is aac1.ab24.6b0d (bia aac1.ab24.6b0d)
+  Internet address is Unknown
+  MTU 1514 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability 255/255, txload 0/255, rxload 0/255
+  Encapsulation ARPA,
+  Full-duplex, 1000Mb/s, unknown, link type is force-up
+  output flow control is off, input flow control is off
+  Carrier delay (up) is 10 msec
+  loopback not set,
+  Last link flapped 01:03:32
+  Last input 00:00:00, output 00:00:06
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 0 packets/sec
+  5 minute output rate 1000 bits/sec, 0 packets/sec
+     519 packets input, 673182 bytes, 0 total input drops
+     0 drops for unrecognized upper-level protocol
+     Received 0 broadcast packets, 487 multicast packets
+              0 runts, 0 giants, 0 throttles, 0 parity
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     511 packets output, 670551 bytes, 0 total output drops
+     Output 0 broadcast packets, 486 multicast packets
+     0 output errors, 0 underruns, 0 applique, 0 resets
+     0 output buffer failures, 0 output buffers swapped out
+     1 carrier transitions
+
+
+RP/0/RP0/CPU0:RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

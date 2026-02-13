@@ -1,0 +1,102 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+proc wait_prompt {} {
+    expect {
+        -re {--\{.*\}--} { send "q"; expect -re {.*(#|>)\s*$} }
+        -re {.*(#|>)\s*$} { }
+        timeout { puts "TIMEOUT"; }
+    }
+}
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-7dkh5@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+
+# SR Linux needs time to load
+sleep 5
+send "\r"
+sleep 2
+send "\r"
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-01 BGP NEIGHBOR ==="
+send "show network-instance default protocols bgp neighbor\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-01 BGP CONFIG ==="
+send "info from running /network-instance default protocols bgp\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-01 INTERFACE ==="
+send "info from running /interface ethernet-1/1\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-01 NETWORK-INSTANCE ==="
+send "info from running /network-instance default\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-01 ROUTING-POLICY ==="
+send "info from running /routing-policy\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+send "quit\r"
+expect "Your select:"
+sleep 1
+
+send "2\r"
+sleep 5
+send "\r"
+sleep 2
+send "\r"
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-02 BGP NEIGHBOR ==="
+send "show network-instance default protocols bgp neighbor\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-02 BGP CONFIG ==="
+send "info from running /network-instance default protocols bgp\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-02 INTERFACE ==="
+send "info from running /interface ethernet-1/1\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-02 NETWORK-INSTANCE ==="
+send "info from running /network-instance default\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+puts "\n=== RT-02 ROUTING-POLICY ==="
+send "info from running /routing-policy\r"
+sleep 3
+expect -re {.+}
+sleep 1
+
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

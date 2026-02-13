@@ -1,0 +1,60 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_snd-002-dg45s@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Check RT-01 proxy-arp and ARP table
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip proxy-arp\r"
+expect "#"
+send "show arp\r"
+expect "#"
+send "show ip interface Ethernet1\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-02 proxy-arp
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip proxy-arp\r"
+expect "#"
+send "show arp\r"
+expect "#"
+send "show ip interface Ethernet1\r"
+expect "#"
+send "show ip interface Ethernet2\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-03 proxy-arp
+send "4\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip proxy-arp\r"
+expect "#"
+send "show arp\r"
+expect "#"
+send "show ip interface Ethernet1\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

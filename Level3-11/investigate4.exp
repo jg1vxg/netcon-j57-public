@@ -1,0 +1,62 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === RT-L-01 - check underlay and VRF routing ===
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Check underlay reachability
+send "ping 10.1.254.22 source 10.1.254.21\r"
+expect "#"
+sleep 5
+send "ping 10.1.254.24 source 10.1.254.21\r"
+expect "#"
+sleep 5
+
+# Check IP route in VRF
+send "show ip route vrf l3vni-3000\r"
+expect "#"
+sleep 1
+
+# Try ping in VRF context
+send "ping vrf l3vni-3000 192.168.20.2 source 192.168.10.254\r"
+expect "#"
+sleep 10
+
+# Check EVPN route details for type-5
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+
+# Check if ip-prefix routes are supposed to be there
+send "show ip route vrf l3vni-3000 192.168.20.0/24\r"
+expect "#"
+sleep 1
+
+# Check the VRF config
+send "show running-config section vrf\r"
+expect "#"
+sleep 1
+
+# Check if there's redistribution of connected into EVPN Type-5
+send "show running-config section router bgp\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

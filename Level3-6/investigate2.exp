@@ -1,0 +1,143 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+expect "Your select:"
+
+# === RT01 (node 3) - more investigation ===
+send "3\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "ip addr show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ip route\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "iptables -t nat -L -n -v --line-numbers\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "iptables -L -n -v --line-numbers\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sysctl net.ipv4.ip_forward\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "cat /proc/sys/net/ipv4/ip_forward\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check if there's any iptables NAPT/MASQUERADE
+send "iptables-save\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "whoami\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Client (node 1) - run dns-test ===
+send "1\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "cat /etc/resolv.conf\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "which dns-test\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "cat /usr/bin/dns-test 2>/dev/null || cat /usr/local/bin/dns-test 2>/dev/null || which dns-test 2>/dev/null\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "file \$(which dns-test 2>/dev/null)\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "dig @192.168.1.53 example.com +short\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 3
+
+send "dns-test 2>&1\r"
+expect {
+    timeout { }
+    "\\$" { }
+    "#" { }
+}
+sleep 15
+
+send "\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

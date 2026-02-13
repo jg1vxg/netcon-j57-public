@@ -1,0 +1,72 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 3ab43267c9518e28a50c29375a926c92f1386ebfad1ab5da2f8ea259ba47acaa
+Trace ID: c3293c276de416b39b785dadd465e77a
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#
+===== RT-02 RUNNING SERVICEIN =====
+servicein
+RT-02#
+===== RT-02 SHOW MAINTENANCE =====
+show maintenance
+Flags:
+o - On-boot maintenance
+v - Violating traffic threshold
+
+                                      Time since    Aggregate Rate (Mbps)      
+Unit Name        Status               last change           In        Out Flags
+---------------- ------------------ --------------- ---------- ---------- -----
+System           Not Under            0:00:04 ago            -          -      
+                 Maintenance                                                   
+
+RT-02#
+===== RT-02 BGP DETAIL =====
+show ip bgp detail
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65002
+BGP routing table entry for 10.1.0.0/24
+ Paths: 2 available
+  65001
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:27:34 ago, valid, external, best
+      Rx SAFI: Unicast
+  65004 65003 65001
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 00:01:18 ago, valid, external
+      Rx SAFI: Unicast
+BGP routing table entry for 10.2.0.0/24
+ Paths: 2 available
+  65004
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:27:34 ago, valid, external, best
+      Rx SAFI: Unicast
+  65001 65003 65004
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 00:01:18 ago, valid, external
+      Rx SAFI: Unicast
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

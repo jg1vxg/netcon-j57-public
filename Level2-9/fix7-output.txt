@@ -1,0 +1,75 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 7d4fc050324f000bd185d833a5ac4d274ba228e106bd4bb8f6337d68f9afec6d
+Trace ID: 06e598d8ac53ed2164a4f5a59272a06e
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#servicein
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#unit System
+RT-02(config-builtin-unit-System)#quiesce
+RT-02(config-builtin-unit-System)#exit
+RT-02(config-maintenance)#exit
+RT-02(config)#router bgp 65002
+RT-02(config-router-bgp)#maintenance ?
+  receiver  Configure maintenance receiver route-map attributes
+
+RT-02(config-router-bgp)#maintenance 
+exit
+RT-02(config-maintenance)#exit
+router bgp 65002
+RT-02(config)#router bgp 65002
+neighbor NETCON maintenance ?
+RT-02(config-router-bgp)#neighbor NETCON maintenance ?
+% Unrecognized command
+RT-02(config-router-bgp)#neighbor NETCON maintenance 
+exit
+maintenance
+% Invalid input
+RT-02(config-router-bgp)#exit
+unit System
+RT-02(config)#maintenance
+group bgp AllBgpNeighborVrf-default
+RT-02(config-maintenance)#unit System
+?
+RT-02(config-builtin-unit-System)#group bgp AllBgpNeighborVrf-default
+exit
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#?
+  maintenance  Configure Maintenance mode parameters
+  ----------------------------------------
+  comment      Up to 240 characters, comment for this mode
+  default      Set a command to its defaults
+  exit         Leave Bgp Builtin Group configuration mode
+  no           Disable the command that follows
+  show         Display details of switch operation
+  !!           Append to comment
+
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#exit
+exit
+exit
+end
+RT-02(config)#exit
+exit
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,86 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-003-7gwbh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Check RT-02 in detail
+send "1\r"
+expect ">"
+send "enable\r"
+sleep 1
+expect "#"
+send "terminal length 0\r"
+sleep 1
+expect "#"
+send "show running-config\r"
+sleep 2
+expect "#"
+send "show ip route\r"
+sleep 1
+expect "#"
+send "show ip interface brief\r"
+sleep 1
+expect "#"
+send "show ip ospf neighbor\r"
+sleep 1
+expect "#"
+send "show ip ospf interface\r"
+sleep 1
+expect "#"
+send "show cdp neighbor\r"
+sleep 1
+expect "#"
+send "show interfaces status\r"
+sleep 1
+expect "#"
+send "show spanning-tree\r"
+sleep 1
+expect "#"
+send "show ip ospf database\r"
+sleep 1
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Also check SV-01 traceroute to 8.8.8.8 and tests
+send "2\r"
+expect "#"
+send "traceroute -n 8.8.8.8\r"
+sleep 15
+expect "#"
+send "ping -c 10 -i 0.2 8.8.8.8\r"
+sleep 10
+expect "#"
+send "ip neigh\r"
+sleep 1
+expect "#"
+send "tc qdisc show\r"
+sleep 1
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Check SV-02 traceroute to 200.0.0.10
+send "3\r"
+expect "#"
+send "traceroute -n 200.0.0.10\r"
+sleep 15
+expect "#"
+send "ping -c 10 -i 0.2 200.0.0.10\r"
+sleep 10
+expect "#"
+send "ip neigh\r"
+sleep 1
+expect "#"
+send "tc qdisc show\r"
+sleep 1
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

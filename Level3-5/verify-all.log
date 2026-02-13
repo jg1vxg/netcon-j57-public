@@ -1,0 +1,113 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_enk-004-vdst4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: f1505ef273d694378a9287dabcb80a600f0eb0e4c60df257d190cd59be3314c0
+Trace ID: a447076e52afa586d8d49baabc723b33
+nc_enk-004-vdst4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 7
+Spine-01>enable
+Spine-01#terminal length 0
+Pagination disabled.
+Spine-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.20.1                           65100 Established   L2VPN EVPN              Negotiated              4          4          7
+10.1.30.1                           65200 Established   L2VPN EVPN              Negotiated              3          3          8
+10.1.40.1                           65300 Established   L2VPN EVPN              Negotiated              4          4          7
+fe80::a8c1:abff:fec8:3145%Et3       65300 Established   IPv4 Unicast            Negotiated              3          3          7
+fe80::a8c1:abff:feec:9816%Et2       65200 Established   IPv4 Unicast            Negotiated              3          3          7
+fe80::a8c1:abff:fef2:de00%Et1       65100 Established   IPv4 Unicast            Negotiated              3          3          7
+Spine-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor Status Codes: m - Under maintenance
+  Neighbor  V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.20.1 4 65100              7         9    0    0 00:00:22 Estab   4      4      7
+  10.1.30.1 4 65200              6        10    0    0 00:00:23 Estab   3      3      8
+  10.1.40.1 4 65300              7         9    0    0 00:00:22 Estab   4      4      7
+Spine-01#show bgp evpn route-type mac-ip
+BGP routing table information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >      RD: 10.1.40.2:100 mac-ip aac1.ab60.b786
+                                 10.1.40.2             -       100     0       65300 i
+ * >      RD: 10.1.20.2:100 mac-ip aac1.abf5.d2c4
+                                 10.1.20.2             -       100     0       65100 i
+Spine-01#logout
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 4
+[?2004hSV-01:~# ping -c 3 192.168.20.2
+[?2004lPING 192.168.20.2 (192.168.20.2) 56(84) bytes of data.
+64 bytes from 192.168.20.2: icmp_seq=1 ttl=62 time=8.44 ms
+64 bytes from 192.168.20.2: icmp_seq=2 ttl=62 time=4.03 ms
+64 bytes from 192.168.20.2: icmp_seq=3 ttl=62 time=3.76 ms
+
+--- 192.168.20.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 3.763/5.410/8.439/2.144 ms
+[?2004hSV-01:~# ping -c 3 192.168.30.2
+[?2004lPING 192.168.30.2 (192.168.30.2) 56(84) bytes of data.
+64 bytes from 192.168.30.2: icmp_seq=1 ttl=62 time=6.22 ms
+64 bytes from 192.168.30.2: icmp_seq=2 ttl=62 time=3.92 ms
+64 bytes from 192.168.30.2: icmp_seq=3 ttl=62 time=3.64 ms
+
+--- 192.168.30.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 3.640/4.590/6.216/1.154 ms
+[?2004hSV-01:~# ping6 -c 3 2001:db8:cafe:c02::2
+[?2004lPING 2001:db8:cafe:c02::2 (2001:db8:cafe:c02::2) 56 data bytes
+64 bytes from 2001:db8:cafe:c02::2: icmp_seq=1 ttl=64 time=7.68 ms
+64 bytes from 2001:db8:cafe:c02::2: icmp_seq=2 ttl=64 time=3.92 ms
+64 bytes from 2001:db8:cafe:c02::2: icmp_seq=3 ttl=64 time=4.98 ms
+
+--- 2001:db8:cafe:c02::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 3.915/5.525/7.677/1.582 ms
+[?2004hSV-01:~# ping6 -c 3 2001:db8:cafe:c03::2
+[?2004lPING 2001:db8:cafe:c03::2 (2001:db8:cafe:c03::2) 56 data bytes
+64 bytes from 2001:db8:cafe:c03::2: icmp_seq=1 ttl=64 time=11.7 ms
+64 bytes from 2001:db8:cafe:c03::2: icmp_seq=2 ttl=64 time=3.95 ms
+64 bytes from 2001:db8:cafe:c03::2: icmp_seq=3 ttl=64 time=3.99 ms
+
+--- 2001:db8:cafe:c03::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 3.950/6.554/11.720/3.652 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

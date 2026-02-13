@@ -1,0 +1,48 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "3\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ip addr\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ip route\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ping -c 2 8.8.8.8\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "5\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /var/log/freeradius/radius.log 2>/dev/null | tail -30\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "journalctl -u freeradius --no-pager -n 30 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "freeradius -v 2>&1 | head -5\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "4\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ip addr\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ping -c 2 8.8.8.8\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

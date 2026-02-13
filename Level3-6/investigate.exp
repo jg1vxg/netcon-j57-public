@@ -1,0 +1,181 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+# See menu
+expect "Your select:"
+
+# First, check client - run dns-test
+send "3\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "dns-test\r"
+expect {
+    timeout { }
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+
+send "\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "cat /etc/resolv.conf\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check DNS01 (Unbound)
+send "2\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "cat /etc/unbound/unbound.conf\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ps aux | grep unbound\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ip addr show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "cat /etc/resolv.conf\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check RT05 (Linux Router)
+send "1\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "iptables -L -n -v\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "iptables -t nat -L -n -v\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sysctl net.netfilter.nf_conntrack_max 2>/dev/null; sysctl net.ipv4.netfilter.ip_conntrack_max 2>/dev/null; sysctl net.nf_conntrack_max 2>/dev/null\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "cat /proc/sys/net/netfilter/nf_conntrack_max 2>/dev/null\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "cat /proc/sys/net/netfilter/nf_conntrack_count 2>/dev/null\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "iptables -t raw -L -n -v\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "ip addr show\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "sysctl -a 2>/dev/null | grep conntrack\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 2
+
+send "ip route\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# Check external-dns
+send "4\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "ps aux\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

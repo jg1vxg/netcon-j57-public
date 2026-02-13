@@ -1,0 +1,29 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-003-7gwbh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Verify SV-01 -> 8.8.8.8 with 100 pings
+send "2\r"
+expect "#"
+send "ping -i 0.1 -c 100 8.8.8.8\r"
+sleep 20
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Verify SV-02 -> 200.0.0.10 with 100 pings
+send "3\r"
+expect "#"
+send "ping -i 0.1 -c 100 200.0.0.10\r"
+sleep 20
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

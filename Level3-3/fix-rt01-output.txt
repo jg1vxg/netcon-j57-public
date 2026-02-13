@@ -1,0 +1,65 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 4bc5a076f2b45cc0c77d49d482cc2b8c727a147aa6110e8e7abf8a81d43a2d1b
+Trace ID: 67895c490e7d3eece2036b9965edf25b
+nc_nag-005-fzt9z@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 03:06:58 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 03:10:22.091 UTC
+RP/0/RP0/CPU0:RT-01#configure terminal
+Wed Feb 11 03:10:22.239 UTC
+RP/0/RP0/CPU0:RT-01(config)#router bgp 65100
+RP/0/RP0/CPU0:RT-01(config-bgp)#address-family ipv4 unicast
+RP/0/RP0/CPU0:RT-01(config-bgp-af)#maximum-paths ibgp 2
+RP/0/RP0/CPU0:RT-01(config-bgp-af)#commit
+Wed Feb 11 03:10:23.062 UTC
+RP/0/RP0/CPU0:RT-01(config-bgp-af)#end
+RP/0/RP0/CPU0:RT-01#show bgp ipv4 unicast 192.168.200.0/24
+Wed Feb 11 03:10:23.552 UTC
+BGP routing table entry for 192.168.200.0/24
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                  7            7
+Last Modified: Feb 10 12:55:47.092 for 14:14:36
+Paths: (2 available, best #2)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Not advertised to any peer
+  65200
+    2.2.2.2 (metric 2) from 2.2.2.2 (2.2.2.2)
+      Origin IGP, localpref 100, valid, internal
+      Received Path ID 0, Local Path ID 0, version 0
+  Path #2: Received by speaker 0
+  Not advertised to any peer
+  65200
+    3.3.3.3 (metric 1) from 3.3.3.3 (3.3.3.3)
+      Origin IGP, localpref 100, valid, internal, best, group-best
+      Received Path ID 0, Local Path ID 1, version 7
+show ip route bgp
+exit
+RP/0/RP0/CPU0:RT-01#show ip route bgp
+Wed Feb 11 03:10:23.659 UTC
+
+B    192.168.200.0/24 [200/0] via 3.3.3.3, 14:14:36
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 

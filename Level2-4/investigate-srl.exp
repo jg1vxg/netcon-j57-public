@@ -1,0 +1,106 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/investigate-srl.log
+set timeout 60
+set env(TERM) dumb
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+sleep 5
+
+# Wait for SR Linux prompt
+expect {
+    -re {--\(.*\)--} {}
+    -re {A:RT-01#} {}
+    timeout { puts "TIMEOUT1"; exit 1 }
+}
+sleep 2
+
+send "environment cli-engine type basic\r"
+sleep 3
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "info network-instance default protocols bgp\r"
+sleep 5
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "info routing-policy\r"
+sleep 5
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "info interface ethernet-1/1\r"
+sleep 3
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "quit\r"
+expect "Your select:"
+
+# Now RT-02
+send "2\r"
+sleep 5
+expect {
+    -re {--\(.*\)--} {}
+    -re {A:RT-02#} {}
+    timeout { puts "TIMEOUT2" }
+}
+sleep 2
+
+send "environment cli-engine type basic\r"
+sleep 3
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "info network-instance default protocols bgp\r"
+sleep 5
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "info routing-policy\r"
+sleep 5
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "info interface ethernet-1/1\r"
+sleep 3
+expect {
+    "#" {}
+    timeout {}
+}
+
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,111 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+Session ID: e3dcbce3bf5d04f77ce7121bcee91b26817e7002c3157edad56c3454b79f68ec
+Trace ID: 5638ba541ff8223dbce9ae0ffe5f9df6
+nc_hir-004-q956q@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 3
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-1090-kvm x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Feb 11 05:18:40 CET 2026
+
+  System load:             0.0
+  Usage of /:              40.9% of 3.70GB
+  Memory usage:            31%
+  Swap usage:              0%
+  Processes:               69
+  Users logged in:         0
+  IPv4 address for enp1s0: 10.0.0.15
+  IPv6 address for enp1s0: fec0::e00:71ff:fe37:c300
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+New release '24.04.3 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+Last login: Wed Feb 11 05:16:23 2026 from 100.64.0.1
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ timeout 5 openssl s_client -connect 203.0.113.53:853 </dev/null 2>&1 | head -30
+[?2004lCan't use SSL_get_servername
+depth=0 CN = external-dns.example.com
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 CN = external-dns.example.com
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 CN = external-dns.example.com
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN = external-dns.example.com
+   i:CN = DoT Test CA, O = NetCon Test, C = JP
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Jan 11 09:43:01 2026 GMT; NotAfter: Jan 11 09:43:01 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDfzCCAmegAwIBAgIUZfmv1c20qBaMGa8AJnkHLaNbTPIwDQYJKoZIhvcNAQEL
+BQAwOTEUMBIGA1UEAwwLRG9UIFRlc3QgQ0ExFDASBgNVBAoMC05ldENvbiBUZXN0
+MQswCQYDVQQGEwJKUDAeFw0yNjAxMTEwOTQzMDFaFw0yNzAxMTEwOTQzMDFaMCMx
+ITAfBgNVBAMMGGV4dGVybmFsLWRucy5leGFtcGxlLmNvbTCCASIwDQYJKoZIhvcN
+AQEBBQADggEPADCCAQoCggEBAOqJCh1UBEjBourspAmXj0/3rCvJ5k4AgyIvX7N8
+QwdjT4IMLJbalzEjjdxeEQuXo4kBDmzNC5fFepWirILG+UGafkYSFHvaQIVOp+PM
+dUpOI/IxNKLl5zNp9N8fqnzHZK68MvEvFVFLk5zPovq1mZEKXbw1w9xrstdbBukr
+s4S4Bb19qx7osSYEs+mFrIGUG146nc3AyfPrPDp9uno5hk3joqvejb29vdu6I3Z9
+q8t2L1bfuer5TGnzsArmegCfKhHm41V4SkMI7UnXXGy38qPehlRJ6VdGWOXCYKzv
+tBOG0IKtRR2a/deNxqk4N9yTn6UgkvgYxmqDK5ZVIHiW03cCAwEAAaOBlDCBkTAJ
+BgNVHRMEAjAAMAsGA1UdDwQEAwIF4DA3BgNVHREEMDAughhleHRlcm5hbC1kbnMu
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ dig @203.0.113.53 example.com +tcp +short 2>&1
+[?2004l93.184.216.34
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ sudo nmap -p 53,853 203.0.113.53 2>&1 || echo 'nmap not available'
+[?2004lsudo: nmap: command not found
+nmap not available
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ timeout 3 bash -c 'echo | sudo timeout 3 cat > /dev/tcp/203.0.113.53/853' 2>&1; echo "RC=$?"
+[?2004lRC=0
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ sudo iptables -h 2>&1 | head -5
+[?2004liptables v1.8.7
+
+Usage: iptables -[ACD] chain rule-specification [options]
+	iptables -I chain [rulenum] rule-specification [options]
+	iptables -R chain rulenum rule-specification [options]
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ sudo -l 2>&1
+[?2004lMatching Defaults entries for clab on rt01:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin,
+    use_pty
+
+User clab may run the following commands on rt01:
+    (ALL) ALL
+    (ALL) NOPASSWD: ALL
+[?2004h]0;clab@rt01: ~[01;32mclab@rt01[00m:[01;34m~[00m$ exit
+[?2004llogout
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,317 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: c3905a359c7c4c3fa3c5795ef0b15db80c40e542ebdfc8306252e5985156f841
+Trace ID: e77e4758b017dc811723ec6db78c727d
+nc_nag-005-fzt9z@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+root@RT-03> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-03> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 2 Peers: 3 Down peers: 0
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       3          2          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+1.1.1.1               65100       1710       1888       0       0    14:13:28 Establ
+  inet.0: 1/1/1/0
+2.2.2.2               65100       1710       1888       0       0    14:13:30 Establ
+  inet.0: 0/1/1/0
+192.168.34.2          65200       1897       1889       0       0    14:13:59 Establ
+  inet.0: 1/1/1/0
+
+root@RT-03> show route 192.168.200.0/24 
+
+inet.0: 15 destinations, 16 routes (15 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+192.168.200.0/24   *[BGP/170] 14:13:58, localpref 100
+                      AS path: 65200 I, validation-state: unverified
+                    >  to 192.168.34.2 via eth3
+                    [BGP/170] 14:12:28, localpref 100, from 2.2.2.2
+                      AS path: 65200 I, validation-state: unverified
+                    >  to 10.0.0.5 via eth2
+
+root@RT-03> show route protocol bgp 
+
+inet.0: 15 destinations, 16 routes (15 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+192.168.100.0/24   *[BGP/170] 14:12:28, MED 0, localpref 100, from 1.1.1.1
+                      AS path: I, validation-state: unverified
+                    >  to 10.0.0.10 via eth1
+192.168.200.0/24   *[BGP/170] 14:13:58, localpref 100
+                      AS path: 65200 I, validation-state: unverified
+                    >  to 192.168.34.2 via eth3
+                    [BGP/170] 14:12:28, localpref 100, from 2.2.2.2
+                      AS path: 65200 I, validation-state: unverified
+                    >  to 10.0.0.5 via eth2
+
+inet6.0: 15 destinations, 16 routes (15 active, 0 holddown, 0 hidden)
+
+root@RT-03> show configuration 
+version 20230616.051920_builder.r1345402;
+system {
+    root-authentication {
+        encrypted-password "$6$lB5c6$Zeud8c6IhCTE6hnZxXBl3ZMZTC2hOx9pxxYUWTHKW1oC32SATWLMH2EXarxWS5k685qMggUfFur1lq.o4p4cg1"; ## SECRET-DATA
+    }
+    services {
+        ssh {
+            root-login allow;
+        }
+        netconf {
+            ssh;
+        }
+    }
+}
+interfaces {
+    eth1 {
+        mtu 1500;
+        unit 0 {
+            family inet {
+                address 10.0.0.9/30;
+            }
+        }
+    }
+    eth2 {
+        mtu 1500;
+        unit 0 {
+            family inet {
+                address 10.0.0.6/30;
+            }
+        }
+    }
+    eth3 {
+        unit 0 {
+            family inet {
+                address 192.168.34.1/24;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 3.3.3.3/32;
+            }
+        }
+    }
+}
+policy-options {
+    prefix-list ADV_PREFIX {
+        192.168.100.0/24;
+    }
+    prefix-list RECV_PREFIX {
+        192.168.200.0/24;
+    }
+    policy-statement ADV_PREFIX_POLICY {
+        term 1 {
+            from {
+                prefix-list ADV_PREFIX;
+            }
+            then accept;
+        }
+    }
+    policy-statement AS65100 {
+        term 1 {
+            from protocol bgp;
+            then {
+                next-hop self;
+            }
+        }
+    }
+    policy-statement RECV_PREFIX_POLICY {
+        term 1 {
+            from {
+                prefix-list RECV_PREFIX;
+            }
+            then accept;
+        }
+    }
+}
+routing-options {
+    router-id 3.3.3.3;
+    autonomous-system 65100;
+}
+protocols {
+    bgp {
+        group iBGP {
+            type internal;
+            local-address 3.3.3.3;
+            export AS65100;
+            neighbor 1.1.1.1;
+            neighbor 2.2.2.2;
+        }
+        group eBGP {
+            type external;
+            local-address 192.168.34.1;
+            import RECV_PREFIX_POLICY;
+            export ADV_PREFIX_POLICY;
+            peer-as 65200;
+            neighbor 192.168.34.2;
+        }
+    }
+    ospf {
+        area 0.0.0.0 {
+            interface eth1 {
+                interface-type p2p;
+            }
+            interface eth2 {
+                interface-type p2p;
+            }
+            interface lo0.0;
+        }
+    }
+}
+
+root@RT-03> show bgp neighbor 
+Peer: 1.1.1.1+179 AS 65100     Local: 3.3.3.3+60787 AS 65100
+  Group: iBGP                  Routing-Instance: master
+  Forwarding routing-instance: master  
+  Type: Internal    State: Established    Flags: <Sync>
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: None
+  Export: [ AS65100 ] 
+  Options: <LocalAddress Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 3.3.3.3 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 0
+  Receive eBGP Origin Validation community: Accept
+  Peer ID: 1.1.1.1         Local ID: 3.3.3.3           Active Holdtime: 90
+  Keepalive Interval: 30         Group index: 0    Peer index: 1    SNMP index: 0     
+  I/O Session Thread: bgpio-0 State: Enabled
+  BFD: disabled, down
+  NLRI for restart configured on peer: inet-unicast
+  NLRI advertised by peer: inet-unicast
+  NLRI for this session: inet-unicast
+  Peer supports Refresh capability (2)
+  Stale routes from peer are kept for: 300
+  Peer does not support Restarter functionality
+  NLRI of received end-of-rib markers: inet-unicast
+  NLRI of all end-of-rib markers sent: inet-unicast
+  Peer does not support Receiver functionality
+  Peer does not support LLGR Restarter or Receiver functionality
+  Peer supports 4 byte AS extension (peer-as 65100)
+  Peer does not support Addpath
+  NLRI that peer supports extended nexthop encoding for: inet-unicast inet-multicast inet-vpn-unicast
+  NLRI(s) enabled for color nexthop resolution: inet-unicast
+  Table inet.0 Bit: 20001
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              1
+    Received prefixes:            1
+    Accepted prefixes:            1
+    Suppressed due to damping:    0
+    Advertised prefixes:          1
+  Last traffic (seconds): Received 15   Sent 26   Checked 51211
+  Input messages:  Total 1710	Updates 2	Refreshes 0	Octets 32586
+  Output messages: Total 1888	Updates 1	Refreshes 0	Octets 35911
+  Output Queue[1]: 0            (inet.0, inet-unicast)
+Peer: 2.2.2.2+50470 AS 65100   Local: 3.3.3.3+179 AS 65100
+  Group: iBGP                  Routing-Instance: master
+  Forwarding routing-instance: master  
+  Type: Internal    State: Established    Flags: <Sync>
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: None
+  Export: [ AS65100 ] 
+  Options: <LocalAddress Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 3.3.3.3 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 0
+  Receive eBGP Origin Validation community: Accept
+  Peer ID: 2.2.2.2         Local ID: 3.3.3.3           Active Holdtime: 90
+  Keepalive Interval: 30         Group index: 0    Peer index: 0    SNMP index: 1     
+  I/O Session Thread: bgpio-0 State: Enabled
+  BFD: disabled, down
+  NLRI for restart configured on peer: inet-unicast
+  NLRI advertised by peer: inet-unicast
+  NLRI for this session: inet-unicast
+  Peer supports Refresh capability (2)
+  Stale routes from peer are kept for: 300
+  Peer does not support Restarter functionality
+  NLRI of received end-of-rib markers: inet-unicast
+  NLRI of all end-of-rib markers sent: inet-unicast
+  Peer does not support Receiver functionality
+  Peer does not support LLGR Restarter or Receiver functionality
+  Peer supports 4 byte AS extension (peer-as 65100)
+  Peer does not support Addpath
+  NLRI that peer supports extended nexthop encoding for: inet-unicast inet-multicast inet-vpn-unicast
+  NLRI(s) enabled for color nexthop resolution: inet-unicast
+  Table inet.0 Bit: 20001
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              0
+    Received prefixes:            1
+    Accepted prefixes:            1
+    Suppressed due to damping:    0
+    Advertised prefixes:          1
+  Last traffic (seconds): Received 16   Sent 8    Checked 51210
+  Input messages:  Total 1710	Updates 2	Refreshes 0	Octets 32585
+  Output messages: Total 1888	Updates 1	Refreshes 0	Octets 35911
+  Output Queue[1]: 0            (inet.0, inet-unicast)
+Peer: 192.168.34.2+33459 AS 65200 Local: 192.168.34.1+179 AS 65100
+  Group: eBGP                  Routing-Instance: master
+  Forwarding routing-instance: master  
+  Type: External    State: Established    Flags: <Sync>
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: None
+  Export: [ ADV_PREFIX_POLICY ] Import: [ RECV_PREFIX_POLICY ]
+  Options: <LocalAddress PeerAS Refresh>
+  Options: <GracefulShutdownRcv>
+  Local Address: 192.168.34.1 Holdtime: 90 Preference: 170
+  Graceful Shutdown Receiver local-preference: 0
+  Number of flaps: 0
+  Receive eBGP Origin Validation community: Reject
+  Peer ID: 4.4.4.4         Local ID: 3.3.3.3           Active Holdtime: 90
+  Keepalive Interval: 30         Group index: 1    Peer index: 0    SNMP index: 2     
+  I/O Session Thread: bgpio-0 State: Enabled
+  BFD: disabled, down
+  Local Interface: eth3                             
+  NLRI for restart configured on peer: inet-unicast
+  NLRI advertised by peer: inet-unicast
+  NLRI for this session: inet-unicast
+  Peer supports Refresh capability (2)
+  Stale routes from peer are kept for: 300
+  Peer does not support Restarter functionality
+  Restart flag received from the peer: Notification
+  NLRI that restart is negotiated for: inet-unicast
+  NLRI of received end-of-rib markers: inet-unicast
+  NLRI of all end-of-rib markers sent: inet-unicast
+  Peer does not support LLGR Restarter functionality
+  Peer supports 4 byte AS extension (peer-as 65200)
+  Peer does not support Addpath
+  Table inet.0 Bit: 20000
+    RIB State: BGP restart is complete
+    Send state: in sync
+    Active prefixes:              1
+    Received prefixes:            1
+    Accepted prefixes:            1
+    Suppressed due to damping:    0
+    Advertised prefixes:          1
+  Last traffic (seconds): Received 12   Sent 17   Checked 51239
+  Input messages:  Total 1897	Updates 2	Refreshes 0	Octets 36119
+  Output messages: Total 1889	Updates 1	Refreshes 0	Octets 35923
+  Output Queue[1]: 0            (inet.0, inet-unicast)
+
+root@RT-03> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 

@@ -1,0 +1,50 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# First properly terminate the running hostapd via CLI
+send "hostapd_cli -i br0 terminate\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 2
+# Also kill just in case
+send "killall -9 hostapd 2>/dev/null; echo killed\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Remove stale socket
+send "rm -f /var/run/hostapd/br0\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Write the updated config
+send "cat > /etc/hostapd/hostapd.conf << 'CONFEOF'\n# hostapd wired 802.1X authenticator\nctrl_interface=/var/run/hostapd\nctrl_interface_group=0\n\nlogger_syslog=-1\nlogger_stdout=-1\nlogger_syslog_level=2\nlogger_stdout_level=2\n\ndriver=wired\nieee8021x=1\nuse_pae_group_addr=1\n\ninterface=br0\n\nown_ip_addr=192.168.20.2\nnas_identifier=netcon-auth\n\nauth_server_addr=192.168.20.10\nauth_server_port=1812\nauth_server_shared_secret=netcon123\n\nacct_server_addr=192.168.20.10\nacct_server_port=1813\nacct_server_shared_secret=netcon123\n\n# MAC Authentication Bypass - use RADIUS for MAC auth\nmacaddr_acl=2\nCONFEOF\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Start hostapd with debug logging
+send "rm -f /tmp/hostapd-debug.log\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd -B -f /tmp/hostapd-debug.log -dd /etc/hostapd/hostapd.conf\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 5
+# Check if it started
+send "hostapd_cli -i br0 status 2>&1 | head -5\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Wait for stations to connect
+sleep 10
+send "hostapd_cli -i br0 all_sta 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+# Check debug log for RADIUS interactions
+send "grep -i 'radius\\|mac\\|reject\\|accept\\|0242' /tmp/hostapd-debug.log 2>/dev/null | tail -30\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

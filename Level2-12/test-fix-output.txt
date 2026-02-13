@@ -1,0 +1,143 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: 2ac3befb43265171456696b6a3371052a9a0a73003d2072dea13a414cbb316f6
+Trace ID: 3abf7939e12f9af2a7cbe7ea2d6b428e
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# radtest mab-0242ac1000c8 mab 192.168.20.10 0 netcon123 2>&1
+[?2004lSent Access-Request Id 62 from 0.0.0.0:33608 to 192.168.20.10:1812 length 86
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	NAS-IP-Address = 100.64.0.27
+	NAS-Port = 0
+	Message-Authenticator = 0x00
+	Cleartext-Password = "mab"
+Received Access-Accept Id 62 from 192.168.20.10:1812 to 192.168.20.2:33608 length 28
+	Reply-Message = "MAB OK"
+[?2004hroot@auth:/# radtest 0242ac1000c8 0242ac1000c8 192.168.20.10 0 netcon123 2>&1
+[?2004lSent Access-Request Id 57 from 0.0.0.0:54939 to 192.168.20.10:1812 length 82
+	User-Name = "0242ac1000c8"
+	User-Password = "0242ac1000c8"
+	NAS-IP-Address = 100.64.0.27
+	NAS-Port = 0
+	Message-Authenticator = 0x00
+	Cleartext-Password = "0242ac1000c8"
+Received Access-Reject Id 57 from 192.168.20.10:1812 to 192.168.20.2:54939 length 20
+(0) -: Expected Access-Accept got Access-Reject
+[?2004hroot@auth:/# which radtest
+[?2004l/usr/bin/radtest
+[?2004hroot@auth:/# which eapol_test
+[?2004l[?2004hroot@auth:/# cp /etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf.bak
+[?2004l[?2004hroot@auth:/# echo '' >> /etc/hostapd/hostapd.conf
+[?2004l[?2004hroot@auth:/# echo '# Enable RADIUS MAC checking' >> /etc/hostapd/hostapd.conf
+[?2004l[?2004hroot@auth:/# echo 'macaddr_acl=2' >> /etc/hostapd/hostapd.conf
+[?2004l[?2004hroot@auth:/# cat /etc/hostapd/hostapd.conf
+[?2004l# hostapd wired 802.1X authenticator
+ctrl_interface=/var/run/hostapd
+ctrl_interface_group=0
+
+logger_syslog=-1
+logger_stdout=-1
+logger_syslog_level=2
+logger_stdout_level=2
+
+driver=wired
+ieee8021x=1
+use_pae_group_addr=1
+
+# hostapd listens on bridge br0 (created at runtime)
+interface=br0
+
+# RADIUS client
+own_ip_addr=192.168.20.2
+nas_identifier=netcon-auth
+
+auth_server_addr=192.168.20.10
+auth_server_port=1812
+auth_server_shared_secret=netcon123
+
+acct_server_addr=192.168.20.10
+acct_server_port=1813
+acct_server_shared_secret=netcon123
+
+# MAC Authentication Bypass - use RADIUS for MAC auth
+macaddr_acl=2
+[?2004hroot@auth:/# hostapd_cli -i br0 terminate 2>&1
+[?2004lUnknown command 'terminate'
+[?2004hroot@auth:/# hostapd -B -dd /etc/hostapd/hostapd.conf 2>&1 | tail -30
+[?2004lrandom: getrandom() support available
+Configuration file: /etc/hostapd/hostapd.conf
+ctrl_interface_group=0
+Opening raw packet socket for ifindex 9
+BSS count 1, BSSID mask 00:00:00:00:00:00 (0 bits)
+Using existing control interface directory.
+ctrl_iface bind(PF_UNIX) failed: Address already in use
+ctrl_iface exists and seems to be in use - cannot override it
+Delete '/var/run/hostapd/br0' manually if it is not used anymore
+Failed to setup control interface for br0
+br0: Unable to setup interface.
+hostapd_interface_deinit_free(0x5d64837855e0)
+hostapd_interface_deinit_free: num_bss=1 conf->num_bss=1
+hostapd_interface_deinit(0x5d64837855e0)
+br0: interface state UNINITIALIZED->DISABLED
+hostapd_bss_deinit: deinit bss br0
+br0: Flushing old station entries
+br0: Deauthenticate all stations
+br0: AP-DISABLED 
+hostapd_cleanup(hapd=0x5d6483786d90 (br0))
+br0: CTRL-EVENT-TERMINATING 
+hostapd_free_hapd_data: Interface br0 wasn't started
+hostapd_interface_deinit_free: driver=0x5d64518542e0 drv_priv=0x5d6483787d40 -> hapd_deinit
+hostapd_interface_free(0x5d64837855e0)
+hostapd_interface_free: free hapd 0x5d6483786d90
+hostapd_cleanup_iface(0x5d64837855e0)
+hostapd_cleanup_iface_partial(0x5d64837855e0)
+hostapd_cleanup_iface: free iface=0x5d64837855e0
+[?2004hroot@auth:/# hostapd_cli -i br0 status 2>&1
+[?2004lstate=ENABLED
+phy=
+freq=0
+num_sta_non_erp=0
+num_sta_no_short_slot_time=0
+num_sta_no_short_preamble=0
+olbc=0
+num_sta_ht_no_gf=0
+num_sta_no_ht=0
+num_sta_ht_20_mhz=0
+num_sta_ht40_intolerant=0
+olbc_ht=0
+ht_op_mode=0x0
+cac_time_seconds=0
+cac_time_left_seconds=N/A
+channel=0
+edmg_enable=0
+edmg_channel=0
+secondary_channel=0
+ieee80211n=0
+ieee80211ac=0
+ieee80211ax=0
+beacon_int=100
+dtim_period=2
+bss[0]=br0
+bssid[0]=aa:c1:ab:70:9e:cf
+ssid[0]=
+num_sta[0]=1
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

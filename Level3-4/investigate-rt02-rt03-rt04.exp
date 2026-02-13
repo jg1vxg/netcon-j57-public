@@ -1,0 +1,127 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-4/investigate-rt02-rt03-rt04.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "3\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# RT-02 - check what platform it is
+send "show version\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show running-config\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show ip bgp summary\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show ip route\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# RT-03
+send "4\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show version\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show running-config\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show ip bgp summary\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# RT-04
+send "5\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show version\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show running-config\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "show ip bgp summary\r"
+expect {
+    ">" {}
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

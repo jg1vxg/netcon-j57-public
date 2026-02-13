@@ -1,0 +1,54 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+set host "203.0.113.1"
+set port "2222"
+set user "nc_snd-001-s2qk5"
+set pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+
+# Configure RT03
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "(config)#"
+send "ip dhcp relay information option\r"
+expect "(config)#"
+send "ip dhcp relay always-on\r"
+expect "(config)#"
+send "interface Ethernet1\r"
+expect "(config-if-Et1)#"
+send "ip helper-address 192.168.2.68\r"
+expect "(config-if-Et1)#"
+send "ip dhcp relay information option circuit-id okonorniyaki\r"
+expect "(config-if-Et1)#"
+send "end\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "write memory\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Test: Run udhcpc on SV03
+send "6\r"
+expect "#"
+send "udhcpc -i eth1\r"
+expect "#"
+send "ip addr show eth1\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

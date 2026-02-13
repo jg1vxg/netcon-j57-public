@@ -1,0 +1,74 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-zl7zl@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# RT-01
+send "1\r"
+expect "#"
+sleep 1
+
+send "show network-instance default protocols bgp neighbor\r"
+expect "#"
+sleep 1
+
+send "info from running /network-instance default protocols bgp\r"
+expect "#"
+sleep 1
+
+send "info from running /interface ethernet-1/1\r"
+expect "#"
+sleep 1
+
+send "info from running /network-instance default\r"
+expect "#"
+sleep 1
+
+send "info from running /routing-policy\r"
+expect "#"
+sleep 1
+
+send "show interface ethernet-1/1\r"
+expect "#"
+sleep 1
+
+send "quit\r"
+expect "Your select:"
+
+# RT-02
+send "2\r"
+expect "#"
+sleep 1
+
+send "show network-instance default protocols bgp neighbor\r"
+expect "#"
+sleep 1
+
+send "info from running /network-instance default protocols bgp\r"
+expect "#"
+sleep 1
+
+send "info from running /interface ethernet-1/1\r"
+expect "#"
+sleep 1
+
+send "info from running /network-instance default\r"
+expect "#"
+sleep 1
+
+send "info from running /routing-policy\r"
+expect "#"
+sleep 1
+
+send "show interface ethernet-1/1\r"
+expect "#"
+sleep 1
+
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,38 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: defbcd7c52b0f6bd428334b299846f0f90e65e170fec0c2b3c95271050e7fae9
+Trace ID: 95ee063eb2528b6afcaa4a575963c2a1
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show ip ospf traffic Ethernet1
+% Invalid input
+RT-01#show ip ospf traffic Ethernet2
+% Invalid input
+RT-01#bash ip netns exec ns-default ip -4 addr show
+Cannot open network namespace "ns-default": No such file or directory
+% 'ip netns exec ns-default ip -4 addr show' returned error code: 255
+RT-01#bash ip netns exec ns-default ip -4 route show
+Cannot open network namespace "ns-default": No such file or directory
+% 'ip netns exec ns-default ip -4 route show' returned error code: 255
+RT-01#bash ip netns exec ns-default iptables -L
+Cannot open network namespace "ns-default": No such file or directory
+% 'ip netns exec ns-default iptables -L' returned error code: 255
+RT-01#show ip ospf segment-routing
+! OSPF (Instance Id: 1) Segment Routing has been administratively shutdown
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

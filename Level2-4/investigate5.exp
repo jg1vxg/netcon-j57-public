@@ -1,0 +1,57 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 0
+set output_file [open "/home/hoge/netcon-j57-9rn5/Level2-4/full-output.txt" w]
+
+proc capture_and_send {cmd wait_time} {
+    global output_file
+    send -- "$cmd\r"
+    sleep $wait_time
+    expect -re {(.+)}
+    set data $expect_out(buffer)
+    puts $output_file $data
+    flush $output_file
+}
+
+spawn ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=10 -p 2222 nc_inu-002-7dkh5@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+puts $output_file "======= RT-01 ======="
+send "1\r"
+sleep 10
+expect -re {(.+)}
+puts $output_file $expect_out(buffer)
+
+capture_and_send "environment cli-engine type basic" 3
+capture_and_send "show network-instance default protocols bgp neighbor" 5
+capture_and_send "info from running /network-instance default protocols bgp" 5
+capture_and_send "info from running /interface ethernet-1/1" 5
+capture_and_send "info from running /network-instance default" 5
+capture_and_send "info from running /routing-policy" 5
+capture_and_send "show interface ethernet-1/1" 5
+
+send "quit\r"
+expect "Your select:"
+
+puts $output_file "\n======= RT-02 ======="
+send "2\r"
+sleep 10
+expect -re {(.+)}
+puts $output_file $expect_out(buffer)
+
+capture_and_send "environment cli-engine type basic" 3
+capture_and_send "show network-instance default protocols bgp neighbor" 5
+capture_and_send "info from running /network-instance default protocols bgp" 5
+capture_and_send "info from running /interface ethernet-1/1" 5
+capture_and_send "info from running /network-instance default" 5
+capture_and_send "info from running /routing-policy" 5
+capture_and_send "show interface ethernet-1/1" 5
+
+send "quit\r"
+expect "Your select:"
+send "0\r"
+
+close $output_file
+expect eof

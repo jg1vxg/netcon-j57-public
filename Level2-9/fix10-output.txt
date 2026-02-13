@@ -1,0 +1,221 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: ae360b3ba1890e79e41c7c4ae713b8eecc5df1d91e793472cad66b327746c12f
+Trace ID: f8ffeb76df2569c4d116534c416cb82a
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#servicein
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#no profile unit MAINT_UNIT
+RT-02(config-maintenance)#unit System
+RT-02(config-builtin-unit-System)#no profile unit MAINT_UNIT
+RT-02(config-builtin-unit-System)#quiesce
+RT-02(config-builtin-unit-System)#exit
+RT-02(config-maintenance)#exit
+RT-02(config)#end
+RT-02#
+===== RT-02 SHOW RUNNING-CONFIG =====
+show running-config
+! Command: show running-config
+! device: RT-02 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$PeXs0.qyWKvMDKSr$8BVdUv24FixbRKuJHoAGqhDeh8bjoe9beF5EWwzzAFtL1alUj9OjZ.ASw.7E0nrSQkhirtAF8LbY76RCwKWqR1
+!
+management api http-commands
+   no shutdown
+!
+alias servicein
+   10 configure terminal
+   20 maintenance
+   30 no unit System
+   40 end
+!
+alias serviceout
+   10 configure terminal
+   20 maintenance
+   30 unit System
+   40 quiesce
+   50 end
+!
+switchport default mode routed
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-02
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+group bgp AllBgpNeighborVrf-default
+   maintenance profile bgp MAINT_BGP
+   exit
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.0.0.2/32
+!
+interface Management0
+   ip address 100.64.0.31/10
+!
+ip routing ipv6 interfaces 
+!
+ip prefix-list ALL_ROUTE
+   seq 10 permit 10.0.0.0/10 le 32
+!
+ipv6 unicast-routing
+!
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   unit System
+      quiesce
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+route-map MAINT_OUT permit 10
+   set metric 4294967295
+!
+route-map PERMIT_ALL permit 10
+   match ip address prefix-list ALL_ROUTE
+!
+router bgp 65002
+   router-id 10.0.0.2
+   bgp default ipv4-unicast transport ipv6
+   timers bgp 3 9
+   bgp always-compare-med
+   maximum-paths 64
+   neighbor NETCON peer group
+   neighbor interface Et1 peer-group NETCON remote-as 65001
+   neighbor interface Et2 peer-group NETCON remote-as 65004
+   !
+   address-family ipv4
+      neighbor NETCON activate
+      neighbor NETCON route-map PERMIT_ALL in
+      neighbor NETCON route-map PERMIT_ALL out
+      neighbor NETCON next-hop address-family ipv6 originate
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-02#
+===== TESTING SERVICEOUT =====
+serviceout
+RT-02#
+===== RT-02 SHOW MAINTENANCE =====
+show maintenance
+Flags:
+o - On-boot maintenance
+v - Violating traffic threshold
+
+                                      Time since    Aggregate Rate (Mbps)      
+Unit Name        Status               last change           In        Out Flags
+---------------- ------------------ --------------- ---------- ---------- -----
+System           Entering             0:00:06 ago         0.00       0.00      
+                 Maintenance                                                   
+
+RT-02#
+===== RT-02 SHOW MAINTENANCE UNIT System =====
+show maintenance unit System
+Unit Name: System
+   Origin: Built-in
+   Status: Entering Maintenance
+   Unit Profile: Default
+   Time Since Last State Change: 0:00:06 ago
+   Bgp Groups: 
+     AllBgpNeighborVrf-default
+   Interface Groups: 
+     AllEthernetInterface
+   History: 
+    2026-02-11 00:27:19  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:06 ago
+    2026-02-11 00:25:15  old state: 'maintenanceModeExit' to new state: 'active' 0:02:11 ago
+    2026-02-11 00:25:15  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:02:11 ago
+    2026-02-11 00:24:40  old state: 'active' to new state: 'maintenanceModeEnter' 0:02:45 ago
+    2026-02-11 00:23:52  old state: 'maintenanceModeExit' to new state: 'active' 0:03:33 ago
+    2026-02-11 00:23:52  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:03:33 ago
+    2026-02-11 00:23:48  old state: 'active' to new state: 'maintenanceModeEnter' 0:03:38 ago
+    2026-02-11 00:23:44  old state: 'maintenanceModeExit' to new state: 'active' 0:03:42 ago
+    2026-02-11 00:23:44  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:03:42 ago
+    2026-02-11 00:23:01  old state: 'active' to new state: 'maintenanceModeEnter' 0:04:25 ago
+    2026-02-11 00:22:57  old state: 'maintenanceModeExit' to new state: 'active' 0:04:28 ago
+    2026-02-11 00:22:57  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:04:28 ago
+
+RT-02#
+===== RT-02 BGP DETAIL =====
+show ip bgp detail
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65002
+BGP routing table entry for 10.1.0.0/24
+ Paths: 2 available
+  65001
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 4294967295, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:26:23 ago, valid, external, best
+      Rx SAFI: Unicast
+  65004 65003 65001
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 4294967295, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 00:00:07 ago, valid, external
+      Rx SAFI: Unicast
+BGP routing table entry for 10.2.0.0/24
+ Paths: 2 available
+  65004
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 4294967295, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:26:23 ago, valid, external, best
+      Rx SAFI: Unicast
+  65001 65003 65004
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 4294967295, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 00:00:07 ago, valid, external
+      Rx SAFI: Unicast
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

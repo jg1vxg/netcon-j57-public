@@ -1,0 +1,156 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: 925ff721c7ce6756fa005acce5403399950d17fa0e031366c385e46b9d5a2efc
+Trace ID: f096d524457f21cdc51f2a1da0d1e69e
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show ip ospf neighbor
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+RT-01#configure terminal
+RT-01(config)#interface Ethernet1
+RT-01(config-if-Et1)#no ip ospf area 0.0.0.0
+RT-01(config-if-Et1)#interface Ethernet2
+RT-01(config-if-Et2)#no ip ospf area 0.0.0.0
+RT-01(config-if-Et2)#interface Loopback0
+RT-01(config-if-Lo0)#no ip ospf area 0.0.0.0
+RT-01(config-if-Lo0)#no router ospf 1
+RT-01(config)#end
+RT-01#show running-config section ospf
+interface Ethernet1
+   ospfv3 ipv4 area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+interface Ethernet2
+   ospfv3 ipv4 area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+interface Loopback0
+   ospfv3 ipv4 area 0.0.0.0
+router ospfv3
+   router-id 1.1.1.1
+   !
+   address-family ipv4
+   !
+   address-family ipv6
+RT-01#show running-config section interface Ethernet
+interface Ethernet1
+   no switchport
+   ip address 10.1.2.1/24
+   ipv6 address 2001:db8:cafe:1:1000::1/80
+   ospfv3 ipv4 area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+interface Ethernet2
+   no switchport
+   ip address 10.1.3.1/24
+   ipv6 address 2001:db8:cafe:1:1:1:1000:1/112
+   ospfv3 ipv4 area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+RT-01#show ip ospf neighbor
+RT-01#show ipv6 ospf neighbor
+Routing Process "ospf 0":
+Neighbor 3.3.3.3 VRF default priority is 1, state is Full
+  In area 0.0.0.0 interface Ethernet2
+  Adjacency was established 10:02:31 ago
+  Current state was established 10:02:31 ago
+  DR is 3.3.3.3 BDR is 1.1.1.1
+  Options is E R V6
+  Dead timer is due in 31 seconds
+  Graceful-restart-helper mode is Inactive
+  Graceful-restart attempts: 0
+Neighbor 2.2.2.2 VRF default priority is 1, state is Full
+  In area 0.0.0.0 interface Ethernet1
+  Adjacency was established 10:02:26 ago
+  Current state was established 10:02:26 ago
+  DR is 2.2.2.2 BDR is 1.1.1.1
+  Options is E R V6
+  Dead timer is due in 31 seconds
+  Graceful-restart-helper mode is Inactive
+  Graceful-restart attempts: 0
+RT-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        1.1.1.1/32
+           directly connected, Loopback0
+ C        10.1.2.0/24
+           directly connected, Ethernet1
+ C        10.1.3.0/24
+           directly connected, Ethernet2
+ C        100.64.0.0/10
+           directly connected, Management0
+ O3       192.168.1.0/24 [110/20]
+           via 10.1.2.2, Ethernet1
+ O3       192.168.2.0/24 [110/20]
+           via 10.1.3.2, Ethernet2
+
+RT-01#show ip ospf neighbor
+RT-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        1.1.1.1/32
+           directly connected, Loopback0
+ C        10.1.2.0/24
+           directly connected, Ethernet1
+ C        10.1.3.0/24
+           directly connected, Ethernet2
+ C        100.64.0.0/10
+           directly connected, Management0
+ O3       192.168.1.0/24 [110/20]
+           via 10.1.2.2, Ethernet1
+ O3       192.168.2.0/24 [110/20]
+           via 10.1.3.2, Ethernet2
+
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

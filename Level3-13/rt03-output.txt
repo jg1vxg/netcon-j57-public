@@ -1,0 +1,428 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-010-dpt42@203.0.113.1
+Session ID: 452fee7aaf6a1036756df7ccafc7ab24b6e92f50fb4912abea3601fa4da106f7
+Trace ID: f53785a3917a8705648a723305a1d662
+nc_kaz-010-dpt42@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 3
+
+
+
+RT-03#enable
+RT-03#
+RT-03#terminal length 0
+RT-03#show version
+Cisco IOS XE Software, Version 17.15.03a
+Cisco IOS Software [IOSXE], Virtual XE Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 17.15.3a, RELEASE SOFTWARE (fc4)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2025 by Cisco Systems, Inc.
+Compiled Fri 02-May-25 10:52 by mcpre
+
+
+Cisco IOS-XE software, Copyright (c) 2005-2025 by cisco Systems, Inc.
+All rights reserved.  Certain components of Cisco IOS-XE software are
+licensed under the GNU General Public License ("GPL") Version 2.0.  The
+software code licensed under GPL Version 2.0 is free software that comes
+with ABSOLUTELY NO WARRANTY.  You can redistribute and/or modify such
+GPL code under the terms of GPL Version 2.0.  For more details, see the
+documentation or "License Notice" file accompanying the IOS-XE software,
+or the applicable URL provided on the flyer accompanying the IOS-XE
+software.
+
+
+ROM: IOS-XE ROMMON
+
+RT-03 uptime is 19 hours, 36 minutes
+Uptime for this control processor is 19 hours, 39 minutes
+System returned to ROM by reload
+System image file is "bootflash:packages.conf"
+Last reload reason: Reload Command
+
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+License Level: network-premier
+License Type: Perpetual
+Next reload license Level: network-premier
+
+Addon License Level: dna-premier
+Addon License Type: Subscription
+Next reload addon license Level: dna-premier
+
+The current throughput level is 20000 kbps 
+
+
+Smart Licensing Status: Smart Licensing Using Policy
+
+cisco C8000V (VXE) processor (revision VXE) with 1657555K/3075K bytes of memory.
+Processor board ID 98JGUS7KECR
+Router operating mode: Autonomous
+4 Gigabit Ethernet interfaces
+32768K bytes of non-volatile configuration memory.
+3960388K bytes of physical memory.
+11526144K bytes of virtual hard disk at bootflash:.
+
+Configuration register is 0x2102
+
+RT-03#show running-config
+Building configuration...
+
+Current configuration : 6983 bytes
+!
+! Last configuration change at 09:55:10 UTC Tue Feb 10 2026
+!
+version 17.15
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+platform sslvpn use-pd
+platform console serial
+!
+hostname RT-03
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition clab-mgmt
+ description Containerlab management VRF (DO NOT DELETE)
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name example.com
+!
+!
+!
+login on-success log
+!
+!
+subscriber templating
+ipv6 unicast-routing
+!
+! 
+! 
+! 
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-200029672
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-200029672
+ revocation-check none
+ rsakeypair TP-self-signed-200029672
+ hash sha512
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-200029672
+ certificate self-signed 01
+  3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  30312E30 2C060355 04030C25 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303030 32393637 32301E17 0D323630 32313030 39353533 
+  375A170D 33363032 31303039 35353337 5A303031 2E302C06 03550403 0C25494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3230 30303239 
+  36373230 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 
+  82010100 9FF48F34 3CFAB5EE BD123A67 F9326566 755D7E35 389BDFDC 1BCFA7F8 
+  63F07E46 B3BCF220 16EC02C7 C97FDBC6 36C5699C 425A7017 85494349 FE8FF8D0 
+  F650A6E5 EC4F8406 D82AF658 E0AAF750 5249B210 26256EBE E90FFB84 A0F0D54B 
+  92F224C2 171D6785 9B55BFE3 7609EA7F B2A8B57F 4C64CA73 3CA882F3 B491ECE6 
+  5E05402C 6E8A9D78 2017015D 6C3627A2 313C2FC2 2D0B8ECB 91776F33 99AFC8FE 
+  221D27B9 2028FCED 8D5BB1CE 62CCD0E3 E666B507 29E7BE6F DCA6F0A9 BAA2A1B3 
+  E3CA533F AE83AFEB 3F9B9E6A 9454912D BB8EDA24 89FFD73B BEEC856C D315CC98 
+  BC141C9A 70ABE41A 69B3CE60 F197B4E1 EC81E5D8 25BD1E93 410F2672 90FCBAA7 
+  F4E79F95 02030100 01A35330 51301D06 03551D0E 04160414 EF53FB28 C19B0DDC 
+  54386A11 D45070FC 5C77D4CD 301F0603 551D2304 18301680 14EF53FB 28C19B0D 
+  DC54386A 11D45070 FC5C77D4 CD300F06 03551D13 0101FF04 05300301 01FF300D 
+  06092A86 4886F70D 01010D05 00038201 01003F91 5CDF4861 E6BB0FA7 D3D72E64 
+  8A47665E 7EA2884C B12FB633 704D48D2 A3CFC195 891CFB33 F11F9E3F A3FB3972 
+  E5A5CCC0 89531CB8 B0B42539 4AA476B1 AFABDDA7 3F49EB73 88B9357C 621CBE18 
+  86D4E3BC C4BCB6C6 91944436 14E95883 3881546E 663A0A8A 5ED242D8 08CFA542 
+  815F7BE1 0C128C79 CF4BC3BC 136B3BF2 49C09312 26383586 27BC62FB 5DF1AD08 
+  1483585F 1FC84D73 122B0394 5F1FE79B 522E4A33 40FC8A7F 55A8AB41 7D84F35C 
+  1EA9A262 20BF5A1F FD291F3D 627BB0EA 691E6F06 978AB490 1CD35BE1 3AC8A483 
+  F5576DE8 522C7A65 8A8D5542 5597C627 90C4E2EB B774F543 498D3F1B 8E610994 
+  CDB8EB99 69AC2DCE D574089B F654D272 E52F
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid C8000V sn 98JGUS7KECR
+license boot level network-premier addon dna-premier
+memory free low-watermark processor 165741
+diagnostic bootup level minimal
+!
+!
+spanning-tree extend system-id
+!
+!
+username admin privilege 15 password 0 admin
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+ ipv6 address 2000:57:33::3/128
+!
+interface Tunnel0
+ ip address 13.13.13.3 255.255.255.0
+ tunnel source 2000:57:33::3
+ tunnel mode ipv6
+ tunnel destination 2000:57:11::1
+ tunnel path-mtu-discovery
+!
+interface GigabitEthernet1
+ description Containerlab management interface
+ vrf forwarding clab-mgmt
+ ip address 10.0.0.15 255.255.255.0
+ negotiation auto
+ ipv6 address 2001:DB8::2/64
+!
+interface GigabitEthernet2
+ ip address 10.0.13.3 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet3
+ ip address 10.0.23.3 255.255.255.0
+ negotiation auto
+ ipv6 address 2000:57:23::3/64
+!
+interface GigabitEthernet4
+ ip address 10.0.34.3 255.255.255.0
+ negotiation auto
+!
+router bgp 65003
+ bgp router-id 3.3.3.3
+ bgp log-neighbor-changes
+ neighbor 10.0.23.2 remote-as 65002
+ neighbor 10.0.34.4 remote-as 65004
+!
+ip forward-protocol nd
+!
+no ip http server
+ip http secure-server
+ip route 192.168.10.0 255.255.255.0 Tunnel0
+ip route vrf clab-mgmt 0.0.0.0 0.0.0.0 10.0.0.2
+ip ssh maxstartups 128
+ip ssh bulk-mode 131072
+ip ssh server algorithm mac hmac-sha2-512
+!
+ipv6 route vrf clab-mgmt ::/0 2001:DB8::1
+!
+!
+!
+control-plane
+!
+!
+mgcp behavior rsip-range tgcp-only
+mgcp behavior comedia-role none
+mgcp behavior comedia-check-media-src disable
+mgcp behavior comedia-sdp-force disable
+!
+mgcp profile default
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+ stopbits 1
+line aux 0
+line vty 0
+ logging synchronous
+ login local
+ transport input all
+line vty 1
+ logging synchronous
+ login local
+ length 0
+ transport input all
+line vty 2 4
+ logging synchronous
+ login local
+ transport input all
+!
+!
+netconf detailed-error
+netconf max-sessions 16
+!
+!
+!
+!
+!
+netconf-yang
+restconf
+end
+
+RT-03#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       10.0.13.3       YES TFTP   up                    up      
+GigabitEthernet3       10.0.23.3       YES TFTP   up                    up      
+GigabitEthernet4       10.0.34.3       YES TFTP   up                    up      
+Loopback0              3.3.3.3         YES TFTP   up                    up      
+Tunnel0                13.13.13.3      YES TFTP   up                    down    
+RT-03#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      3.0.0.0/32 is subnetted, 1 subnets
+C        3.3.3.3 is directly connected, Loopback0
+      10.0.0.0/8 is variably subnetted, 6 subnets, 2 masks
+C        10.0.13.0/24 is directly connected, GigabitEthernet2
+L        10.0.13.3/32 is directly connected, GigabitEthernet2
+C        10.0.23.0/24 is directly connected, GigabitEthernet3
+L        10.0.23.3/32 is directly connected, GigabitEthernet3
+C        10.0.34.0/24 is directly connected, GigabitEthernet4
+L        10.0.34.3/32 is directly connected, GigabitEthernet4
+B     192.168.20.0/24 [20/0] via 10.0.34.4, 19:34:29
+RT-03#show ip bgp summary
+BGP router identifier 3.3.3.3, local AS number 65003
+BGP table version is 2, main routing table version 2
+1 network entries using 248 bytes of memory
+1 path entries using 136 bytes of memory
+1/1 BGP path/bestpath attribute entries using 296 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 704 total bytes of memory
+BGP activity 1/0 prefixes, 1/0 paths, scan interval 60 secs
+1 networks peaked at 09:56:17 Feb 10 2026 UTC (19:34:45.500 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.23.2       4        65002    1298    1296        2    0    0 19:35:29        0
+10.0.34.4       4        65004    1294    1296        2    0    0 19:35:36        1
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,46 @@
+#!/usr/bin/expect -f
+set timeout 15
+set host "203.0.113.1"
+set port "2222"
+set user "nc_enk-004-vdst4"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-5/check-spine01.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+send "7\r"
+expect ">"
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Clear BGP sessions
+send "clear ip bgp *\r"
+expect "#"
+sleep 3
+
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "show ip route\r"
+expect "#"
+sleep 1
+send "show running-config section router bgp\r"
+expect "#"
+sleep 1
+
+send "logout\r"
+expect "Your select:"
+sleep 1
+send "0\r"
+expect eof

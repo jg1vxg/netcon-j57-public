@@ -1,0 +1,117 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-011-6r6vz"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-10/check3.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-01 ============
+send "1\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check SRv6 policy/encapsulation
+send "show segment-routing srv6 sid\r"
+expect "#"
+sleep 1
+
+# Check CEF for VRF - more detail
+send "show cef vrf NETCON 200.200.200.0/24\r"
+expect "#"
+sleep 1
+
+# Check the BGP VPNv4 route with SRv6 info
+send "show bgp vpnv4 unicast rd 65100:57 200.200.200.0/24 detail\r"
+expect "#"
+sleep 2
+
+# Check if SRv6 encapsulation is happening correctly
+send "show cef vrf NETCON ipv4 200.200.200.0/24 hardware egress detail location 0/RP0/CPU0\r"
+expect "#"
+sleep 2
+
+# Try traceroute from RT-01 VRF
+send "traceroute vrf NETCON 200.200.200.1 source 100.100.100.254\r"
+expect {
+    "#" {}
+    timeout {}
+}
+sleep 10
+
+send "\r"
+expect "#"
+sleep 1
+
+# Check if SRv6 locator in BGP is operational
+send "show bgp vpnv4 unicast\r"
+expect "#"
+sleep 1
+
+# Try ping vrf
+send "ping vrf NETCON 200.200.200.1 source 100.100.100.254\r"
+expect {
+    "!!" {}
+    ".." {}
+    "#" {}
+    timeout {}
+}
+sleep 8
+
+send "\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-03 check ============
+send "3\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check CEF for VRF
+send "show cef vrf NETCON 100.100.100.0/24\r"
+expect "#"
+sleep 1
+
+send "show cef vrf NETCON 100.100.100.0/24 detail\r"
+expect "#"
+sleep 2
+
+# Try ping vrf from RT-03
+send "ping vrf NETCON 100.100.100.1 source 200.200.200.254\r"
+expect {
+    "!!" {}
+    ".." {}
+    "#" {}
+    timeout {}
+}
+sleep 8
+
+send "\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

@@ -1,0 +1,70 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-001-624ln@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+# Wait for menu
+expect "Your select:"
+
+# === Node 2: unbound ===
+send "2\r"
+expect "#"
+sleep 1
+
+# Fix faketime - use empty string or +0d format
+send "echo 'FAKETIME=\"+0d\"' > /etc/default/faketime\r"
+expect "#"
+sleep 1
+
+# Source the new faketime
+send "source /etc/default/faketime\r"
+expect "#"
+sleep 1
+
+# Verify
+send "cat /etc/default/faketime\r"
+expect "#"
+sleep 1
+
+send "date\r"
+expect "#"
+sleep 1
+
+# Kill unbound to trigger restart
+send "pkill -9 unbound\r"
+expect "#"
+sleep 3
+
+# Check if unbound restarted
+send "ps aux | grep unbound\r"
+expect "#"
+sleep 1
+
+# Check date again
+send "date\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Now test from client ===
+send "1\r"
+expect "#"
+sleep 2
+
+send "dig @10.0.0.10 broken.test\r"
+expect "#"
+sleep 1
+
+send "dig @10.0.0.10 good.test\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

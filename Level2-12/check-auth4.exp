@@ -1,0 +1,35 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "ls /var/run/hostapd/ 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd_cli -i br0 status 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd_cli -i br0 all_sta 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "brctl show 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "cat /proc/*/cmdline 2>/dev/null | tr '\\0' ' ' | grep -i hostapd\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "grep -r 'mab\\|MAB\\|mac_auth' /etc/ 2>/dev/null\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "hostapd_cli -i br0 get_config 2>&1\r"
+expect { ">" {} "#" {} "$" {} }
+sleep 1
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

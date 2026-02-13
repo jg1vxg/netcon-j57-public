@@ -1,0 +1,43 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# RT-L-01: add explicit RD in BGP VRF and try to trigger Type-5 export
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "router bgp 65201\r"
+expect "#"
+send "vrf l3vni-3000\r"
+expect "#"
+send "rd 10.1.254.21:3000\r"
+expect "#"
+send "end\r"
+expect "#"
+sleep 2
+
+# Check if Type-5 routes are now generated
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+send "show ip bgp vrf l3vni-3000\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

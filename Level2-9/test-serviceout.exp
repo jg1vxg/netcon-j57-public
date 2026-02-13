@@ -1,0 +1,103 @@
+#!/usr/bin/expect -f
+set timeout 20
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-002-gz7v4"
+set ssh_pass "P@ssw0rd"
+
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+# First run serviceout on RT-02
+send "2\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+puts "\n===== RT-02 RUNNING SERVICEOUT ====="
+send "serviceout\r"
+sleep 3
+expect "#"
+
+puts "\n===== RT-02 SHOW MAINTENANCE ====="
+send "show maintenance\r"
+expect "#"
+
+puts "\n===== RT-02 SHOW MAINTENANCE UNIT System ====="
+send "show maintenance unit System\r"
+expect "#"
+
+puts "\n===== RT-02 BGP AFTER SERVICEOUT ====="
+send "show ip bgp\r"
+expect "#"
+
+puts "\n===== RT-02 SHOW IP BGP NEIGHBORS Et1 ADV ====="
+send "show ip bgp neighbors Et1 advertised-routes\r"
+expect "#"
+
+puts "\n===== RT-02 SHOW IP BGP NEIGHBORS Et2 ADV ====="
+send "show ip bgp neighbors Et2 advertised-routes\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Check RT-04
+send "4\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+puts "\n===== RT-04 BGP AFTER SERVICEOUT ====="
+send "show ip bgp\r"
+expect "#"
+
+puts "\n===== RT-04 BGP DETAIL 10.1.0.0 ====="
+send "show ip bgp 10.1.0.0/24\r"
+expect "#"
+
+puts "\n===== RT-04 IP ROUTE AFTER SERVICEOUT ====="
+send "show ip route\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Back to RT-02 to run servicein
+send "2\r"
+sleep 1
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+puts "\n===== RT-02 RUNNING SERVICEIN ====="
+send "servicein\r"
+sleep 3
+expect "#"
+
+puts "\n===== RT-02 SHOW MAINTENANCE AFTER SERVICEIN ====="
+send "show maintenance\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

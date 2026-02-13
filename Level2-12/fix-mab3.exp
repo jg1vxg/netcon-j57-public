@@ -1,0 +1,79 @@
+#!/usr/bin/expect -f
+set timeout 60
+
+# SSH into gateway
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_shi-001-jk6tn@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Connect to AUTH node (node 1)
+send "1\r"
+expect "#"
+sleep 1
+
+# Kill all existing mabd.py processes
+send "kill \$(cat /var/run/mabd.pid 2>/dev/null) 2>/dev/null; true\r"
+expect "#"
+send "kill -9 \$(pgrep -f mabd.py) 2>/dev/null; true\r"
+expect "#"
+# Alternative: use killall or find PID manually
+send "for p in \$(ls /proc/ | grep -E '^\\d+\$'); do if grep -q mabd /proc/\$p/cmdline 2>/dev/null; then kill -9 \$p 2>/dev/null; fi; done\r"
+expect "#"
+sleep 1
+
+# Start the fixed mabd.py fresh
+send "nohup python3 /usr/local/bin/mabd.py > /tmp/mabd.log 2>&1 &\r"
+expect "#"
+sleep 1
+send "\r"
+expect "#"
+
+# Wait longer for MAB to authenticate the IoT device
+puts "\n--- Waiting 30s for MAB authentication ---"
+sleep 30
+
+# Check MAB log output
+send "cat /tmp/mabd.log\r"
+expect "#"
+
+# Check if auth bridge status shows IoT
+send "brctl show 2>/dev/null || ip link show\r"
+expect "#"
+
+# Exit auth node
+send "exit\r"
+expect "Your select:"
+
+# Test from IoT node (node 3)
+send "3\r"
+expect "#"
+sleep 1
+
+send "ping -c 5 8.8.8.8\r"
+expect {
+    "packet loss" {}
+    timeout { puts "PING TIMEOUT" }
+}
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+# Also test PC
+send "4\r"
+expect "#"
+sleep 1
+
+send "ping -c 3 8.8.8.8\r"
+expect {
+    "packet loss" {}
+    timeout { puts "PING TIMEOUT" }
+}
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

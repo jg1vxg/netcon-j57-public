@@ -1,0 +1,214 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+log_file -a /home/hoge/netcon-j57-9rn5/Level3-9/investigate-output.log
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+expect {
+    "password:" { send "P@ssw0rd\r" }
+    "Password:" { send "P@ssw0rd\r" }
+}
+expect "Your select:"
+
+# === RT-L-01 (Leaf 1) ===
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show interfaces status\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "show port-channel summary\r"
+expect "#"
+sleep 1
+send "show mlag\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-02 (Leaf 2) ===
+send "2\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "show port-channel summary\r"
+expect "#"
+sleep 1
+send "show mlag\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-03 (Leaf 3) ===
+send "3\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "show port-channel summary\r"
+expect "#"
+sleep 1
+send "show mlag\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === RT-L-04 (Leaf 4) ===
+send "4\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "show running-config\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "show port-channel summary\r"
+expect "#"
+sleep 1
+send "show mlag\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === SV-01 ===
+send "7\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ip addr\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "cat /proc/net/bonding/bond0 2>/dev/null || echo NO_BOND0\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ip link show\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === SV-02 ===
+send "8\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ip addr\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "cat /proc/net/bonding/bond0 2>/dev/null || echo NO_BOND0\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === SV-03 ===
+send "9\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ip addr\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "cat /proc/net/bonding/bond0 2>/dev/null || echo NO_BOND0\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# === SV-04 ===
+send "10\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ip addr\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "cat /proc/net/bonding/bond0 2>/dev/null || echo NO_BOND0\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

@@ -1,0 +1,1051 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+Session ID: df482d0c06de7f9cde2b1ee023be8e195f4b5e8ffc9739593f08206e4bcc7e25
+Trace ID: bc4479373133201e45202090a4aa436e
+nc_shi-001-cd5wg@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# hostapd -v 2>&1 || true
+[?2004lhostapd v2.10
+User space daemon for IEEE 802.11 AP management,
+IEEE 802.1X/WPA/WPA2/EAP/RADIUS Authenticator
+Copyright (c) 2002-2022, Jouni Malinen <j@w1.fi> and contributors
+[?2004hroot@auth:/# which tr-mgmt 2>/dev/null
+[?2004l/usr/local/bin/tr-mgmt
+[?2004hroot@auth:/# file /usr/local/bin/tr-mgmt 2>/dev/null
+[?2004l[?2004hroot@auth:/# ls -la /usr/local/bin/ 2>/dev/null
+[?2004ltotal 20
+drwxr-xr-x 1 root root 4096 Jan 10 15:54 .
+drwxr-xr-x 1 root root 4096 Dec 29 00:00 ..
+-rwxr-xr-x 1 root root  561 Jan 10 15:54 hostapd_action.sh
+-rwxr-xr-x 1 root root 2754 Jan 10 15:54 mabd.py
+-rwxr-xr-x 1 root root 1098 Jan 10 15:54 tr-mgmt
+[?2004hroot@auth:/# cat /etc/init.d/hostapd 2>/dev/null | head -30
+[?2004l#!/bin/sh
+
+### BEGIN INIT INFO
+# Provides:		hostapd
+# Required-Start:	$remote_fs
+# Required-Stop:	$remote_fs
+# Should-Start:		$network
+# Should-Stop:
+# Default-Start:	2 3 4 5
+# Default-Stop:		0 1 6
+# Short-Description:	Access point and authentication server for Wi-Fi and Ethernet
+# Description:		Access point and authentication server for Wi-Fi and Ethernet
+#			Userspace IEEE 802.11 AP and IEEE 802.1X/WPA/WPA2/EAP Authenticator
+### END INIT INFO
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+DAEMON_SBIN=/usr/sbin/hostapd
+DAEMON_DEFS=/etc/default/hostapd
+DAEMON_CONF=/etc/hostapd/hostapd.conf
+NAME=hostapd
+DESC="advanced IEEE 802.11 management"
+PIDFILE=/run/hostapd.pid
+
+[ -x "$DAEMON_SBIN" ] || exit 0
+[ -s "$DAEMON_DEFS" ] && . /etc/default/hostapd
+[ -n "$DAEMON_CONF" ] || exit 0
+
+DAEMON_OPTS="-B -P $PIDFILE $DAEMON_OPTS $DAEMON_CONF"
+
+. /lib/lsb/init-functions
+[?2004hroot@auth:/# cat /etc/default/hostapd 2>/dev/null
+[?2004l# Defaults for hostapd initscript
+#
+# WARNING: The DAEMON_CONF setting has been deprecated and will be removed
+#          in future package releases.
+#
+# See /usr/share/doc/hostapd/README.Debian for information about alternative
+# methods of managing hostapd.
+#
+# Uncomment and set DAEMON_CONF to the absolute path of a hostapd configuration
+# file and hostapd will be started during system boot. An example configuration
+# file can be found at /usr/share/doc/hostapd/examples/hostapd.conf.gz
+#
+#DAEMON_CONF=""
+
+# Additional daemon options to be appended to hostapd command:-
+# 	-d   show more debug messages (-dd for even more)
+# 	-K   include key data in debug messages
+# 	-t   include timestamps in some debug messages
+#
+# Note that -B (daemon mode) and -P (pidfile) options are automatically
+# configured by the init.d script and must not be added to DAEMON_OPTS.
+#
+#DAEMON_OPTS=""
+[?2004hroot@auth:/# ls -la /etc/init.d/ 2>/dev/null | grep -v '^d'
+[?2004ltotal 16
+-rwxr-xr-x 1 root root 1978 Apr 11  2025 hostapd
+-rwxr-xr-x 1 root root 1748 Nov 21  2024 hwclock.sh
+[?2004hroot@auth:/# ls /proc/*/exe 2>/dev/null | xargs readlink 2>/dev/null | sort -u
+[?2004l/usr/bin/bash
+/usr/bin/python3.11
+/usr/bin/radclient
+/usr/bin/readlink
+/usr/bin/sort
+/usr/bin/tail
+/usr/bin/xargs
+/usr/sbin/hostapd
+/usr/sbin/hostapd_cli
+[?2004hroot@auth:/# hostapd_cli -i br0 status 2>/dev/null || echo 'hostapd_cli failed'
+[?2004lstate=ENABLED
+phy=
+freq=0
+num_sta_non_erp=0
+num_sta_no_short_slot_time=0
+num_sta_no_short_preamble=0
+olbc=0
+num_sta_ht_no_gf=0
+num_sta_no_ht=0
+num_sta_ht_20_mhz=0
+num_sta_ht40_intolerant=0
+olbc_ht=0
+ht_op_mode=0x0
+cac_time_seconds=0
+cac_time_left_seconds=N/A
+channel=0
+edmg_enable=0
+edmg_channel=0
+secondary_channel=0
+ieee80211n=0
+ieee80211ac=0
+ieee80211ax=0
+beacon_int=100
+dtim_period=2
+bss[0]=br0
+bssid[0]=aa:c1:ab:a5:72:8a
+ssid[0]=
+num_sta[0]=1
+[?2004hroot@auth:/# bridge link show 2>/dev/null
+[?2004l2447: eth1@if2448: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master br0 state forwarding priority 32 cost 2 
+2450: eth2@if2449: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master br0 state forwarding priority 32 cost 2 
+2441: eth4@if2442: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master br0 state forwarding priority 32 cost 2 
+[?2004hroot@auth:/# cat /var/log/netcon/auth.log 2>/dev/null
+[?2004l[tr-mgmt] br0: block_all applied
+random: getrandom() support available
+Configuration file: /etc/hostapd/hostapd.conf
+ctrl_interface_group=0
+Opening raw packet socket for ifindex 9
+BSS count 1, BSSID mask 00:00:00:00:00:00 (0 bits)
+br0: IEEE 802.11 Fetching hardware channel/rate support not supported.
+Completing interface initialization
+hostapd_setup_bss(hapd=0x56fb5e9f5d90 (br0), first=1)
+Using interface br0 with hwaddr aa:c1:ab:a5:72:8a and ssid ""
+br0: RADIUS Authentication server 192.168.20.10:1812
+RADIUS local address: 192.168.20.2:56964
+br0: RADIUS Accounting server 192.168.20.10:1813
+RADIUS local address: 192.168.20.2:44389
+br0: RADIUS Sending RADIUS message to accounting server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: Deauthenticate all stations at BSS start
+br0: interface state UNINITIALIZED->ENABLED
+br0: AP-ENABLED 
+br0: Setup of interface done.
+ctrl_iface not configured!
+recvmsg[RADIUS]: Connection refused
+RX ctrl_iface - hexdump_ascii(len=6):
+     41 54 54 41 43 48                                 ATTACH          
+CTRL_IFACE monitor attached /tmp/wpa_ctrl_34-1\x00
+RADIUS: Updated Acct-Delay-Time to 3 for retransmission
+br0: STA 00:00:00:00:00:00 RADIUS: Resending RADIUS message (id=1)
+br0: RADIUS Next RADIUS client retransmit in 6 seconds
+br0: RADIUS Received 20 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 00:00:00:00:00:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+br0: Event NEW_STA (22) received
+Data frame from unknown STA 02:42:ac:10:00:64 - adding a new STA
+  New STA
+ap_sta_add: register ap_handle_timer timeout for 02:42:ac:10:00:64 (300 seconds - ap_max_inactivity)
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: start authentication
+EAP: Server state machine created
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state IDLE
+IEEE 802.1X: 02:42:ac:10:00:64 CTRL_DIR entering state FORCE_BOTH
+br0: hostapd_new_assoc_sta: canceled wired ap_handle_timer timeout for 02:42:ac:10:00:64
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 4 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=1 length=0
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAPOL-Start from STA
+IEEE 802.1X: 02:42:ac:10:00:64 AUTH_PAE entering state DISCONNECTED
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: unauthorizing port
+IEEE 802.1X: 02:42:ac:10:00:64 AUTH_PAE entering state RESTART
+EAP: EAP entering state INITIALIZE
+br0: CTRL-EVENT-EAP-STARTED 02:42:ac:10:00:64
+CTRL_IFACE monitor send /tmp/wpa_ctrl_34-1\x00
+EAP: EAP entering state SELECT_ACTION
+EAP: getDecision: no identity known yet -> CONTINUE
+EAP: EAP entering state PROPOSE_METHOD
+EAP: getNextMethod: vendor 0 type 1
+br0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=1
+CTRL_IFACE monitor send /tmp/wpa_ctrl_34-1\x00
+EAP: EAP entering state METHOD_REQUEST
+EAP: building EAP-Request: Identifier 68
+EAP: EAP entering state SEND_REQUEST
+EAP: EAP entering state IDLE
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 AUTH_PAE entering state CONNECTING
+IEEE 802.1X: 02:42:ac:10:00:64 AUTH_PAE entering state AUTHENTICATING
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 68)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 20 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=16
+EAP: code=2 (response) identifier=68 length=16
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=68 len=16) from STA: EAP Response-Identity (1)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=68 respMethod=1 respVendor=0 respVendorMethod=0
+EAP: EAP entering state INTEGRITY_CHECK
+EAP: EAP entering state METHOD_RESPONSE
+EAP-Identity: Peer identity - hexdump_ascii(len=11):
+     6e 65 74 63 6f 6e 2d 75 73 65 72                  netcon-user     
+EAP: EAP entering state SELECT_ACTION
+EAP: getDecision: -> PASSTHROUGH
+EAP: EAP entering state INITIALIZE_PASSTHROUGH
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: STA identity 'netcon-user'
+Encapsulating EAP message into a RADIUS packet
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 80 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=69 len=22) from RADIUS server: EAP-Request-MD5 (4)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=69
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 69)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 10 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=6
+EAP: code=2 (response) identifier=69 length=6
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=69 len=6) from STA: EAP Response-unknown (3)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=69 respMethod=3 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 75 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=70 len=6) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=70
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 70)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 198 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=194
+EAP: code=2 (response) identifier=70 length=194
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=70 len=194) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=70 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+[hostapd_action] iface=br0 event=CTRL-EVENT-EAP-STARTED mac=02:42:ac:10:00:64
+br0: RADIUS Received 1068 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.02 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=71 len=1004) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=71
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 71)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 10 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=6
+EAP: code=2 (response) identifier=71 length=6
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=71 len=6) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=71 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 229 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=72 len=171) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=72
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 72)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 107 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=103
+EAP: code=2 (response) identifier=72 length=103
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=72 len=103) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=72 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 115 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=73 len=57) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=73
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 73)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 10 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=6
+EAP: code=2 (response) identifier=73 length=6
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=73 len=6) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=73 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+[hostapd_action] iface=br0 event=CTRL-EVENT-EAP-PROPOSED-METHOD mac=vendor=0
+br0: RADIUS Received 98 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=74 len=40) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=74
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 74)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 51 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=47
+EAP: code=2 (response) identifier=74 length=47
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=74 len=47) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=74 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 131 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=75 len=73) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=75
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 75)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 105 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=101
+EAP: code=2 (response) identifier=75 length=101
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=75 len=101) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=75 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 140 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=76 len=82) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=76
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 76)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 41 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=37
+EAP: code=2 (response) identifier=76 length=37
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=76 len=37) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=76 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 104 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=1 id=77 len=46) from RADIUS server: EAP-Request-PEAP (25)
+EAP: EAP entering state AAA_RESPONSE
+EAP: getId: id=77
+EAP: EAP entering state SEND_REQUEST2
+EAP: EAP entering state IDLE2
+EAP: retransmit timeout 3 seconds (from dynamic back off; retransCount=0)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state REQUEST
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 77)
+br0: Event NEW_STA (22) received
+br0: Event EAPOL_RX (23) received
+IEEE 802.1X: 50 bytes from 02:42:ac:10:00:64
+   IEEE 802.1X: version=1 type=0 length=46
+EAP: code=2 (response) identifier=77 length=46
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: received EAP packet (code=2 id=77 len=46) from STA: EAP Response-PEAP (25)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state RESPONSE
+EAP: EAP entering state RECEIVED2
+EAP: parseEapResp: rxResp=1 rxInitiate=0 respId=77 respMethod=25 respVendor=0 respVendorMethod=0
+EAP: EAP entering state AAA_REQUEST
+EAP: EAP entering state AAA_IDLE
+Encapsulating EAP message into a RADIUS packet
+Copied RADIUS State Attribute
+br0: RADIUS Sending RADIUS message to authentication server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: RADIUS Received 179 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS packet matching with station 02:42:ac:10:00:64
+MS-MPPE-Send-Key - hexdump(len=32): [REMOVED]
+MS-MPPE-Recv-Key - hexdump(len=32): [REMOVED]
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: old identity 'netcon-user' updated with User-Name from Access-Accept 'netcon-user'
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: decapsulated EAP packet (code=3 id=77 len=4) from RADIUS server: EAP Success
+EAP: EAP entering state SUCCESS2
+br0: CTRL-EVENT-EAP-SUCCESS2 02:42:ac:10:00:64
+CTRL_IFACE monitor send /tmp/wpa_ctrl_34-1\x00
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state SUCCESS
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: Sending EAP Packet (identifier 77)
+IEEE 802.1X: 02:42:ac:10:00:64 AUTH_PAE entering state AUTHENTICATED
+br0: AP-STA-CONNECTED 02:42:ac:10:00:64
+CTRL_IFACE monitor send /tmp/wpa_ctrl_34-1\x00
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: authorizing port
+br0: STA 02:42:ac:10:00:64 RADIUS: starting accounting session 5872887D8E7CDDB2
+br0: RADIUS Sending RADIUS message to accounting server
+br0: RADIUS Next RADIUS client retransmit in 3 seconds
+br0: STA 02:42:ac:10:00:64 IEEE 802.1X: authenticated - EAP type: 25 (PEAP)
+IEEE 802.1X: 02:42:ac:10:00:64 BE_AUTH entering state IDLE
+[hostapd_action] iface=br0 event=CTRL-EVENT-EAP-SUCCESS2 mac=02:42:ac:10:00:64
+br0: RADIUS Received 20 bytes from RADIUS server
+br0: RADIUS Received RADIUS message
+br0: STA 02:42:ac:10:00:64 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.01 sec
+[tr-mgmt] br0: allowed 02:42:ac:10:00:64
+[hostapd_action] iface=br0 event=AP-STA-CONNECTED mac=02:42:ac:10:00:64
+[tr-mgmt] br0: allowed 02:42:ac:10:00:64
+[mabd] MAB daemon started; waiting for IOT traffic to appear
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+IEEE 802.1X: 02:42:ac:10:00:64 - (EAP) retransWhile --> 0
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=7 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2447 ifname=eth1 ifi_family=7 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth1)
+VLAN: RTM_NEWLINK: ifi_index=2441 ifname=eth4 ifi_family=7 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth4)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+[mabd] detected IOT MAC on eth2; starting MAB attempts
+IEEE 802.1X: 02:42:ac:10:00:64 - aWhile --> 0
+[mabd] radclient output: Sent Access-Request Id 25 from 0.0.0.0:38695 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 25 from 0.0.0.0:38695 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 25 from 0.0.0.0:38695 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 25 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 42 from 0.0.0.0:38291 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 42 from 0.0.0.0:38291 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 42 from 0.0.0.0:38291 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 42 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 110 from 0.0.0.0:53667 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 110 from 0.0.0.0:53667 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 110 from 0.0.0.0:53667 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 110 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 121 from 0.0.0.0:49559 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 121 from 0.0.0.0:49559 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 121 from 0.0.0.0:49559 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 121 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 227 from 0.0.0.0:40887 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 227 from 0.0.0.0:40887 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 227 from 0.0.0.0:40887 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 227 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 148 from 0.0.0.0:44301 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 148 from 0.0.0.0:44301 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 148 from 0.0.0.0:44301 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 148 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 64 from 0.0.0.0:48822 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 64 from 0.0.0.0:48822 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 64 from 0.0.0.0:48822 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 64 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 21 from 0.0.0.0:33959 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 21 from 0.0.0.0:33959 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 21 from 0.0.0.0:33959 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 21 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 122 from 0.0.0.0:55883 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 122 from 0.0.0.0:55883 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 122 from 0.0.0.0:55883 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 122 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 44 from 0.0.0.0:53297 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 44 from 0.0.0.0:53297 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 44 from 0.0.0.0:53297 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 44 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 86 from 0.0.0.0:41469 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 86 from 0.0.0.0:41469 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 86 from 0.0.0.0:41469 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 86 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 41 from 0.0.0.0:54858 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 41 from 0.0.0.0:54858 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 41 from 0.0.0.0:54858 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 41 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 20 from 0.0.0.0:35370 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 20 from 0.0.0.0:35370 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 20 from 0.0.0.0:35370 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 20 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 154 from 0.0.0.0:52422 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 154 from 0.0.0.0:52422 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 154 from 0.0.0.0:52422 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 154 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 96 from 0.0.0.0:60743 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 96 from 0.0.0.0:60743 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 96 from 0.0.0.0:60743 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 96 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 22 from 0.0.0.0:56532 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 22 from 0.0.0.0:56532 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 22 from 0.0.0.0:56532 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 22 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 18 from 0.0.0.0:37897 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 18 from 0.0.0.0:37897 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 18 from 0.0.0.0:37897 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 18 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 31 from 0.0.0.0:53554 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 31 from 0.0.0.0:53554 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 31 from 0.0.0.0:53554 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 31 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 121 from 0.0.0.0:37785 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 121 from 0.0.0.0:37785 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 121 from 0.0.0.0:37785 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 121 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 194 from 0.0.0.0:55157 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 194 from 0.0.0.0:55157 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 194 from 0.0.0.0:55157 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 194 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 240 from 0.0.0.0:44016 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 240 from 0.0.0.0:44016 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 240 from 0.0.0.0:44016 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 240 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 198 from 0.0.0.0:34920 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 198 from 0.0.0.0:34920 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 198 from 0.0.0.0:34920 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 198 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 68 from 0.0.0.0:38029 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 68 from 0.0.0.0:38029 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 68 from 0.0.0.0:38029 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 68 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 83 from 0.0.0.0:49617 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 83 from 0.0.0.0:49617 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 83 from 0.0.0.0:49617 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 83 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 158 from 0.0.0.0:32989 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 158 from 0.0.0.0:32989 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 158 from 0.0.0.0:32989 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 158 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 138 from 0.0.0.0:35759 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 138 from 0.0.0.0:35759 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 138 from 0.0.0.0:35759 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 138 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 43 from 0.0.0.0:48311 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 43 from 0.0.0.0:48311 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 43 from 0.0.0.0:48311 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 43 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 100 from 0.0.0.0:37186 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 100 from 0.0.0.0:37186 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 100 from 0.0.0.0:37186 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 100 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 35 from 0.0.0.0:56933 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 35 from 0.0.0.0:56933 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 35 from 0.0.0.0:56933 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 35 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 1 from 0.0.0.0:33744 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 1 from 0.0.0.0:33744 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 1 from 0.0.0.0:33744 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 1 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 180 from 0.0.0.0:51452 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 180 from 0.0.0.0:51452 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 180 from 0.0.0.0:51452 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 180 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 164 from 0.0.0.0:53962 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 164 from 0.0.0.0:53962 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 164 from 0.0.0.0:53962 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 164 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 112 from 0.0.0.0:60585 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 112 from 0.0.0.0:60585 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 112 from 0.0.0.0:60585 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 112 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 221 from 0.0.0.0:37999 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 221 from 0.0.0.0:37999 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 221 from 0.0.0.0:37999 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 221 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 239 from 0.0.0.0:33645 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 239 from 0.0.0.0:33645 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 239 from 0.0.0.0:33645 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 239 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 220 from 0.0.0.0:36988 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 220 from 0.0.0.0:36988 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 220 from 0.0.0.0:36988 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 220 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 226 from 0.0.0.0:43261 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 226 from 0.0.0.0:43261 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 226 from 0.0.0.0:43261 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 226 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 139 from 0.0.0.0:51911 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 139 from 0.0.0.0:51911 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 139 from 0.0.0.0:51911 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 139 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 100 from 0.0.0.0:54449 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 100 from 0.0.0.0:54449 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 100 from 0.0.0.0:54449 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 100 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 224 from 0.0.0.0:42749 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 224 from 0.0.0.0:42749 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 224 from 0.0.0.0:42749 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 224 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 7 from 0.0.0.0:34677 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 7 from 0.0.0.0:34677 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 7 from 0.0.0.0:34677 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 7 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 91 from 0.0.0.0:54419 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 91 from 0.0.0.0:54419 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 91 from 0.0.0.0:54419 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 91 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 2 from 0.0.0.0:54229 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 2 from 0.0.0.0:54229 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 2 from 0.0.0.0:54229 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 2 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 141 from 0.0.0.0:50363 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 141 from 0.0.0.0:50363 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 141 from 0.0.0.0:50363 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 141 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 2 from 0.0.0.0:59839 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 2 from 0.0.0.0:59839 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 2 from 0.0.0.0:59839 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 2 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 194 from 0.0.0.0:54162 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 194 from 0.0.0.0:54162 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 194 from 0.0.0.0:54162 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 194 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 151 from 0.0.0.0:35295 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 151 from 0.0.0.0:35295 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 151 from 0.0.0.0:35295 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 151 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 177 from 0.0.0.0:45256 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 177 from 0.0.0.0:45256 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 177 from 0.0.0.0:45256 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 177 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 147 from 0.0.0.0:36268 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 147 from 0.0.0.0:36268 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 147 from 0.0.0.0:36268 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 147 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 185 from 0.0.0.0:54099 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 185 from 0.0.0.0:54099 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 185 from 0.0.0.0:54099 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 185 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 124 from 0.0.0.0:52328 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 124 from 0.0.0.0:52328 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 124 from 0.0.0.0:52328 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 124 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 176 from 0.0.0.0:40916 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 176 from 0.0.0.0:40916 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 176 from 0.0.0.0:40916 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 176 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 105 from 0.0.0.0:51184 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 105 from 0.0.0.0:51184 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 105 from 0.0.0.0:51184 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 105 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 100 from 0.0.0.0:52163 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 100 from 0.0.0.0:52163 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 100 from 0.0.0.0:52163 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 100 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 212 from 0.0.0.0:44965 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 212 from 0.0.0.0:44965 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 212 from 0.0.0.0:44965 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 212 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 202 from 0.0.0.0:35206 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 202 from 0.0.0.0:35206 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 202 from 0.0.0.0:35206 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 202 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 35 from 0.0.0.0:33266 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 35 from 0.0.0.0:33266 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 35 from 0.0.0.0:33266 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 35 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 21 from 0.0.0.0:51980 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 21 from 0.0.0.0:51980 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 21 from 0.0.0.0:51980 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 21 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 195 from 0.0.0.0:35338 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 195 from 0.0.0.0:35338 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 195 from 0.0.0.0:35338 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 195 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 143 from 0.0.0.0:41472 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 143 from 0.0.0.0:41472 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 143 from 0.0.0.0:41472 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 143 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 116 from 0.0.0.0:59379 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 116 from 0.0.0.0:59379 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 116 from 0.0.0.0:59379 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 116 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 192 from 0.0.0.0:58954 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 192 from 0.0.0.0:58954 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 192 from 0.0.0.0:58954 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 192 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 208 from 0.0.0.0:43746 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 208 from 0.0.0.0:43746 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 208 from 0.0.0.0:43746 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 208 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 250 from 0.0.0.0:48831 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 250 from 0.0.0.0:48831 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 250 from 0.0.0.0:48831 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 250 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 114 from 0.0.0.0:53425 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 114 from 0.0.0.0:53425 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 114 from 0.0.0.0:53425 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 114 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 77 from 0.0.0.0:49205 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 77 from 0.0.0.0:49205 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 77 from 0.0.0.0:49205 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 77 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 94 from 0.0.0.0:58831 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 94 from 0.0.0.0:58831 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 94 from 0.0.0.0:58831 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 94 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 165 from 0.0.0.0:58852 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 165 from 0.0.0.0:58852 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 165 from 0.0.0.0:58852 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 165 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 93 from 0.0.0.0:34559 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 93 from 0.0.0.0:34559 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 93 from 0.0.0.0:34559 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 93 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 155 from 0.0.0.0:36998 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 155 from 0.0.0.0:36998 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 155 from 0.0.0.0:36998 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 155 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 51 from 0.0.0.0:44628 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 51 from 0.0.0.0:44628 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 51 from 0.0.0.0:44628 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 51 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 96 from 0.0.0.0:52737 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 96 from 0.0.0.0:52737 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 96 from 0.0.0.0:52737 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 96 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 233 from 0.0.0.0:57401 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 233 from 0.0.0.0:57401 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 233 from 0.0.0.0:57401 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 233 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 81 from 0.0.0.0:46182 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 81 from 0.0.0.0:46182 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 81 from 0.0.0.0:46182 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 81 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 32 from 0.0.0.0:58941 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 32 from 0.0.0.0:58941 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 32 from 0.0.0.0:58941 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 32 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 209 from 0.0.0.0:47588 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 209 from 0.0.0.0:47588 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 209 from 0.0.0.0:47588 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 209 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 91 from 0.0.0.0:59073 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 91 from 0.0.0.0:59073 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 91 from 0.0.0.0:59073 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 91 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 20 from 0.0.0.0:41712 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 20 from 0.0.0.0:41712 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 20 from 0.0.0.0:41712 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 20 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 195 from 0.0.0.0:35104 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 195 from 0.0.0.0:35104 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 195 from 0.0.0.0:35104 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 195 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 175 from 0.0.0.0:53210 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 175 from 0.0.0.0:53210 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 175 from 0.0.0.0:53210 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 175 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 205 from 0.0.0.0:53376 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 205 from 0.0.0.0:53376 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 205 from 0.0.0.0:53376 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 205 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 242 from 0.0.0.0:59468 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 242 from 0.0.0.0:59468 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 242 from 0.0.0.0:59468 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 242 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 178 from 0.0.0.0:39632 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 178 from 0.0.0.0:39632 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 178 from 0.0.0.0:39632 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 178 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 128 from 0.0.0.0:55183 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 128 from 0.0.0.0:55183 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 128 from 0.0.0.0:55183 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 128 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 14 from 0.0.0.0:39161 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 14 from 0.0.0.0:39161 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 14 from 0.0.0.0:39161 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 14 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 117 from 0.0.0.0:59101 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 117 from 0.0.0.0:59101 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 117 from 0.0.0.0:59101 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 117 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 48 from 0.0.0.0:56454 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 48 from 0.0.0.0:56454 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 48 from 0.0.0.0:56454 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 48 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 205 from 0.0.0.0:35242 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 205 from 0.0.0.0:35242 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 205 from 0.0.0.0:35242 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 205 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 193 from 0.0.0.0:43760 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 193 from 0.0.0.0:43760 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 193 from 0.0.0.0:43760 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 193 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 35 from 0.0.0.0:59933 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 35 from 0.0.0.0:59933 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 35 from 0.0.0.0:59933 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 35 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 215 from 0.0.0.0:34070 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 215 from 0.0.0.0:34070 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 215 from 0.0.0.0:34070 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 215 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 14 from 0.0.0.0:60547 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 14 from 0.0.0.0:60547 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 14 from 0.0.0.0:60547 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 14 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 211 from 0.0.0.0:40503 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 211 from 0.0.0.0:40503 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 211 from 0.0.0.0:40503 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 211 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 42 from 0.0.0.0:47992 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 42 from 0.0.0.0:47992 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 42 from 0.0.0.0:47992 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 42 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 160 from 0.0.0.0:42530 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 160 from 0.0.0.0:42530 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 160 from 0.0.0.0:42530 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 160 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 126 from 0.0.0.0:47590 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 126 from 0.0.0.0:47590 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 126 from 0.0.0.0:47590 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 126 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 230 from 0.0.0.0:33830 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 230 from 0.0.0.0:33830 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 230 from 0.0.0.0:33830 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 230 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 147 from 0.0.0.0:51757 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 147 from 0.0.0.0:51757 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 147 from 0.0.0.0:51757 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 147 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 58 from 0.0.0.0:36217 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 58 from 0.0.0.0:36217 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 58 from 0.0.0.0:36217 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 58 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 110 from 0.0.0.0:52721 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 110 from 0.0.0.0:52721 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 110 from 0.0.0.0:52721 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 110 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 101 from 0.0.0.0:49717 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 101 from 0.0.0.0:49717 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 101 from 0.0.0.0:49717 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 101 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 33 from 0.0.0.0:47014 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 33 from 0.0.0.0:47014 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 33 from 0.0.0.0:47014 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 33 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 231 from 0.0.0.0:49615 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 231 from 0.0.0.0:49615 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 231 from 0.0.0.0:49615 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 231 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+RX ctrl_iface - hexdump_ascii(len=6):
+     53 54 41 54 55 53                                 STATUS          
+[?2004hroot@auth:/# cat /var/log/syslog 2>/dev/null | grep -i 'hostapd\|radius\|auth\|maab' | tail -30
+[?2004l[?2004hroot@auth:/# cat /etc/hostapd/hostapd.conf
+[?2004l# hostapd wired 802.1X authenticator
+ctrl_interface=/var/run/hostapd
+ctrl_interface_group=0
+
+logger_syslog=-1
+logger_stdout=-1
+logger_syslog_level=2
+logger_stdout_level=2
+
+driver=wired
+ieee8021x=1
+use_pae_group_addr=1
+
+# hostapd listens on bridge br0 (created at runtime)
+interface=br0
+
+# RADIUS client
+own_ip_addr=192.168.20.2
+nas_identifier=netcon-auth
+
+auth_server_addr=192.168.20.10
+auth_server_port=1812
+auth_server_shared_secret=netcon123
+
+acct_server_addr=192.168.20.10
+acct_server_port=1813
+acct_server_shared_secret=netcon123
+[?2004hroot@auth:/# cat /etc/hostapd/wired.conf 2>/dev/null
+[?2004l[?2004hroot@auth:/# ls -la /etc/hostapd/
+[?2004ltotal 16
+drwxr-xr-x 1 root root 4096 Jan 10 15:54 .
+drwxr-xr-x 1 root root 4096 Feb 11 07:29 ..
+-rw-r--r-- 1 root root  535 Jan 10 15:54 hostapd.conf
+-rwxr-xr-x 1 root root 3129 Apr 11  2025 ifupdown.sh
+[?2004hroot@auth:/# hostapd --help 2>&1 | head -20 || true
+[?2004lhostapd: invalid option -- '-'
+hostapd v2.10
+User space daemon for IEEE 802.11 AP management,
+IEEE 802.1X/WPA/WPA2/EAP/RADIUS Authenticator
+Copyright (c) 2002-2022, Jouni Malinen <j@w1.fi> and contributors
+
+usage: hostapd [-hdBKtv] [-P <PID file>] [-e <entropy file>] \
+         [-g <global ctrl_iface>] [-G <group>]\
+         [-i <comma-separated list of interface names>]\
+         <configuration file(s)>
+
+options:
+   -h   show this usage
+   -d   show more debug messages (-dd for even more)
+   -B   run daemon in the background
+   -e   entropy file
+   -g   global control interface path
+   -G   group for control interfaces
+   -P   PID file
+   -K   include key data in debug messages
+[?2004hroot@auth:/# cat /etc/freeradius/3.0/mods-config/files/authorize 2>/dev/null | grrep -v '^#' | grep -v '^$'
+[?2004lDEFAULT	Framed-Protocol == PPP
+	Framed-Protocol = PPP,
+	Framed-Compression = Van-Jacobson-TCP-IP
+DEFAULT	Hint == "CSLIP"
+	Framed-Protocol = SLIP,
+	Framed-Compression = Van-Jacobson-TCP-IP
+DEFAULT	Hint == "SLIP"
+	Framed-Protocol = SLIP
+[?2004hroot@auth:/# cat /proc/net/packet 2>/dev/null
+[?2004lsk               RefCnt Type Proto  Iface R Rmem   User   Inode
+ffff8cfa32dd9800 3      3    888e   9     1 0      0      201696967
+[?2004hroot@auth:/# ls -la /var/run/hostapd/ 2>/dev/null
+[?2004ltotal 8
+drwxr-x--- 2 root root 4096 Feb 11 07:29 .
+drwxr-xr-x 1 root root 4096 Feb 11 07:29 ..
+srwxrwx--- 1 root root    0 Feb 11 07:29 br0
+[?2004hroot@auth:/# hostapd_cli -i br0 all_sta 2>/dev/null || echo 'not running'
+[?2004l02:42:ac:10:00:64
+flags=[AUTHORIZED]
+aid=0
+capability=0x0
+listen_interval=0
+supported_rates=
+timeout_next=NULLFUNC POLL
+dot1xPaePortNumber=0
+dot1xPaePortProtocolVersion=2
+dot1xPaePortCapabilities=1
+dot1xPaePortInitialize=0
+dot1xPaePortReauthenticate=FALSE
+dot1xAuthPaeState=5
+dot1xAuthBackendAuthState=6
+dot1xAuthAdminControlledDirections=0
+dot1xAuthOperControlledDirections=0
+dot1xAuthAuthControlledPortStatus=1
+dot1xAuthAuthControlledPortControl=2
+dot1xAuthQuietPeriod=60
+dot1xAuthServerTimeout=30
+dot1xAuthReAuthPeriod=3600
+dot1xAuthReAuthEnabled=TRUE
+dot1xAuthKeyTxEnabled=FALSE
+dot1xAuthEapolFramesRx=11
+dot1xAuthEapolFramesTx=11
+dot1xAuthEapolStartFramesRx=1
+dot1xAuthEapolLogoffFramesRx=0
+dot1xAuthEapolRespIdFramesRx=1
+dot1xAuthEapolRespFramesRx=10
+dot1xAuthEapolReqIdFramesTx=1
+dot1xAuthEapolReqFramesTx=10
+dot1xAuthInvalidEapolFramesRx=0
+dot1xAuthEapLengthErrorFramesRx=0
+dot1xAuthLastEapolFrameVersion=1
+dot1xAuthLastEapolFrameSource=02:42:ac:10:00:64
+dot1xAuthEntersConnecting=1
+dot1xAuthEapLogoffsWhileConnecting=0
+dot1xAuthEntersAuthenticating=0
+dot1xAuthAuthSuccessesWhileAuthenticating=1
+dot1xAuthAuthTimeoutsWhileAuthenticating=0
+dot1xAuthAuthFailWhileAuthenticating=0
+dot1xAuthAuthEapStartsWhileAuthenticating=0
+dot1xAuthAuthEapLogoffWhileAuthenticating=0
+dot1xAuthAuthReauthsWhileAuthenticated=0
+dot1xAuthAuthEapStartsWhileAuthenticated=0
+dot1xAuthAuthEapLogoffWhileAuthenticated=0
+dot1xAuthBackendResponses=10
+dot1xAuthBackendAccessChallenges=9
+dot1xAuthBackendOtherRequestsToSupplicant=10
+dot1xAuthBackendAuthSuccesses=1
+dot1xAuthBackendAuthFails=0
+dot1xAuthSessionId=5872887D8E7CDDB2
+dot1xAuthSessionAuthenticMethod=1
+dot1xAuthSessionTime=2110
+dot1xAuthSessionTerminateCause=999
+dot1xAuthSessionUserName=netcon-user
+authMultiSessionId=B04CD109DD3BECF5
+last_eap_type_as=25 (PEAP)
+last_eap_type_sta=25 (PEAP)
+[?2004hroot@auth:/# which radtest 2>/dev/null && radtest mab-0242ac1000c8 mab 192.168.200.10 0 netcon123 2>&1 || echo 'radtest not available'
+[?2004l/usr/bin/radtest
+Sent Access-Request Id 13 from 0.0.0.0:39081 to 192.168.20.10:1812 length 86
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	NAS-IP-Address = 100.64.0.65
+	NAS-Port = 0
+	Message-Authenticator = 0x00
+	Cleartext-Password = "mab"
+Received Access-Accept Id 13 from 192.168.20.10:1812 to 192.168.20.2:39081 length 28
+	Reply-Message = "MAB OK"
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 3
+[?2004hroot@iot:/# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 66b5:a707:2e0f::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if2444: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 5a:19:08:b8:a2:d8 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.66/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+2449: eth1@if2450: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether 02:42:ac:10:00:c8 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.200/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe5b:fd75/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004hroot@iot:/# ip route
+[?2004ldefault via 192.168.10.1 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.66 
+192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.200 
+[?2004hroot@iot:/# ping -c 1 8.8.8.8 2>&1
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+From 192.168.10.200 icmp_seq=1 Destination Host Unreachable
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+[?2004hroot@iot:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 4
+[?2004hroot@pc:/# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 4e72:c408:5f1::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if2440: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether a6:e7:31:61:2c:91 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.20/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+2448: eth1@if2447: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether 02:42:ac:10:00:64 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.100/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe76:ca1b/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004hroot@pc:/# ip route
+[?2004ldefault via 192.168.10.1 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.20 
+192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.100 
+[?2004hroot@pc:/# ping -c 1 8.8.8.8 2>&1
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=0.166 ms
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.166/0.166/0.166/0.000 ms
+[?2004hroot@pc:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 2
+[?2004hroot@gw:/# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 8.8.8.8/32 scope global lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 2af4:3899:c9ec::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if2438: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether fe:83:75:33:6d:96 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.9/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+2442: eth1@if2441: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:c1:ab:6b:57:6a brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.1/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe6b:576a/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004hroot@gw:/# ip route
+[?2004ldefault via 100.64.0.1 dev eth0 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.9 
+192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.1 
+[?2004hroot@gw:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,47 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-4/check-rt01-bgp.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect ">"
+sleep 1
+
+send "set cli screen-length 0\r"
+expect ">"
+sleep 1
+
+send "show bgp summary\r"
+expect ">"
+sleep 1
+
+send "show validation session\r"
+expect ">"
+sleep 1
+
+send "show route\r"
+expect ">"
+sleep 1
+
+# Also check RT-02 license
+send "exit\r"
+expect "Your select:"
+sleep 1
+send "3\r"
+expect ">"
+sleep 1
+send "show system license\r"
+expect ">"
+sleep 1
+
+send "request system license add /config/license/license.lic\r"
+expect ">"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

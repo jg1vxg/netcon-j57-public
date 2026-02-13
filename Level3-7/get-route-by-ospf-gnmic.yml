@@ -1,0 +1,13 @@
+username: admin
+
+common_srl_subscriptions: &common_srl_subs
+  skip-verify: true
+  insecure: false
+  password: NokiaSrl1!
+  encoding: json_ietf
+
+targets:
+  172.16.0.251: *common_srl_subs
+
+get-path:
+  - /network-instance[name=default]/route-table/ipv4-unicast/route[route-type=srl_nokia-common:ospfv2]

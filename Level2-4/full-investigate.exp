@@ -1,0 +1,63 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/full-investigate.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === RT-01 ===
+send "1\r"
+expect {
+    -re "\x1b\\\[6n" { send "\x1b\[24;80R" }
+    timeout { puts "NO DSR" }
+}
+sleep 3
+send "environment cli-engine type basic\r"
+sleep 3
+
+send "info network-instance default protocols bgp\r"
+sleep 5
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+send "info routing-policy\r"
+sleep 5
+send "show network-instance default protocols bgp summary\r"
+sleep 5
+send "info interface ethernet-1/1\r"
+sleep 5
+send "show interface ethernet-1/1\r"
+sleep 3
+send "show network-instance default route-table ipv4-unicast summary\r"
+sleep 3
+send "quit\r"
+expect "Your select:"
+
+# === RT-02 ===
+send "2\r"
+expect {
+    -re "\x1b\\\[6n" { send "\x1b\[24;80R" }
+    timeout { puts "NO DSR" }
+}
+sleep 3
+send "environment cli-engine type basic\r"
+sleep 3
+
+send "info network-instance default protocols bgp\r"
+sleep 5
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+send "info routing-policy\r"
+sleep 5
+send "show network-instance default protocols bgp summary\r"
+sleep 5
+send "info interface ethernet-1/1\r"
+sleep 5
+send "show interface ethernet-1/1\r"
+sleep 3
+send "show network-instance default route-table ipv4-unicast summary\r"
+sleep 3
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

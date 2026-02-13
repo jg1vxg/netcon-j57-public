@@ -1,0 +1,95 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 3dd39d9edcfed1bdac95740642482f9c5431a3b9f94605d280200a1a938260d6
+Trace ID: 051942d4b83da1d8f09c6d428f743d59
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 2
+root@RT-01> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-01> show validation session 
+Session                                  State   Flaps     Uptime #IPv4/IPv6 records
+172.16.40.1                              Up          3   00:09:09 632471/164487
+
+root@RT-01> show route 192.168.20.0/24 
+
+inet.0: 1071019 destinations, 1071021 routes (1066535 active, 0 holddown, 4484 hidden)
++ = Active Route, - = Last Active, * = Both
+
+192.168.20.0/24    *[BGP/170] 00:15:30, localpref 200
+                      AS path: 65400 65200 I, validation-state: valid
+                    >  to 172.16.10.2 via eth1
+
+root@RT-01> show route 192.168.30.0/24 
+
+inet.0: 1071019 destinations, 1071021 routes (1066535 active, 0 holddown, 4484 hidden)
++ = Active Route, - = Last Active, * = Both
+
+192.168.30.0/24    *[BGP/170] 00:15:32, localpref 200
+                      AS path: 65400 65300 I, validation-state: valid
+                    >  to 172.16.10.2 via eth1
+
+root@RT-01> show route validation-state invalid 
+exit
+
+inet.0: 1071019 destinations, 1071021 routes (1066535 active, 0 holddown, 4484 hidden)
+
+inet6.0: 15 destinations, 16 routes (15 active, 0 holddown, 0 hidden)
+
+root@RT-01> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 6
+[?2004hSV-01:~# ping -c 3 192.168.20.1
+[?2004lPING 192.168.20.1 (192.168.20.1) 56(84) bytes of data.
+64 bytes from 192.168.20.1: icmp_seq=1 ttl=61 time=0.186 ms
+64 bytes from 192.168.20.1: icmp_seq=2 ttl=61 time=0.098 ms
+64 bytes from 192.168.20.1: icmp_seq=3 ttl=61 time=0.100 ms
+
+--- 192.168.20.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.098/0.128/0.186/0.041 ms
+[?2004hSV-01:~# ping -c 3 192.168.30.1
+[?2004lPING 192.168.30.1 (192.168.30.1) 56(84) bytes of data.
+64 bytes from 192.168.30.1: icmp_seq=1 ttl=61 time=0.152 ms
+64 bytes from 192.168.30.1: icmp_seq=2 ttl=61 time=0.094 ms
+64 bytes from 192.168.30.1: icmp_seq=3 ttl=61 time=0.095 ms
+
+--- 192.168.30.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2050ms
+rtt min/avg/max/mdev = 0.094/0.113/0.152/0.027 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

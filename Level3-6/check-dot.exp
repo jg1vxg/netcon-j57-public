@@ -1,0 +1,72 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+expect "Your select:"
+
+# === RT01 (node 3) - Check if external DNS supports DoT ===
+send "3\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+# Check from RT01 directly (no NAT needed)
+send "timeout 5 openssl s_client -connect 203.0.113.53:853 </dev/null 2>&1 | head -30\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 8
+
+# Also try plain TCP 53
+send "dig @203.0.113.53 example.com +tcp +short 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 8
+
+# Check what ports external DNS is listening on
+send "sudo nmap -p 53,853 203.0.113.53 2>&1 || echo 'nmap not available'\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 8
+
+# Try simple TCP connection to port 853
+send "timeout 3 bash -c 'echo | sudo timeout 3 cat > /dev/tcp/203.0.113.53/853' 2>&1; echo \"RC=\$?\"\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 5
+
+# Also check if we can just increase conntrack_max
+send "sudo iptables -h 2>&1 | head -5\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 1
+
+# Check if we can use sysctl via sudo
+send "sudo -l 2>&1\r"
+expect {
+    "\\$" { }
+    "#" { }
+}
+sleep 2
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

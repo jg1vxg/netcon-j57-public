@@ -1,0 +1,314 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-010-dpt42@203.0.113.1
+Session ID: 5af5e18b72d00439ba36a0af0b9fb529dbf0a76f836018dd826c03f34162967e
+Trace ID: decc680b90b57e08579077c26d861a10
+nc_kaz-010-dpt42@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 3
+
+
+RT-03#terminal length 0
+RT-03#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-03(config)#ipv6 router ospf 1
+RT-03(config-rtr)#router-id 3.3.3.3
+RT-03(config-rtr)#exit
+RT-03(config)#interface GigabitEthernet3
+RT-03(config-if)#ipv6 ospf 1 area 0
+RT-03(config-if)#exit
+RT-03(config)#interface Loopback0
+RT-03(config-if)#ipv6 ospf 1 area 0
+RT-03(config-if)#exit
+RT-03(config)#end
+RT-03#show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (3.3.3.3) (Process ID 1)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+2.2.2.2           1   FULL/DR         00:00:37    9               GigabitEthernet3
+RT-03#show ipv6 route
+IPv6 Routing Table - default - 7 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, H - NHRP, HG - NHRP registered
+       Hg - NHRP registration summary, HE - NHRP External, I1 - ISIS L1
+       I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary, D - EIGRP
+       EX - EIGRP external, ND - ND Default, NDp - ND Prefix, DCE - Destination
+       NDr - Redirect, RL - RPL, O - OSPF Intra, OI - OSPF Inter
+       OE1 - OSPF ext 1, OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1
+       ON2 - OSPF NSSA ext 2, la - LISP alt, lr - LISP site-registrations
+       ld - LISP dyn-eid, lA - LISP away, le - LISP extranet-policy
+       lp - LISP publications, ls - LISP destinations-summary, a - Application
+       m - OMP
+O   2000:57:11::1/128 [110/3]
+     via FE80::A8C1:ABFF:FEAE:2876, GigabitEthernet3
+O   2000:57:14::/64 [110/3]
+     via FE80::A8C1:ABFF:FEAE:2876, GigabitEthernet3
+C   2000:57:23::/64 [0/0]
+     via GigabitEthernet3, directly connected
+L   2000:57:23::3/128 [0/0]
+     via GigabitEthernet3, receive
+O   2000:57:24::/64 [110/2]
+     via FE80::A8C1:ABFF:FEAE:2876, GigabitEthernet3
+LC  2000:57:33::3/128 [0/0]
+     via Loopback0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+RT-03#show interfaces tunnel0 | include protocol
+Tunnel0 is up, line protocol is up 
+  Tunnel protocol/transport IPv6
+     0 unknown protocol drops
+RT-03#show interfaces tunnel0 | include protocol
+Tunnel0 is up, line protocol is up 
+  Tunnel protocol/transport IPv6
+     0 unknown protocol drops
+RT-03#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-03(config)#router ospf 2
+RT-03(config-router)#router-id 33.33.33.33
+RT-03(config-router)#network 13.13.13.0 0.0.0.255 area 46
+RT-03(config-router)#exit
+RT-03(config)#router ospf 1
+RT-03(config-router)#router-id 3.3.3.3
+RT-03(config-router)#network 10.0.13.0 0.0.0.255 area 13
+RT-03(config-router)#network 10.0.23.0 0.0.0.255 area 0
+RT-03(config-router)#area 13 virtual-link 11.11.11.11
+RT-03(config-router)#exit
+RT-03(config)#router bgp 65003
+RT-03(config-router)#network 1.1.1.1 mask 255.255.255.255
+RT-03(config-router)#network 192.168.10.0 mask 255.255.255.0
+RT-03(config-router)#exit
+RT-03(config)#end
+RT-03#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+11.11.11.11       0   FULL/  -        00:00:35    10.0.13.1       OSPF_VL0
+11.11.11.11       1   FULL/DR         00:00:38    10.0.13.1       GigabitEthernet2
+RT-03#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      2.0.0.0/32 is subnetted, 1 subnets
+O IA     2.2.2.2 [110/3] via 10.0.13.1, 00:00:05, GigabitEthernet2
+      3.0.0.0/32 is subnetted, 1 subnets
+C        3.3.3.3 is directly connected, Loopback0
+      10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
+O        10.0.12.0/24 [110/2] via 10.0.13.1, 00:00:05, GigabitEthernet2
+C        10.0.13.0/24 is directly connected, GigabitEthernet2
+L        10.0.13.3/32 is directly connected, GigabitEthernet2
+C        10.0.23.0/24 is directly connected, GigabitEthernet3
+L        10.0.23.3/32 is directly connected, GigabitEthernet3
+C        10.0.34.0/24 is directly connected, GigabitEthernet4
+L        10.0.34.3/32 is directly connected, GigabitEthernet4
+      13.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        13.13.13.0/24 is directly connected, Tunnel0
+L        13.13.13.3/32 is directly connected, Tunnel0
+S     192.168.10.0/24 is directly connected, Tunnel0
+B     192.168.20.0/24 [20/0] via 10.0.34.4, 19:47:52
+RT-03#show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      2.0.0.0/32 is subnetted, 1 subnets
+O IA     2.2.2.2 [110/3] via 10.0.13.1, 00:00:06, GigabitEthernet2
+      10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
+O        10.0.12.0/24 [110/2] via 10.0.13.1, 00:00:06, GigabitEthernet2
+RT-03#show ip bgp
+BGP table version is 3, local router ID is 3.3.3.3
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   192.168.10.0     0.0.0.0                  0         32768 i
+ *>   192.168.20.0     10.0.34.4                0             0 65004 i
+RT-03#show interfaces tunnel0 | include protocol
+Tunnel0 is up, line protocol is up 
+  Tunnel protocol/transport IPv6
+     0 unknown protocol drops
+RT-03#show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (3.3.3.3) (Process ID 1)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+2.2.2.2           1   FULL/DR         00:00:38    9               GigabitEthernet3
+RT-03#show ipv6 route ospf
+IPv6 Routing Table - default - 7 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, H - NHRP, HG - NHRP registered
+       Hg - NHRP registration summary, HE - NHRP External, I1 - ISIS L1
+       I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary, D - EIGRP
+       EX - EIGRP external, ND - ND Default, NDp - ND Prefix, DCE - Destination
+       NDr - Redirect, RL - RPL, O - OSPF Intra, OI - OSPF Inter
+       OE1 - OSPF ext 1, OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1
+       ON2 - OSPF NSSA ext 2, la - LISP alt, lr - LISP site-registrations
+       ld - LISP dyn-eid, lA - LISP away, le - LISP extranet-policy
+       lp - LISP publications, ls - LISP destinations-summary, a - Application
+       m - OMP
+O   2000:57:11::1/128 [110/3]
+     via FE80::A8C1:ABFF:FEAE:2876, GigabitEthernet3
+O   2000:57:14::/64 [110/3]
+     via FE80::A8C1:ABFF:FEAE:2876, GigabitEthernet3
+O   2000:57:24::/64 [110/2]
+     via FE80::A8C1:ABFF:FEAE:2876, GigabitEthernet3
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 2
+
+
+RT-02>terminal length 0
+      ^
+% Invalid input detected at '^' marker.
+
+RT-02>show ip bgp summary
+BGP router identifier 2.2.2.2, local AS number 65002
+BGP table version is 3, main routing table version 3
+2 network entries using 496 bytes of memory
+2 path entries using 272 bytes of memory
+2/2 BGP path/bestpath attribute entries using 592 bytes of memory
+2 BGP AS-PATH entries using 64 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 1424 total bytes of memory
+BGP activity 2/0 prefixes, 2/0 paths, scan interval 60 secs
+2 networks peaked at 05:44:13 Feb 11 2026 UTC (00:00:20.781 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+1.1.1.1         4        65001       0       0        1    0    0 never    Idle
+10.0.23.3       4        65003    1311    1313        3    0    0 19:49:00        2
+RT-02>show ip bgp
+BGP table version is 3, local router ID is 2.2.2.2
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   192.168.10.0     10.0.23.3                0             0 65003 i
+ *>   192.168.20.0     10.0.23.3                              0 65003 65004 i
+RT-02>show ip route 1.1.1.1
+% Network not in table
+RT-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 1
+
+
+RT-01>terminal length 0
+RT-01>show ip route 2.2.2.2
+% Network not in table
+RT-01>show ip bgp summary
+BGP router identifier 1.1.1.1, local AS number 65001
+BGP table version is 2, main routing table version 2
+1 network entries using 248 bytes of memory
+1 path entries using 136 bytes of memory
+1/1 BGP path/bestpath attribute entries using 296 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 680 total bytes of memory
+BGP activity 1/0 prefixes, 1/0 paths, scan interval 60 secs
+1 networks peaked at 09:55:17 Feb 10 2026 UTC (19:49:23.822 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+2.2.2.2         4        65002       0       0        1    0    0 never    Idle
+RT-01>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+C        1.1.1.1 is directly connected, Loopback0
+      13.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        13.13.13.0/24 is directly connected, Tunnel0
+L        13.13.13.1/32 is directly connected, Tunnel0
+      192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.10.0/24 is directly connected, GigabitEthernet2
+L        192.168.10.1/32 is directly connected, GigabitEthernet2
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 5
+[?2004hSV-01:~# ping -c 3 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=2 Destination Host Unreachable
+From 192.168.10.1 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.20.200 ping statistics ---
+3 packets transmitted, 0 received, +2 errors, 100% packet loss, time 2063ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

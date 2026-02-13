@@ -1,0 +1,16 @@
+username: admin
+
+common_srl_subscriptions: &common_srl_subs
+  skip-verify: true
+  insecure: false
+  password: NokiaSrl1!
+
+targets:
+  172.16.0.251: *common_srl_subs
+  172.16.0.252: *common_srl_subs
+
+set-replace-path:
+  - /network-instance[name=default]/protocols/ospf/instance[name=main]/area[area-id=0.0.0.0]/interface[interface-name=lo0.0]/admin-state
+
+set-replace-value:
+  - enable

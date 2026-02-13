@@ -1,0 +1,210 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+Session ID: 73e92c4335dc504970f467a7b8cb15f5e348263ea85d0d28102636be5c78a97a
+Trace ID: 86d0f087d6b25cadbf20955951d316e9
+nc_shi-001-cd5wg@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# cat /usr/local/bin/mabd.py
+[?2004l#!/usr/bin/env python3
+import configparser, subprocess, time, re, os, sys
+
+CFG_PATH = "/config/mab.conf"
+LOG_PATH = "/var/log/netcon/auth.log"
+RADIUS_SERVER = "192.168.20.10"
+RADIUS_PORT = 1812
+NAS_IP = "192.168.20.2"
+
+# Fixed IoT MAC (also set in iot container)
+IOT_MAC = "02:42:ac:10:00:c8"
+IOT_USER = "mab-0242ac1000c8"
+
+def log(msg: str) -> None:
+    os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(f"[mabd] {msg}\n")
+
+def read_secret() -> str:
+    cp = configparser.ConfigParser()
+    cp.read(CFG_PATH)
+    return cp.get("RADIUS", "secret", fallback="")
+
+def radclient_attempt(secret: str) -> bool:
+    attrs = "\n".join([
+        f'User-Name = "{IOT_USER}"',
+        'User-Password = "mab"',
+        f'Calling-Station-Id = "{IOT_MAC.replace(":", "-")}"',
+        f'NAS-IP-Address = {NAS_IP}',
+        'Service-Type = Framed-User',
+        ''
+    ])
+    cmd = ["radclient", "-x", f"{RADIUS_SERVER}:{RADIUS_PORT}", "auth", secret]
+    p = subprocess.run(cmd, input=attrs.encode(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    out = p.stdout.decode(errors="replace")
+    log("radclient output: " + out.strip().replace("\n", " | "))
+    return "Access-Accept" in out
+
+def main():
+    # Wait a bit for network and RADIUS
+    time.sleep(4)
+    log("MAB daemon started; waiting for IOT traffic to appear")
+
+    # simple trigger: wait until we see a frame from IOT on eth2
+    seen = False
+    while not seen:
+        try:
+            # tcpdump one packet from eth2 (may block)
+            td = subprocess.run(["timeout", "2", "tcpdump", "-e", "-n", "-i", "eth2", "-c", "1"],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            out = td.stdout.decode(errors="replace").lower()
+            if IOT_MAC.lower() in out:
+                seen = True
+                log("detected IOT MAC on eth2; starting MAB attempts")
+            else:
+                time.sleep(1)
+        except Exception as e:
+            log(f"tcpdump error: {e}")
+            time.sleep(1)
+
+    while True:
+        secret = read_secret().strip()
+        if not secret:
+            log("secret missing in mab.conf; retrying")
+            time.sleep(3)
+            continue
+        ok = radclient_attempt(secret)
+        if ok:
+            log("MAB Access-Accept; allowing IOT MAC in bridge")
+            subprocess.run(["/usr/local/bin/tr-mgmt", "br0", "allow_mac", IOT_MAC], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            break
+        else:
+            log("MAB failed (Access-Reject or error); retrying in 5s")
+            time.sleep(5)
+
+    # keep running for logs
+    while True:
+        time.sleep(60)
+
+if __name__ == "__main__":
+    main()
+[?2004hroot@auth:/# cat /usr/local/bin/tr-mgmt
+[?2004l#!/bin/bash
+set -euo pipefail
+
+BR="${1:?bridge iface required}"
+ACTION="${2:-}"
+
+TABLE="tr-mgmt-${BR}"
+
+table_def=$(cat <<EOI
+table bridge ${TABLE} {
+  set allowed_macs {
+    type ether_addr
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+
+    # Always allow EAPOL (802.1X)
+    ether type 0x888e accept
+
+    # Allow traffic to/from authorized MACs
+    ether saddr @allowed_macs accept
+    ether daddr @allowed_macs accept
+  }
+}
+EOI
+)
+
+case "${ACTION}" in
+  block_all)
+    nft delete table bridge "${TABLE}" 2>/dev/null || true
+    echo "${table_def}" | nft -f -
+    echo "[tr-mgmt] ${BR}: block_all applied"
+    ;;
+  allow_mac)
+    MAC="${3:?mac required}"
+    nft add element bridge "${TABLE}" allowed_macs "{ ${MAC} }" 2>/dev/null || true
+    echo "[tr-mgmt] ${BR}: allowed ${MAC}"
+    ;;
+  allow_all)
+    nft delete table bridge "${TABLE}" 2>/dev/null || true
+    # allow all by no table (bridge forwarding default)
+    echo "[tr-mgmt] ${BR}: allow_all"
+    ;;
+  *)
+    echo "Usage: tr-mgmt <bridge> {block_all|allow_mac <mac>|allow_all}" >&2
+    exit 2
+    ;;
+esac
+[?2004hroot@auth:/# echo 'User-Name=mab-0242ac1000c8,User-Password=mab,Calling-Station-IId=02-42-ac-10-00-c8,NAS-IP-Address=192.168.20.2,Service-Type=Framed-User,Messagee-Authenticator=0x00' | radclient -x 192.168.20.10:1812 auth netcon123 2>&1
+[?2004lSent Access-Request Id 138 from 0.0.0.0:52679 to 192.168.20.10:1812 length 105
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	Calling-Station-Id = "02-42-ac-10-00-c8"
+	NAS-IP-Address = 192.168.20.2
+	Service-Type = Framed-User
+	Message-Authenticator = 0x00
+	Cleartext-Password = "mab"
+Received Access-Accept Id 138 from 192.168.20.10:1812 to 192.168.20.2:52679 length 28
+	Reply-Message = "MAB OK"
+[?2004hroot@auth:/# radtest -x mab-0242ac1000c8 mab 192.168.20.10 0 netcon123 2>&1
+[?2004lSent Access-Request Id 241 from 0.0.0.0:38656 to 192.168.20.10:1812 length 86
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	NAS-IP-Address = 100.64.0.65
+	NAS-Port = 0
+	Message-Authenticator = 0x00
+	Cleartext-Password = "mab"
+Received Access-Accept Id 241 from 192.168.20.10:1812 to 192.168.20.2:38656 length 28
+	Reply-Message = "MAB OK"
+[?2004hroot@auth:/# echo 'User-Name = mab-0242ac1000c8' > /tmp/mab-test.txt && echo 'Useer-Password = mab' >> /tmp/mab-test.txt && echo 'Message-Authenticator = 0x00' >>> /tmp/mab-test.txt && echo 'NAS-IP-Address = 192.168.20.2' >> /tmp/mab-test.txt  && radclient -x -f /tmp/mab-test.txt 192.168.20.10:1812 auth netcon123 2>&1
+[?2004lSent Access-Request Id 43 from 0.0.0.0:44970 to 192.168.20.10:1812 length 80
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	Message-Authenticator = 0x00
+	NAS-IP-Address = 192.168.20.2
+	Cleartext-Password = "mab"
+Received Access-Accept Id 43 from 192.168.20.10:1812 to 192.168.20.2:44970 length 28
+	Reply-Message = "MAB OK"
+[?2004hroot@auth:/# radclient --help 2>&1 | head -30
+[?2004lradclient: invalid option -- '-'
+Usage: radclient [options] server[:port] <command> [<secret>]
+  <command>              One of auth, acct, status, coa, disconnect or auto.
+  -4                     Use IPv4 address of server
+  -6                     Use IPv6 address of server.
+  -c <count>             Send each packet 'count' times.
+  -d <raddb>             Set user dictionary directory (defaults to /etc/freeradius/3.0).
+  -D <dictdir>           Set main dictionary directory (defaults to /usr/share/freeradius).
+  -f <file>[:<file>]     Read packets from file, not stdin.
+                         If a second file is provided, it will be used to verify responses
+  -F                     Print the file name, packet number and reply code.
+  -h                     Print usage help information.
+  -n <num>               Send N requests/s
+  -p <num>               Send 'num' packets from a file in parallel.
+  -q                     Do not print anything out.
+  -r <retries>           If timeout, retry sending the packet 'retries' times.
+  -s                     Print out summary information of auth results.
+  -S <file>              read secret from file, not command line.
+  -t <timeout>           Wait 'timeout' seconds before retrying (may be a floating point number).
+  -v                     Show program version information.
+  -x                     Debugging mode.
+  -P <proto>             Use proto (tcp or udp) for transport.
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

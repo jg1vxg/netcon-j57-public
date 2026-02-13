@@ -1,0 +1,655 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 326e2d45e95391af9a4c1bcc4f8c412336a84d397021582d34f7aa377cfe8732
+Trace ID: 7d803ff791462d4ddff29121c5c79b3f
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#serviceout
+RT-02#
+===== RT-02 SHOW MAINTENANCE UNIT System =====
+show maintenance unit System
+Unit Name: System
+   Origin: Built-in
+   Status: Entering Maintenance
+   Unit Profile: Default
+   Time Since Last State Change: 0:00:02 ago
+   Bgp Groups: 
+     AllBgpNeighborVrf-default
+   Interface Groups: 
+     AllEthernetInterface
+   History: 
+    2026-02-11 00:18:21  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:02 ago
+    2026-02-11 00:16:51  old state: 'maintenanceModeExit' to new state: 'active' 0:01:32 ago
+    2026-02-11 00:16:51  old state: 'underMaintenance' to new state: 'maintenanceModeExit' 0:01:32 ago
+    2026-02-11 00:16:49  old state: 'maintenanceModeEnter' to new state: 'underMaintenance' 0:01:34 ago
+    2026-02-11 00:15:38  old state: 'active' to new state: 'maintenanceModeEnter' 0:02:45 ago
+
+RT-02#
+===== RT-02 SHOW BGP IPv4 DETAIL =====
+show ip bgp detail
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65002
+BGP routing table entry for 10.1.0.0/24
+ Paths: 1 available
+  65001
+    fe80::a8c1:abff:fed0:8620%Et1 from fe80::a8c1:abff:fed0:8620%Et1 (10.0.0.2)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:17:21 ago, valid, external, best
+      Rx SAFI: Unicast
+BGP routing table entry for 10.2.0.0/24
+ Paths: 1 available
+  65004
+    fe80::a8c1:abff:fe42:7e17%Et2 from fe80::a8c1:abff:fe42:7e17%Et2 (10.0.0.4)
+      Origin IGP, metric 0, localpref 100, IGP metric 1, weight 0, tag 0
+      Received 09:17:21 ago, valid, external, best
+      Rx SAFI: Unicast
+RT-02#
+===== RT-02 SHOW BGP PEER NETCON =====
+show ip bgp peer-group NETCON advertised-routes
+% Invalid input
+RT-02#
+===== RT-02 SHOW ROUTE-MAP - ALL =====
+show route-map | include .
+route-map PERMIT_ALL permit 10
+  Description:
+  Match clauses:
+    match ip address prefix-list ALL_ROUTE
+  SubRouteMap:
+  Set clauses:
+RT-02#
+===== RT-02 SHOW MAINTENANCE BGP PROFILE =====
+show running-config all section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+maintenance
+   unit System
+      quiesce
+router bgp 65002
+   maintenance receiver route-map default local-preference 0
+   address-family evpn
+      no designated-forwarder election candidate maintenance excluded
+      no designated-forwarder election maintenance local hold-time
+RT-02#
+===== RT-02 SHOW RC ROUTER BGP =====
+show running-config all section router bgp
+router bgp 65002
+   bgp trace neighbor all
+   bgp trace route-key all
+   bgp asn notation asplain
+   vpn layer-3 export paths all
+   no command clear all disabled
+   bgp labeled-unicast rib tunnel
+   no shutdown
+   no bgp control-plane-filter default-allow
+   router-id 10.0.0.2
+   bgp convergence time 300
+   bgp convergence slow-peer time 90
+   no bgp confederation identifier
+   no update wait-for-convergence
+   no update wait-install
+   bgp log-neighbor-changes
+   bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   no bgp default ipv6-unicast
+   no bgp missing-policy direction in action
+   no bgp missing-policy direction out action
+   timers bgp 3 9 min-hold-time 3 send-failure hold-time 240
+   distance bgp 200 200 200
+   graceful-restart restart-time 300
+   graceful-restart stalepath-time 300
+   bgp restart hitless
+   no bgp allowas-in
+   no bgp cluster-id
+   no rd auto
+   no route-target export evpn ipv4 filter
+   no route-target export evpn ipv6 filter
+   no route-target export vpn-ipv4 filter
+   no route-target export vpn-ipv6 filter
+   bgp client-to-client reflection
+   default graceful-restart
+   graceful-restart-helper
+   bgp peer-mac-resolution-timeout 0
+   bgp enforce-first-as
+   no bgp fec skip in-place update
+   no bgp fec in-place update event drain-undrain
+   no bgp fec in-place update event peer-init
+   no bgp fec in-place update timeout
+   no bgp route install-map
+   no ip access-group
+   no ipv6 access-group
+   no bgp transport listen-port
+   no bgp transport ipv4 mss
+   no bgp transport ipv6 mss
+   no bgp transport pmtud
+   bgp transport qos dscp 48
+   no default-metric
+   maintenance receiver route-map default local-preference 0
+   bgp always-compare-med
+   no bgp bestpath med missing-as-worst
+   no bgp bestpath med confed
+   no bgp route-reflector preserve-attributes
+   maximum-paths 64 ecmp 128
+   bgp additional-paths receive
+   default bgp additional-paths send
+   dynamic peer max 1000
+   bgp bestpath as-path multipath-relax
+   no bgp bestpath as-path ignore
+   no bgp bestpath d-path
+   no bgp bestpath next-hop resolution tunnel nexthop-group ecmp disabled
+   no bgp bestpath skip next-hop igp-cost
+   no bgp bestpath next-hop igp-cost igp-preference post-metric
+   no bgp bestpath skip aigp-metric
+   no bgp bestpath skip source-vrf
+   no bgp bestpath skip peer type ebgp ibgp
+   no bgp aspath-cmp-include-nexthop
+   bgp bestpath ecmp-fast
+   no bgp bestpath tie-break age
+   no bgp bestpath tie-break router-id
+   no bgp bestpath tie-break originator-id
+   no bgp bestpath tie-break cluster-list-length
+   no bgp advertise-inactive
+   no bgp auto-local-addr
+   no bgp next-hop-unchanged
+   no bgp aggregate-route community inheritance loose
+   no bgp bestpath origin-as validity
+   no next-hop labeled-unicast originate lfib-backup uninstall-delay
+   no next-hop labeled-unicast originate lfib-backup ip-forwarding
+   no neighbor default received attribute discard
+   no neighbor default out attribute discard
+   neighbor NETCON peer group
+   no neighbor NETCON remote-as
+   no neighbor NETCON import-localpref
+   no neighbor NETCON export-localpref
+   no neighbor NETCON next-hop-self
+   no neighbor NETCON next-hop-peer
+   no neighbor NETCON next-hop-unchanged
+   no neighbor NETCON shutdown
+   no neighbor NETCON remove-private-as
+   no neighbor NETCON link-bandwidth update-delay
+   no neighbor NETCON as-path prepend-own disabled
+   no neighbor NETCON as-path remote-as replace out
+   no neighbor NETCON local-as
+   no neighbor NETCON weight
+   no neighbor NETCON out-delay
+   no neighbor NETCON passive
+   no neighbor NETCON transport remote-port
+   no neighbor NETCON update-source
+   no neighbor NETCON dont-capability-negotiate
+   no neighbor NETCON bfd
+   no neighbor NETCON bfd interval
+   no neighbor NETCON local-v4-addr
+   no neighbor NETCON local-v6-addr
+   no neighbor NETCON auto-local-addr
+   default neighbor NETCON monitoring
+   no neighbor NETCON next-hop-v6-addr
+   no neighbor NETCON description
+   no neighbor NETCON allowas-in
+   neighbor NETCON rib-in pre-policy retain
+   no neighbor NETCON ebgp-multihop
+   no neighbor NETCON ttl maximum-hops
+   no neighbor NETCON route-reflector-client
+   no neighbor NETCON route-reflector cluster-id
+   no neighbor NETCON session tracker
+   no neighbor NETCON timers
+   no neighbor NETCON route-map in
+   default neighbor NETCON graceful-restart
+   default neighbor NETCON graceful-restart-helper
+   neighbor NETCON additional-paths receive
+   no neighbor NETCON additional-paths send
+   neighbor NETCON route-to-peer
+   no neighbor NETCON route-map out
+   no neighbor NETCON password
+   no neighbor NETCON default-originate
+   neighbor NETCON enforce-first-as
+   no neighbor NETCON metric-out
+   no neighbor NETCON idle-restart-timer
+   no neighbor NETCON received attribute discard
+   no neighbor NETCON out attribute discard
+   no neighbor NETCON send-community
+   neighbor NETCON maximum-routes 256000 warning-limit 80 percent
+   no neighbor NETCON maximum-accepted-routes
+   neighbor NETCON maximum-advertised-routes 0
+   no neighbor NETCON missing-policy address-family all direction in action
+   no neighbor NETCON missing-policy address-family all direction out action
+   no neighbor NETCON peer-tag in
+   no neighbor NETCON peer-tag out
+   no neighbor NETCON link-bandwidth
+   no neighbor NETCON link-bandwidth adjust auto
+   no neighbor NETCON route refresh demarcated stale-path removal
+   default neighbor NETCON rpki origin-validation
+   default neighbor NETCON rpki origin-validation send
+   no neighbor NETCON remove-private-as ingress
+   default neighbor NETCON peer segment node
+   default neighbor NETCON rib-in delay
+   bgp redistribute-internal
+   no redistribute connected
+   no redistribute isis
+   no redistribute ospf match internal
+   no redistribute ospf match external
+   no redistribute ospf match nssa-external
+   no redistribute ospfv3 match internal
+   no redistribute ospfv3 match external
+   no redistribute ospfv3 match nssa-external
+   no redistribute static
+   no redistribute rip
+   no redistribute aggregate
+   no redistribute attached-host
+   no redistribute dynamic
+   no redistribute bgp
+   no redistribute user
+   neighbor interface Et1 peer-group NETCON remote-as 65001
+   neighbor interface Et2 peer-group NETCON remote-as 65004
+   no bgp rib bestpaths monitoring
+   no next-hop resolution route
+   no ucmp mode
+   ucmp link-bandwidth update-delay 0
+   no ucmp link-bandwidth user weight fallback
+   no ucmp link-bandwidth encoding-weighted
+   no ucmp link-bandwidth recursive
+   ucmp fec threshold trigger 50 clear 40 warning-only
+   no monitoring port
+   monitoring received routes pre-policy
+   monitoring received routes post-policy
+   monitoring received routes address-family ipv4 unicast
+   monitoring received routes address-family ipv6 unicast
+   no monitoring received routes address-family ipv6 labeled-unicast
+   no monitoring received routes address-family vpn-ipv4
+   no monitoring received routes address-family vpn-ipv6
+   no monitoring bgp rib bestpaths
+   no monitoring received routes address-family flow-spec ipv4
+   no monitoring received routes address-family flow-spec ipv6
+   monitoring timestamp send-time
+   no monitoring qos dscp
+   monitoring statistics interval 30 seconds
+   no bgp monitoring
+   !
+   address-family evpn
+      no route export ethernet-segment ip mass-withdraw
+      no route import ethernet-segment ip mass-withdraw
+      no route type ethernet-segment route-target auto
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      neighbor default encapsulation vxlan
+      next-hop mpls resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-connected
+      next-hop vxlan resolution ribs system-unicast-rib
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON default-route
+      no neighbor NETCON additional-paths send
+      no neighbor NETCON next-hop-unchanged
+      no neighbor NETCON domain remote
+      no neighbor NETCON next-hop-self received-evpn-routes route-type ip-prefix
+      no neighbor NETCON next-hop-self received-evpn-routes route-type ip-prefix inter-domain
+      no domain identifier
+      no domain identifier remote
+      no domain identifier attach
+      no encapsulation vxlan layer-3 set next-hop igp-cost
+      no next-hop resolution disabled
+      no route import match-failure action discard
+      no vpn client ibgp attribute tunneling
+      no designated-forwarder election candidate maintenance excluded
+      no designated-forwarder election maintenance local hold-time
+      no neighbor default next-hop-self received-evpn-routes route-type ip-prefix
+      no neighbor default next-hop-self received-evpn-routes route-type ip-prefix inter-domain
+      host-flap detection window 180.0 threshold 5
+      route type smet advertised-by designated-forwarder
+      no layer-2 fec in-place update
+      no route import overlay-index gateway
+   !
+   address-family flow-spec ipv4
+      no bgp skip rib-install bestpath-selection
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      default neighbor NETCON activate
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no route-target redirect vrf lpm
+   !
+   address-family flow-spec ipv6
+      no bgp skip rib-install bestpath-selection
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      default neighbor NETCON activate
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no route-target redirect vrf lpm
+   !
+   address-family flow-spec vpn-ipv4
+      default neighbor NETCON activate
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+   !
+   address-family flow-spec vpn-ipv6
+      default neighbor NETCON activate
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+   !
+   address-family ipv4
+      no bgp additional-paths install
+      no bgp next-hop address-family ipv6
+      no bgp skip rib-install bestpath-selection
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      no neighbor default next-hop-self
+      no bgp route install-map
+      no next-hop resolution disabled
+      next-hop resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-unicast-rib
+      no next-hop originate tunnel type udp
+      neighbor NETCON activate
+      no neighbor NETCON route-flap-damping 
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      neighbor NETCON route-map PERMIT_ALL in
+      neighbor NETCON route-map PERMIT_ALL out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON prefix-list in
+      no neighbor NETCON prefix-list out
+      no neighbor NETCON default-originate
+      no neighbor NETCON additional-paths send
+      neighbor NETCON next-hop address-family ipv6 originate
+      no neighbor NETCON next-hop-unchanged
+      no neighbor NETCON next-hop-self
+      no neighbor NETCON path-attribute as-path as-sets treat-as-withdraw
+      default neighbor NETCON aigp-session
+      default neighbor NETCON next-hop labeled-unicast originate
+      default neighbor NETCON forwarding failover trigger session
+      default neighbor NETCON next-hop resolution ribs ignore udp-tunnel
+      default neighbor NETCON next-hop labeled-unicast originate lfib-backup ip-forwarding
+      default neighbor NETCON multi-path
+      aigp-session ibgp
+      aigp-session confederation
+      no aigp-session ebgp
+   !
+   address-family ipv4 labeled-unicast
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      no neighbor default next-hop-self
+      no next-hop resolution disabled
+      next-hop resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-connected
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON additional-paths send
+      no neighbor NETCON next-hop-unchanged
+      no neighbor NETCON next-hop-self
+      no neighbor NETCON next-hop-self source-interface
+      default neighbor NETCON aigp-session
+      default neighbor NETCON multi-path
+      no lfib entry installation skipped
+      label local-termination implicit-null
+      aigp-session ibgp
+      aigp-session confederation
+      no aigp-session ebgp
+   !
+   address-family ipv4 multicast
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp next-hop-unchanged
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON prefix-list in
+      no neighbor NETCON prefix-list out
+      no neighbor NETCON next-hop-unchanged
+   !
+   address-family ipv4 sr-te
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      default neighbor NETCON activate
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+   !
+   address-family ipv6
+      no bgp skip rib-install bestpath-selection
+      no bgp additional-paths install
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      no neighbor default next-hop-self
+      no bgp route install-map
+      no next-hop resolution disabled
+      next-hop resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-unicast-rib
+      next-hop 6pe resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib
+      no next-hop originate tunnel type udp
+      default neighbor NETCON activate
+      no neighbor NETCON route-flap-damping 
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON prefix-list in
+      no neighbor NETCON prefix-list out
+      no neighbor NETCON default-originate
+      no neighbor NETCON additional-paths send
+      no neighbor NETCON next-hop-unchanged
+      no neighbor NETCON next-hop-self
+      no neighbor NETCON path-attribute as-path as-sets treat-as-withdraw
+      default neighbor NETCON aigp-session
+      default neighbor NETCON next-hop labeled-unicast originate
+      default neighbor NETCON forwarding failover trigger session
+      default neighbor NETCON next-hop resolution ribs ignore udp-tunnel
+      default neighbor NETCON next-hop labeled-unicast originate lfib-backup ip-forwarding
+      default neighbor NETCON next-hop resolution v4-mapped-v6 translation
+      default neighbor NETCON multi-path
+      aigp-session ibgp
+      aigp-session confederation
+      no aigp-session ebgp
+   !
+   address-family ipv6 labeled-unicast
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      no neighbor default next-hop-self
+      no next-hop resolution disabled
+      next-hop resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-connected
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON additional-paths send
+      no neighbor NETCON next-hop-unchanged
+      no neighbor NETCON next-hop-self
+      no neighbor NETCON next-hop-self source-interface
+      default neighbor NETCON aigp-session
+      default neighbor NETCON next-hop resolution v4-mapped-v6 translation
+      default neighbor NETCON multi-path
+      no lfib entry installation skipped
+      label local-termination implicit-null
+      aigp-session ibgp
+      aigp-session confederation
+      no aigp-session ebgp
+   !
+   address-family ipv6 multicast
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp next-hop-unchanged
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON prefix-list in
+      no neighbor NETCON prefix-list out
+      no neighbor NETCON next-hop-unchanged
+   !
+   address-family ipv6 sr-te
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      default neighbor NETCON activate
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+   !
+   address-family link-state
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      default neighbor NETCON activate
+   !
+   address-family mvpn-ipv4
+      default neighbor NETCON activate
+      no rsvp p2mp tunnel profile
+   !
+   address-family path-selection
+      bgp additional-paths receive
+      no bgp additional-paths send
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      no neighbor NETCON additional-paths send
+   !
+   address-family rt-membership
+      default neighbor NETCON activate
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON default-route-target
+      no neighbor NETCON default-route-target encoding origin-as omit
+      no neighbor NETCON nlri support length
+      no neighbor default nlri support length
+   !
+   address-family vpls
+      default neighbor NETCON activate
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+   !
+   address-family vpn-ipv4
+      no bgp next-hop address-family ipv6 originate
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      next-hop resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-connected
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON default-route
+      no neighbor NETCON additional-paths send
+      no neighbor NETCON next-hop address-family ipv6
+      no neighbor NETCON next-hop-unchanged
+      no next-hop resolution ribs vrf-unicast-rib
+      no next-hop resolution ribs udp-tunnel
+      no next-hop originate tunnel type udp
+      no mpls label allocation disabled
+      no domain identifier
+      no neighbor default encapsulation mpls next-hop-self received-vpnv4-routes
+      no next-hop resolution disabled
+      no route import match-failure action discard
+      no vpn client ibgp attribute tunneling
+   !
+   address-family vpn-ipv6
+      no bgp missing-policy direction in action
+      no bgp missing-policy direction out action
+      bgp additional-paths receive
+      no bgp additional-paths send
+      no bgp next-hop-unchanged
+      next-hop resolution ribs tunnel-rib colored system-colored-tunnel-rib tunnel-rib system-tunnel-rib system-connected
+      default neighbor NETCON activate
+      neighbor NETCON additional-paths receive
+      default neighbor NETCON graceful-restart
+      no neighbor NETCON route-map in
+      no neighbor NETCON route-map out
+      no neighbor NETCON rcf in
+      no neighbor NETCON rcf out
+      no neighbor NETCON default-route
+      no neighbor NETCON additional-paths send
+      no neighbor NETCON next-hop-unchanged
+      no next-hop resolution ribs vrf-unicast-rib
+      no next-hop resolution ribs udp-tunnel
+      no next-hop originate tunnel type udp
+      no mpls label allocation disabled
+      no domain identifier
+      no neighbor default encapsulation mpls next-hop-self received-vpnv6-routes
+      no next-hop resolution disabled
+      no route import match-failure action discard
+      no vpn client ibgp attribute tunneling
+   !
+   vrf default
+      neighbor NETCON route-target export evpn ipv4 filter
+      neighbor NETCON route-target export evpn ipv6 filter
+      neighbor NETCON route-target export vpn-ipv4 filter
+      neighbor NETCON route-target export vpn-ipv6 filter
+      no default-route export evpn
+      no default-route export vpn-ipv4
+      no default-route export vpn-ipv6
+      no bgp rib bestpaths monitoring
+      no bgp rib received routes monitoring disabled
+      !
+      address-family ipv4
+         neighbor NETCON route-target export evpn ipv4 filter
+         neighbor NETCON route-target export vpn-ipv4 filter
+         no default-route export evpn
+         no default-route export vpn-ipv4
+      !
+      address-family ipv6
+         neighbor NETCON route-target export evpn ipv6 filter
+         neighbor NETCON route-target export vpn-ipv6 filter
+         no default-route export evpn
+         no default-route export vpn-ipv6
+   !
+   rpki origin-validation
+      no ebgp
+      no ebgp send
+      no ibgp
+      no ibgp send
+      no validation wait-for-roa-sync
+      no validation route-map
+      no redistributed
+      no redistributed validation route-map
+RT-02#servicein
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

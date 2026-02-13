@@ -1,0 +1,119 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/investigate-srl3.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# RT-01
+send "1\r"
+sleep 8
+
+# Enter bash from SR Linux CLI
+send "bash\r"
+sleep 3
+expect -re "\\$|#"
+sleep 1
+
+send "echo '=== RT-01 BGP CONFIG ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info network-instance default protocols bgp' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-01 BGP NEIGHBOR ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'show network-instance default protocols bgp neighbor' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-01 ROUTING POLICY ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info routing-policy' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-01 INTERFACE ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info interface ethernet-1/1' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-01 NETWORK INSTANCE ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info network-instance default' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+# Exit bash and exit SR Linux
+send "exit\r"
+sleep 2
+send "quit\r"
+expect "Your select:"
+
+# RT-02
+send "2\r"
+sleep 8
+
+send "bash\r"
+sleep 3
+expect -re "\\$|#"
+sleep 1
+
+send "echo '=== RT-02 BGP CONFIG ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info network-instance default protocols bgp' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-02 BGP NEIGHBOR ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'show network-instance default protocols bgp neighbor' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-02 ROUTING POLICY ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info routing-policy' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-02 INTERFACE ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info interface ethernet-1/1' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "echo '=== RT-02 NETWORK INSTANCE ==='\r"
+expect -re "\\$|#"
+sleep 1
+
+send "sr_cli 'info network-instance default' 2>&1\r"
+expect -re "\\$|#"
+sleep 3
+
+send "exit\r"
+sleep 2
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

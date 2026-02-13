@@ -1,0 +1,340 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 86f97d0d74fdf830f5049d5e56eb40d4b1c7de643c0064551b06c2cbc3abdab9
+Trace ID: ddf0d4bf3abe758e2d224d667e224b12
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:24:38 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:26:13.100 UTC
+RP/0/RP0/CPU0:RT-01#configure terminal
+Wed Feb 11 06:26:14.198 UTC
+RP/0/RP0/CPU0:RT-01(config)#segment-routing
+RP/0/RP0/CPU0:RT-01(config-sr)#srv6
+RP/0/RP0/CPU0:RT-01(config-srv6)#locators
+RP/0/RP0/CPU0:RT-01(config-srv6-locators)#locator J57
+RP/0/RP0/CPU0:RT-01(config-srv6-locator)#prefix fcbb:bb00:1::/48
+RP/0/RP0/CPU0:RT-01(config-srv6-locator)#commit
+Wed Feb 11 06:26:17.414 UTC
+RP/0/RP0/CPU0:RT-01(config-srv6-locator)#end
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 2
+Last login: Wed Feb 11 06:19:54 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#terminal length 0
+Wed Feb 11 06:26:25.187 UTC
+RP/0/RP0/CPU0:RT-02#configure terminal
+Wed Feb 11 06:26:26.239 UTC
+RP/0/RP0/CPU0:RT-02(config)#segment-routing
+RP/0/RP0/CPU0:RT-02(config-sr)#srv6
+RP/0/RP0/CPU0:RT-02(config-srv6)#locators
+RP/0/RP0/CPU0:RT-02(config-srv6-locators)#locator J57
+RP/0/RP0/CPU0:RT-02(config-srv6-locator)#prefix fcbb:bb00:2::/48
+RP/0/RP0/CPU0:RT-02(config-srv6-locator)#commit
+Wed Feb 11 06:26:28.661 UTC
+RP/0/RP0/CPU0:RT-02(config-srv6-locator)#end
+RP/0/RP0/CPU0:RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+Last login: Wed Feb 11 06:24:55 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-03#terminal length 0
+Wed Feb 11 06:26:36.383 UTC
+RP/0/RP0/CPU0:RT-03#configure terminal
+Wed Feb 11 06:26:37.511 UTC
+RP/0/RP0/CPU0:RT-03(config)#segment-routing
+RP/0/RP0/CPU0:RT-03(config-sr)#srv6
+RP/0/RP0/CPU0:RT-03(config-srv6)#locators
+RP/0/RP0/CPU0:RT-03(config-srv6-locators)#locator J57
+RP/0/RP0/CPU0:RT-03(config-srv6-locator)#prefix fcbb:bb00:3::/48
+RP/0/RP0/CPU0:RT-03(config-srv6-locator)#commit
+Wed Feb 11 06:26:40.177 UTC
+RP/0/RP0/CPU0:RT-03(config-srv6-locator)#end
+RP/0/RP0/CPU0:RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:26:11 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:26:57.183 UTC
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 sid
+Wed Feb 11 06:26:58.237 UTC
+
+*** Locator: 'J57' *** 
+
+SID                         Behavior          Identification                    Owner               State  RW
+--------------------------  ----------------  --------------------------------  ------------------  -----  --
+fcbb:bb00:1::               uN (PSP/USD)      'default':1                       sidmgr              InUse  Y 
+fcbb:bb00:1:e000::          uA (PSP/USD)      [Gi0/0/0/1, Link-Local]:0         isis-1              InUse  Y 
+fcbb:bb00:1:e001::          uDT4              'NETCON'                          bgp-65100           InUse  Y 
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 manager
+Wed Feb 11 06:26:59.303 UTC
+Parameters:
+  SRv6 Enabled: Yes
+  SRv6 Operational Mode: 
+    Micro-segment:
+      SID Base Block: fcbb:bb00::/24
+  Encapsulation:
+    Source Address:
+      Configured: 1:1:1::1
+      Default: 1:1:1::1
+    Hop-Limit: Default 
+    Traffic-class: Default 
+  SID Formats:
+    f3216 <32B/16NFA> (2)
+      uSID LIB Range:
+        LIB Start   : 0xe000
+        ELIB Start  : 0xfe00
+      uSID WLIB Range:
+        EWLIB Start : 0xfff7
+Summary:
+  Number of Locators: 1 (1 operational)
+  Number of SIDs: 2 (0 stale)
+  Max SID resources: 9000
+  Number of free SID resources: 8998
+  OOR:
+    Thresholds (resources): Green 450, Warning 270
+    Status: Resource Available
+        History: (0 cleared, 0 warnings, 0 full)
+    Block fcbb:bb00::/32:
+        Number of SIDs free: 7678
+        Max SIDs: 7680
+        Thresholds: Green 384, Warning 231
+        Status: Resource Available
+            History: (0 cleared, 0 warnings, 0 full)
+    Block fcbb:bbff::/32:
+        Number of SIDs free: 7680
+        Max SIDs: 7680
+        Thresholds: Green 384, Warning 231
+        Status: Resource Available
+            History: (0 cleared, 0 warnings, 0 full)
+Platform Capabilities:
+  SRv6: Yes
+  TILFA: Yes
+  Microloop-Avoidance: Yes
+  Endpoint behaviors: 
+    End.DX6
+    End.DX4
+    End.DT6
+    End.DT4
+    End.DT46
+    End.DX2
+    End.DT2U
+    End.DT2M
+    End (PSP/USD)
+    End.X (PSP/USD)
+    uN (shift)
+    uN (PSP/USD)
+    uA (shift)
+    uA (PSP/USD)
+    uDX6
+    uDX4
+    uDT6
+    uDT4
+    uDT46
+    uDX2
+    uDT2U
+    uDT2M
+    uB6 (Insert.Red)
+    uB6 (Encaps.Red)
+    uB6 (PSP/USD Insert.Red)
+    uB6 (PSP/USD Encaps.Red)
+    uTEF
+  Headend behaviors: 
+    T
+    H.Insert.Red
+    H.Encaps.Red
+    H.Encaps.L2.Red
+  Security rules: 
+    SEC-1
+    SEC-2
+    SEC-3
+  Counters: 
+    CNT-3
+  Signaled parameters: 
+    Max-SL          : 255
+    Max-End-Pop-SRH : 255
+    Max-H-Insert    : 10 sids
+    Max-H-Encap     : 10 sids
+    Max-End-D       : 255
+  Configurable parameters (under srv6): 
+    Ranges: 
+      LIB           : Yes
+      WLIB          : Yes
+    Encapsulation: 
+      Source Address: Yes
+      Hop-Limit     : value=Yes, propagate=Yes
+      Traffic-class : value=Yes, propagate=Yes
+  Default parameters (under srv6): 
+    Encapsulation: 
+      Hop-Limit     : value=0, propagate=No
+      Traffic-class : value=0, propagate=No
+  Max Locators: 16
+  Max SIDs: 9000
+  SID Holdtime: 3 mins
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast summary
+Wed Feb 11 06:27:01.418 UTC
+BGP router identifier 1.1.1.1, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 14
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer     bRIB/RIB     LabelVer    ImportVer    SendTblVer   StandbyVer
+Speaker           14            14            14            14            14             0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+3:3:3::3          0 65100      20      20           14    0    0 00:14:19          1
+
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast
+Wed Feb 11 06:27:02.532 UTC
+BGP router identifier 1.1.1.1, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 14
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65100:57 (default for vrf NETCON)
+Route Distinguisher Version: 14
+*> 100.100.100.0/24   0.0.0.0                  0         32768 i
+*>i200.200.200.0/24   3:3:3::3                 0    100      0 i
+
+Processed 2 prefixes, 2 paths
+RP/0/RP0/CPU0:RT-01#show route vrf NETCON
+Wed Feb 11 06:27:03.617 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+C    100.100.100.0/24 is directly connected, 01:10:25, GigabitEthernet0/0/0/2
+L    100.100.100.254/32 is directly connected, 01:10:25, GigabitEthernet0/0/0/2
+B    200.200.200.0/24 [200/0] via 3:3:3::3 (nexthop in vrf default), 00:00:23
+RP/0/RP0/CPU0:RT-01#show route vrf NETCON 200.200.200.0/24 detail
+Wed Feb 11 06:27:04.687 UTC
+
+Routing entry for 200.200.200.0/24
+  Known via "bgp 65100", distance 200, metric 0, type internal
+  Installed Feb 11 06:26:40.477 for 00:00:24
+  Routing Descriptor Blocks
+    3:3:3::3, from 3:3:3::3
+      Nexthop in Vrf: "default", Table: "default", IPv6 Unicast, Table Id: 0xe0800000
+      Route metric is 0, Wt is 1
+      Label: None
+      Tunnel ID: None
+      Binding Label: None
+      Extended communities count: 0
+      Source RD attributes: 0x0000:65100:57
+      NHID: 0x0 (Ref: 0)
+      SRv6 Headend: H.Encaps.Red [f3216], SID-list {fcbb:bb00:3:e000::}
+  Route version is 0x3 (3)
+  No local label
+  IP Precedence: Not Set
+  QoS Group ID: Not Set
+  Flow-tag: Not Set
+  Fwd-class: Not Set
+  Route Priority: RIB_PRIORITY_RECURSIVE (12) SVD Type RIB_SVD_TYPE_REMOTE
+  Download Priority 3, Download Version 5
+  No advertising protos. 
+RP/0/RP0/CPU0:RT-01#ping vrf NETCON 200.200.200.1 source 100.100.100.254 count 3
+Wed Feb 11 06:27:05.758 UTC
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 200.200.200.1 timeout is 2 seconds:
+...
+Success rate is 0 percent (0/3)
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 4
+[?2004hSV-01:~# ping -c 5 200.200.200.1
+[?2004lPING 200.200.200.1 (200.200.200.1) 56(84) bytes of data.
+64 bytes from 200.200.200.1: icmp_seq=1 ttl=64 time=2.00 ms
+64 bytes from 200.200.200.1: icmp_seq=2 ttl=64 time=2.60 ms
+64 bytes from 200.200.200.1: icmp_seq=3 ttl=64 time=1.70 ms
+64 bytes from 200.200.200.1: icmp_seq=4 ttl=64 time=1.56 ms
+64 bytes from 200.200.200.1: icmp_seq=5 ttl=64 time=1.56 ms
+
+--- 200.200.200.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 1.559/1.884/2.597/0.390 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

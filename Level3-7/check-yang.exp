@@ -1,0 +1,43 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/check-yang.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re "\\$|#"
+sleep 1
+
+# Check current OSPF config on RT-01 via gnmic get
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path /network-instance\\[name=default\\]/protocols/ospf 2>&1\r"
+expect -re "\\$|#"
+sleep 5
+
+# Check RT-02 connectivity
+send "gnmic -a 172.16.0.252:57400 -u admin -p NokiaSrl1! --skip-verify capabilities 2>&1 | head -5\r"
+expect -re "\\$|#"
+sleep 5
+
+# Check interface list on RT-01
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path /interface\\[name=lo0\\] 2>&1 | head -50\r"
+expect -re "\\$|#"
+sleep 5
+
+# Check route table on RT-01
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path /network-instance\\[name=default\\]/route-table/ipv4-unicast 2>&1 | head -80\r"
+expect -re "\\$|#"
+sleep 5
+
+# Try the gnmic set with the current file to see the error
+send "gnmic --config /root/set-ospf-intLo-gnmic.yml set 2>&1\r"
+expect -re "\\$|#"
+sleep 5
+
+# Try the gnmic get with current file to see the error
+send "gnmic --config /root/get-route-by-ospf-gnmic.yml get 2>&1\r"
+expect -re "\\$|#"
+sleep 5
+
+send "exit\r"
+expect eof

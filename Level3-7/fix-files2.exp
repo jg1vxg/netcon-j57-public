@@ -1,0 +1,27 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/fix-files2.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re "\\$|#"
+sleep 1
+
+# Restore from backup
+send "cp /var/tmp/set-ospf-intLo-gnmic.yml /root/set-ospf-intLo-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 1
+
+send "cp /var/tmp/get-route-by-ospf-gnmic.yml /root/get-route-by-ospf-gnmic.yml\r"
+expect -re "\\$|#"
+sleep 1
+
+# Use python to write the files (avoids shell escaping issues)
+send "python3 -c \"\nimport json\ncontent = '''username: admin\n\ncommon_srl_subscriptions: &common_srl_subs\n  skip-verify: true\n  insecure: false\n  password: NokiaSrl1!\n\ntargets:\n  172.16.0.251: *common_srl_subs\n  172.16.0.252: *common_srl_subs\n\nset-replace-path:\n  - /network-instance\\\\\[name=default\\\\\]/protocols/ospf/instance\\\\\[name=main\\\\\]/area\\\\\[area-id=0.0.0.0\\\\\]/interface\\\\\[interface-name=lo0.0\\\\\]/admin-state\n\nset-replace-value:\n  - enable\n'''\nwith open('/root/set-ospf-intLo-gnmic.yml', 'w') as f:\n    f.write(content)\n\"\r"
+expect -re "\\$|#"
+sleep 2
+
+send "exit\r"
+expect eof

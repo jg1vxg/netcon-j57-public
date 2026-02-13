@@ -1,0 +1,87 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+expect {
+    "password:" { send "P@ssw0rd\r" }
+    "Password:" { send "P@ssw0rd\r" }
+}
+expect "Your select:"
+
+# Check STP on RT-L-01
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+send "show spanning-tree vlan 10\r"
+expect "#"
+sleep 1
+send "show spanning-tree interface Ethernet3 detail\r"
+expect "#"
+sleep 1
+send "show spanning-tree interface Port-Channel10 detail\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check STP on RT-L-02
+send "2\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+send "show spanning-tree vlan 10\r"
+expect "#"
+sleep 1
+send "show spanning-tree vlan 20\r"
+expect "#"
+sleep 1
+send "show spanning-tree interface Ethernet4 detail\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check STP on RT-L-03
+send "3\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+send "show spanning-tree vlan 10\r"
+expect "#"
+sleep 1
+send "show spanning-tree vlan 20\r"
+expect "#"
+sleep 1
+send "show spanning-tree interface Ethernet3 detail\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check STP on RT-L-04
+send "4\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "terminal length 0\r"
+expect "#"
+send "show spanning-tree vlan 20\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

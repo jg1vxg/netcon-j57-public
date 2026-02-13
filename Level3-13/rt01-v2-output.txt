@@ -1,0 +1,111 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-010-dpt42@203.0.113.1
+Session ID: 24f4bfe4e496caba4671e8ca14f6d4a44eaf01ec9552f1cc5a85e22ec5e81bdf
+Trace ID: 7b4bf850c1903e6422384b54f5bb4e07
+nc_kaz-010-dpt42@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 1
+
+
+RT-01>enable
+Password: 
+% Access denied
+
+RT-01>terminal length 0
+RT-01>show running-config
+            ^
+% Invalid input detected at '^' marker.
+
+RT-01>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       192.168.10.1    YES TFTP   up                    up      
+GigabitEthernet3       10.0.12.1       YES TFTP   up                    up      
+GigabitEthernet4       10.0.13.1       YES TFTP   up                    up      
+GigabitEthernet5       unassigned      YES unset  up                    up      
+Loopback0              1.1.1.1         YES TFTP   up                    up      
+Tunnel0                13.13.13.1      YES TFTP   up                    down    
+RT-01>show ip bgp
+BGP table version is 2, local router ID is 1.1.1.1
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   192.168.10.0     0.0.0.0                  0         32768 i
+RT-01>show ip bgp neighbors
+BGP neighbor is 2.2.2.2,  remote AS 65002, external link
+  BGP version 4, remote router ID 0.0.0.0
+  BGP state = Idle, down for never
+  Last update received: n/a
+  Neighbor sessions:
+    0 active, is not multisession capable (disabled)
+    Stateful switchover support enabled: NO
+  Do log neighbor state changes (via global configuration)
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  BGP table version 2, neighbor version 1/2
+  Output queue size : 0
+  Index 0, Advertise bit 0
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               0          0
+    Prefixes Total:                 0          0
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          0
+    Used as multipath:            n/a          0
+    Used as secondary:            n/a          0
+
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Total:                                0          0
+  Number of NLRIs in the update sent: max 0, min 0
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+				       Sent	  Rcvd
+	Refresh activity:	       ----	  ----
+	  Refresh Start-of-RIB          0          0
+	  Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 2.2.2.2
+  Route to peer address reachability Up: 0; Down: 0
+    Last notification never
+  Connections established 0; dropped 0
+  Last reset never
+  External BGP neighbor may be up to 255 hops away.
+  External BGP neighbor NOT configured for connected checks (multi-hop no-disable-connected-check)
+  Interface associated: (none) (peering address NOT in same link)
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+  SSO is disabled
+  No active TCP connection
+
+RT-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

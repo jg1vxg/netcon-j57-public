@@ -1,0 +1,112 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-001-624ln@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+# Wait for menu
+expect "Your select:"
+
+# === Node 1: client ===
+send "1\r"
+expect "\\$"
+sleep 1
+
+send "dig @10.0.0.10 good.test\r"
+expect "\\$"
+sleep 1
+
+send "dig @10.0.0.10 broken.test\r"
+expect "\\$"
+sleep 1
+
+send "dig @10.0.0.10 broken.test +cd\r"
+expect "\\$"
+sleep 1
+
+send "date\r"
+expect "\\$"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Node 2: unbound ===
+send "2\r"
+expect "\\$"
+sleep 1
+
+send "date\r"
+expect "\\$"
+sleep 1
+
+send "cat /etc/default/faketime\r"
+expect "\\$"
+sleep 1
+
+send "cat /etc/unbound/unbound.conf\r"
+expect "\\$"
+sleep 1
+
+send "cat /etc/unbound/unbound.conf.d/*.conf 2>/dev/null\r"
+expect "\\$"
+sleep 1
+
+send "ls -la /etc/unbound/\r"
+expect "\\$"
+sleep 1
+
+send "unbound-control status 2>&1\r"
+expect "\\$"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Node 3: auth-dns ===
+send "3\r"
+expect "\\$"
+sleep 1
+
+send "date\r"
+expect "\\$"
+sleep 1
+
+send "cat /etc/default/faketime\r"
+expect "\\$"
+sleep 1
+
+send "ls -la /etc/nsd/ 2>/dev/null; ls -la /etc/knot/ 2>/dev/null; ls -la /var/lib/knot/ 2>/dev/null; ls -la /etc/bind/ 2>/dev/null; ls -la /etc/powerdns/ 2>/dev/null\r"
+expect "\\$"
+sleep 1
+
+send "ps aux | grep -E 'nsd|knot|named|pdns'\r"
+expect "\\$"
+sleep 1
+
+send "ls -la /var/lib/knot/zones/ 2>/dev/null\r"
+expect "\\$"
+sleep 1
+
+send "cat /etc/knot/knot.conf 2>/dev/null\r"
+expect "\\$"
+sleep 1
+
+send "ls -la /etc/nsd/ 2>/dev/null && cat /etc/nsd/nsd.conf 2>/dev/null\r"
+expect "\\$"
+sleep 1
+
+send "find / -name '*.zone' -o -name '*.signed' 2>/dev/null | head -20\r"
+expect "\\$"
+sleep 1
+
+send "find / -name '*.key' -path '*/dns*' -o -name '*.private' -path '*/dns*' 2>/dev/null | head -20\r"
+expect "\\$"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

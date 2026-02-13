@@ -1,0 +1,38 @@
+======= RT-01 =======
+ 
+1
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+environment cli-engine type basic
+
+show network-instance default protocols bgp neighbor
+
+info from running /network-instance default protocols bgp
+
+info from running /interface ethernet-1/1
+
+info from running /network-instance default
+
+info from running /routing-policy
+
+show interface ethernet-1/1
+
+
+======= RT-02 =======
+quit
+
+2
+environment cli-engine type basic
+
+show network-instance default protocols bgp neighbor
+
+info from running /network-instance default protocols bgp
+
+info from running /interface ethernet-1/1
+
+info from running /network-instance default
+
+info from running /routing-policy
+
+show interface ethernet-1/1
+

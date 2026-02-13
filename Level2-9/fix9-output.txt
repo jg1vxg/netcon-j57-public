@@ -1,0 +1,89 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: d5d698eb42fa465416fc34678a8e00b2671572a47e9d46fcc9b8fbfb2c0b2648
+Trace ID: c6d4f50d6ae7fb910b5e2bbceb7a9512
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#servicein
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#unit System
+RT-02(config-builtin-unit-System)#group bgp AllBgpNeighborVrf-default
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#maintenance profile bg p MAINT_BGP
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#
+SUCCESS: profile assigned
+show running-config se ction maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+group bgp AllBgpNeighborVrf-default
+   maintenance profile bgp MAINT_BGP
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   profile unit MAINT_UNIT
+   !
+   unit System
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#end
+RT-02#
+===== FULL RUNNING-CONFIG SECTION MAINTENANCE =====
+show running-config section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+group bgp AllBgpNeighborVrf-default
+   maintenance profile bgp MAINT_BGP
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   profile unit MAINT_UNIT
+   !
+   unit System
+RT-02#
+===== FULL RUNNING-CONFIG ALL SECTION MAINTENANCE =====
+show running-config all section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+group bgp AllBgpNeighborVrf-default
+   maintenance profile bgp MAINT_BGP
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   profile unit MAINT_UNIT
+      no on-boot
+   !
+   unit System
+      no quiesce
+router bgp 65002
+   maintenance receiver route-map default local-preference 0
+   address-family evpn
+      no designated-forwarder election candidate maintenance excluded
+      no designated-forwarder election maintenance local hold-time
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

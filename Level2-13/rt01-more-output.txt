@@ -1,0 +1,113 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: a357ca2e88a243c92f5dddc66bdf2c6879d46bea0ebd210719eb2e7a15902e05
+Trace ID: 95fbf80aa47825a0a6929df1e220d82f
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show ip ospf | include passive
+RT-01#show ip access-lists
+Phone ACL bypass: disabled
+IP Access List default-control-plane-acl [readonly]
+Warning: displaying stale counters
+        counters per-entry
+        10 permit icmp any any
+        20 permit ip any any tracked
+        30 permit udp any any eq bfd ttl eq 255
+        40 permit udp any any eq bfd-echo ttl eq 254
+        50 permit udp any any eq multihop-bfd micro-bfd sbfd
+        60 permit udp any eq sbfd any eq sbfd-initiator
+        70 permit ospf any any
+        80 permit tcp any any eq ssh telnet www snmp bgp https msdp ldp netconf-ssh gnmi
+        90 permit udp any any eq bootps bootpc snmp rip ntp ldp ptp-event ptp-general
+        100 permit tcp any any eq mlag ttl eq 255
+        110 permit udp any any eq mlag ttl eq 255
+        120 permit vrrp any any
+        130 permit ahp any any
+        140 permit pim any any
+        150 permit igmp any any
+        160 permit tcp any any range 5900 5910
+        170 permit tcp any any range 50000 50100
+        180 permit udp any any range 51000 51100
+        190 permit tcp any any eq 3333
+        200 permit tcp any any eq nat ttl eq 255
+        210 permit tcp any eq bgp any
+        220 permit rsvp any any
+        230 permit tcp any any eq 9340
+        240 permit tcp any any eq 9559
+        250 permit udp any any eq 8503
+        260 permit udp any any eq lsp-ping
+        270 permit udp any eq lsp-ping any range 51900 51999
+        (implicit) deny ip any any
+
+        Total rules configured: 27
+        Configured on Ingress: control-plane(default VRF)
+        Active on     Ingress: control-plane(default VRF)
+
+RT-01#show running-config section router ospf
+router ospf 1
+   router-id 1.1.1.1
+   network 10.1.2.0/24 area 0.0.0.0
+   network 10.1.3.0/24 area 0.0.0.0
+   max-lsa 12000
+router ospfv3
+   router-id 1.1.1.1
+   !
+   address-family ipv6
+RT-01#show running-config section router ospfv3
+router ospfv3
+   router-id 1.1.1.1
+   !
+   address-family ipv6
+RT-01#show running-config section interface
+no service interface inactive port-id allocation disabled
+interface Ethernet1
+   no switchport
+   ip address 10.1.2.1/24
+   ipv6 address 2001:db8:cafe:1:1000::1/80
+   ip ospf area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+interface Ethernet2
+   no switchport
+   ip address 10.1.3.1/24
+   ipv6 address 2001:db8:cafe:1:1:1:1000:1/112
+   ip ospf area 0.0.0.0
+   ospfv3 ipv6 area 0.0.0.0
+interface Loopback0
+   ip address 1.1.1.1/32
+interface Management0
+   ip address 100.64.0.14/10
+RT-01#show ip ospf 1 interface Ethernet1
+Ethernet1 is up
+  Interface Address 10.1.2.1/24, instance 1, VRF default, Area 0.0.0.0
+  Network Type Broadcast, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Interface Speed: 1000 mbps
+  Designated Router is 1.1.1.1
+  No Backup Designated Router on this network
+  Timer intervals configured, Hello 10, Dead 40, Retransmit 5
+  Neighbor Count is 0
+  No authentication
+  Traffic engineering is disabled
+  TI-LFA protection is disabled
+RT-01#debug ip ospf hello
+% Invalid input
+RT-01#undebug all
+RT-01#show logging last 30
+% Incomplete command
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

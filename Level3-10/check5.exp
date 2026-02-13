@@ -1,0 +1,114 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-011-6r6vz"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-10/check5.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-01 - check VRF ping and details ============
+send "1\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# ping VRF to see if it works from the router itself
+send "ping vrf NETCON 200.200.200.1 source 100.100.100.254 count 3\r"
+expect {
+    "Success" {}
+    "100%" {}
+    "#" {}
+    timeout {}
+}
+sleep 8
+
+# Let's check the SRv6 policy details
+send "show cef vrf NETCON ipv4 200.200.200.0/24\r"
+expect "#"
+sleep 1
+
+# Check if there's a specific SRv6 policy
+send "show segment-routing traffic-eng policy\r"
+expect "#"
+sleep 1
+
+# Check if the encapsulation is actually working
+send "show cef ipv6 3:3:3:e001::\r"
+expect "#"
+sleep 1
+
+# Check drops
+send "show cef drops location 0/RP0/CPU0\r"
+expect "#"
+sleep 1
+
+# Check interface counters for GigabitEthernet0/0/0/2
+send "clear counters GigabitEthernet0/0/0/2\r"
+expect {
+    "Clear" { send "y\r" }
+    "#" {}
+}
+expect "#"
+sleep 1
+
+# Generate some traffic
+send "ping vrf NETCON 200.200.200.1 source 100.100.100.254 count 3\r"
+expect {
+    "Success" {}
+    "100%" {}
+    "#" {}
+    timeout {}
+}
+sleep 8
+
+# Check interface counters after
+send "show interface GigabitEthernet0/0/0/2 accounting\r"
+expect "#"
+sleep 1
+
+send "show interface GigabitEthernet0/0/0/1 accounting\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ SV-01 - try longer ping ============
+send "4\r"
+expect {
+    "#" {}
+    "$" {}
+}
+sleep 1
+
+send "ping -c 3 -W 3 200.200.200.1\r"
+expect {
+    -re {[#$]} {}
+    timeout {}
+}
+sleep 12
+
+send "traceroute -n 200.200.200.1\r"
+expect {
+    -re {[#$]} {}
+    timeout {}
+}
+sleep 15
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof

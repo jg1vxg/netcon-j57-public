@@ -1,0 +1,98 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+Session ID: bbb2b31c512d5496444d3aa55890a20dbe213caafab3e5a6256d009d9481278d
+Trace ID: d5c7de6f55eecce4699dc84577924232
+nc_shi-001-cd5wg@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# cat /config/mab.conf 2>/dev/null
+[?2004l[RADIUS]
+server=192.168.20.10
+port=1812
+secret=netconnetconnetcon
+[?2004hroot@auth:/# ls -la /config/ 2>/dev/null
+[?2004ltotal 12
+drwxr-xr-x 2 root root 4096 Feb 11 07:29 .
+drwxr-xr-x 1 root root 4096 Feb 11 07:29 ..
+-rwxr-xr-x 1 root root   66 Feb 11 07:29 mab.conf
+[?2004hroot@auth:/# python3 -c "import configparser; cp = configparser.ConfigParser(); ccp.read('/config/mab.conf'); print(cp.get('RADIUS', 'secret', fallback='NONE'))"  2>&1
+[?2004lnetconnetconnetcon
+[?2004hroot@auth:/# ip route get 192.168.20.10 2>&1
+[?2004l192.168.20.10 dev eth3 src 192.168.20.2 uid 0 
+    cache 
+[?2004hroot@auth:/# find /config/ -type f 2>/dev/null
+[?2004l/config/mab.conf
+[?2004hroot@auth:/# echo 'User-Name = mab-0242ac1000c8
+[?2004l[?2004h> User-Password = mab
+[?2004l[?2004h> Calling-Station-Id = 02-42-ac-10-00-c8
+[?2004l[?2004h> NAS-IP-Address = 192.168.20.2
+[?2004l[?2004h> Service-Type = Framed-User' | radclient -x 192.168.20.10:1812 auth netcon123 2>>&1
+[?2004lSent Access-Request Id 226 from 0.0.0.0:60884 to 192.168.20.10:1812 length 87
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	Calling-Station-Id = "02-42-ac-10-00-c8"
+	NAS-IP-Address = 192.168.20.2
+	Service-Type = Framed-User
+	Cleartext-Password = "mab"
+Sent Access-Request Id 226 from 0.0.0.0:60884 to 192.168.20.10:1812 length 87
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	Calling-Station-Id = "02-42-ac-10-00-c8"
+	NAS-IP-Address = 192.168.20.2
+	Service-Type = Framed-User
+	Cleartext-Password = "mab"
+Sent Access-Request Id 226 from 0.0.0.0:60884 to 192.168.20.10:1812 length 87
+	User-Name = "mab-0242ac1000c8"
+	User-Password = "mab"
+	Calling-Station-Id = "02-42-ac-10-00-c8"
+	NAS-IP-Address = 192.168.20.2
+	Service-Type = Framed-User
+	Cleartext-Password = "mab"
+(0) No reply from server for ID 226 socket 3
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 5
+[?2004hroot@radius:/# cat /var/log/freeradius/radius.log 2>/dev/null | tail -30
+[?2004lWed Feb 11 07:29:18 2026 : Info: Starting - reading configuration files ...
+Wed Feb 11 07:29:18 2026 : Info: Debugger not attached
+Wed Feb 11 07:29:18 2026 : Info: systemd watchdog is disabled
+Wed Feb 11 07:29:19 2026 : Info: Loaded virtual server <default>
+Wed Feb 11 07:29:19 2026 : Warning: Ignoring "sql" (see raddb/mods-available/README.rst)
+Wed Feb 11 07:29:19 2026 : Warning: Ignoring "ldap" (see raddb/mods-available/README.rst)
+Wed Feb 11 07:29:19 2026 : Info: Loaded virtual server default
+Wed Feb 11 07:29:19 2026 : Info:  # Skipping contents of 'if' as it is always 'false' -- /etc/freeradius/3.0/sites-enabled/inner-tunnel:336
+Wed Feb 11 07:29:19 2026 : Info: Loaded virtual server inner-tunnel
+Wed Feb 11 07:29:19 2026 : Info: Ready to process requests
+[?2004hroot@radius:/# ls -la /var/log/freeradius/ 2>/dev/null
+[?2004ltotal 28
+drwxr-xr-x 1 freerad adm     4096 Feb 11 07:29 .
+drwxr-xr-x 1 root    root    4096 Jan 10 15:58 ..
+drwx------ 3 freerad freerad 4096 Feb 11 07:29 radacct
+-rw-r--r-- 1 freerad freerad  767 Feb 11 07:29 radius.log
+-rw-r--r-- 1 freerad adm      384 Feb 11 07:29 radwtmp
+[?2004hroot@radius:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

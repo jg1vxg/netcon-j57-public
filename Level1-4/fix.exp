@@ -1,0 +1,82 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-001-vgshd@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === Fix RT-01: Change prefix-list from 192.168.3.0/24 to 192.168.1.0/24 ===
+send "3\r"
+expect ">"
+sleep 1
+
+send "configure\r"
+expect "#"
+
+send "delete policy-options prefix-list AS65001-PREFIX\r"
+expect "#"
+
+send "set policy-options prefix-list AS65001-PREFIX 192.168.1.0/24\r"
+expect "#"
+
+send "commit\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect ">"
+
+send "show route advertising-protocol bgp 10.10.1.2\r"
+expect ">"
+
+send "show route receive-protocol bgp 10.10.1.2\r"
+expect ">"
+
+send "exit\r"
+expect "Your select:"
+
+# === Fix RT-02: Change prefix-list from 192.168.1.0/24 to 192.168.3.0/24 ===
+send "4\r"
+expect ">"
+sleep 1
+
+send "configure\r"
+expect "#"
+
+send "delete policy-options prefix-list AS65002-PREFIX\r"
+expect "#"
+
+send "set policy-options prefix-list AS65002-PREFIX 192.168.3.0/24\r"
+expect "#"
+
+send "commit\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect ">"
+
+send "show route advertising-protocol bgp 10.10.1.1\r"
+expect ">"
+
+send "show route receive-protocol bgp 10.10.1.1\r"
+expect ">"
+
+send "exit\r"
+expect "Your select:"
+
+# === Test: Ping from PC01 to PC02 ===
+send "1\r"
+expect "\\$"
+sleep 1
+
+send "ping -c 5 192.168.3.1\r"
+expect "\\$"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

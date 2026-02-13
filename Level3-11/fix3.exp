@@ -1,0 +1,138 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# RT-L-01 already done, just write memory
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# RT-L-02
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "router bgp 65202\r"
+expect "#"
+send "vrf l3vni-3000\r"
+expect "#"
+send "rd 10.1.254.22:3000\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# RT-L-03
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "router bgp 65203\r"
+expect "#"
+send "vrf l3vni-3000\r"
+expect "#"
+send "rd 10.1.254.23:3000\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# RT-L-04
+send "4\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "router bgp 65204\r"
+expect "#"
+send "vrf l3vni-3000\r"
+expect "#"
+send "rd 10.1.254.24:3000\r"
+expect "#"
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Wait for convergence
+sleep 3
+
+# Check full Type-5 routes on RT-L-01
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show bgp evpn route-type ip-prefix\r"
+expect "#"
+sleep 1
+send "show ip route vrf l3vni-3000\r"
+expect "#"
+sleep 1
+send "disable\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

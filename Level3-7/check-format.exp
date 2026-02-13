@@ -1,0 +1,39 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/check-format.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re "\\$|#"
+sleep 1
+
+# Try a manual set with the correct path to verify the YANG path works
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify set --replace-path '/network-instance\[name=default\]/protocols/ospf/instance\[name=main\]/area\[area-id=0.0.0.0\]/interface\[interface-name=lo0.0\]/admin-state' --replace-value enable 2>&1\r"
+expect -re "\\$|#"
+sleep 8
+
+# Check the route table again to see if lo0 route appears from RT-02 now
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path '/network-instance\[name=default\]/route-table/ipv4-unicast/route' 2>&1\r"
+expect -re "\\$|#"
+sleep 8
+
+# Now check what keys gnmic supports for config file - try set-replace-path first
+# Actually let me try a simpler test - use update-path instead of replace-path to see what happens
+send "gnmic -a 172.16.0.252:57400 -u admin -p NokiaSrl1! --skip-verify set --replace-path '/network-instance\[name=default\]/protocols/ospf/instance\[name=main\]/area\[area-id=0.0.0.0\]/interface\[interface-name=lo0.0\]/admin-state' --replace-value enable 2>&1\r"
+expect -re "\\$|#"
+sleep 8
+
+# Check OSPF routes now from RT-01
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path '/network-instance\[name=default\]/route-table/ipv4-unicast/route\[route-type=srl_nokia-common:ospfv2\]' 2>&1\r"
+expect -re "\\$|#"
+sleep 8
+
+# Also try the route-table with specific fields
+send "gnmic -a 172.16.0.251:57400 -u admin -p NokiaSrl1! --skip-verify -e json_ietf get --path '/network-instance\[name=default\]/route-table/ipv4-unicast/route\[ipv4-prefix=10.10.10.2/32\]' 2>&1\r"
+expect -re "\\$|#"
+sleep 8
+
+send "exit\r"
+expect eof

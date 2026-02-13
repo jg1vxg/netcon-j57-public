@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "3\r"
+expect ">"
+sleep 1
+send "enable\r"
+expect "#"
+sleep 1
+send "terminal length 0\r"
+expect "#"
+sleep 1
+send "show ip ospf traffic Ethernet1\r"
+expect "#"
+sleep 1
+send "show ip ospf traffic Ethernet2\r"
+expect "#"
+sleep 1
+send "bash ip netns exec ns-default ip -4 addr show\r"
+expect "#"
+sleep 1
+send "bash ip netns exec ns-default ip -4 route show\r"
+expect "#"
+sleep 1
+send "bash ip netns exec ns-default iptables -L\r"
+expect "#"
+sleep 1
+send "show ip ospf segment-routing\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

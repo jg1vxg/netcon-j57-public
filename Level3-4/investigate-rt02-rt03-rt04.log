@@ -1,0 +1,138 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: ea10ba506fbff825daef270fe758c0ffc4fe80c12965bc29e0d035ea8218e662
+Trace ID: ee1e77697da8418498d1301a482885cd
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 3
+root@RT-02> show version 
+Hostname: RT-02
+Model: cRPD
+Junos: 23.2R1.13
+cRPD package version : 23.2R1.13 built by builder on 2023-06-16 11:12:30 UTC
+
+root@RT-02> show running-config
+                 ^
+syntax error, expecting <command>.
+
+root@RT-02> show ip
+                   ^
+'ip' is ambiguous.
+Possible completions:
+  ipsec                Show IP Security information
+  ipv6                 Show IP version 6 information
+root@RT-02> show ip   bgp
+                 ^
+syntax error, expecting <command>.
+root@RT-02> show ipbgp   summary
+                 ^
+syntax error, expecting <command>.
+
+root@RT-02> show ip
+                   ^
+'ip' is ambiguous.
+Possible completions:
+  ipsec                Show IP Security information
+  ipv6                 Show IP version 6 information
+root@RT-02> show ip   route
+                 ^
+syntax error, expecting <command>.
+
+root@RT-02> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 4
+root@RT-03> show version 
+Hostname: RT-03
+Model: cRPD
+Junos: 23.2R1.13
+cRPD package version : 23.2R1.13 built by builder on 2023-06-16 11:12:30 UTC
+
+root@RT-03> show running-config
+                 ^
+syntax error, expecting <command>.
+
+root@RT-03> show ip
+                   ^
+'ip' is ambiguous.
+Possible completions:
+  ipsec                Show IP Security information
+  ipv6                 Show IP version 6 information
+root@RT-03> show ip   bgp
+                 ^
+syntax error, expecting <command>.
+root@RT-03> show ipbgp   summary
+                 ^
+syntax error, expecting <command>.
+
+root@RT-03> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 5
+root@RT-04> show version 
+Hostname: RT-04
+Model: cRPD
+Junos: 23.2R1.13
+cRPD package version : 23.2R1.13 built by builder on 2023-06-16 11:12:30 UTC
+
+root@RT-04> show running-config
+                 ^
+syntax error, expecting <command>.
+
+root@RT-04> show ip
+                   ^
+'ip' is ambiguous.
+Possible completions:
+  ipsec                Show IP Security information
+  ipv6                 Show IP version 6 information
+root@RT-04> show ip   bgp
+                 ^
+syntax error, expecting <command>.
+root@RT-04> show ipbgp   summary
+                 ^
+syntax error, expecting <command>.
+
+root@RT-04> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

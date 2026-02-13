@@ -1,0 +1,265 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+Session ID: 60e8b37dc242c79f31e0e87ff89c07742560fe33d5d62cdf92f9756afee219c5
+Trace ID: 6da3e300c7d9e2476c9bb024c233a6bd
+nc_shi-001-cd5wg@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# cat /config/mab.conf
+[?2004l[RADIUS]
+server=192.168.20.10
+port=1812
+secret=netconnetconnetcon
+[?2004hroot@auth:/# sed -i 's/secret=netconnetconnetcon/secret=netcon123/' /config/mab.cconf
+[?2004l[?2004hroot@auth:/# cat /config/mab.conf
+[?2004l[RADIUS]
+server=192.168.20.10
+port=1812
+secret=netcon123
+[?2004hroot@auth:/# cat /usr/local/bin/mabd.py
+[?2004l#!/usr/bin/env python3
+import configparser, subprocess, time, re, os, sys
+
+CFG_PATH = "/config/mab.conf"
+LOG_PATH = "/var/log/netcon/auth.log"
+RADIUS_SERVER = "192.168.20.10"
+RADIUS_PORT = 1812
+NAS_IP = "192.168.20.2"
+
+# Fixed IoT MAC (also set in iot container)
+IOT_MAC = "02:42:ac:10:00:c8"
+IOT_USER = "mab-0242ac1000c8"
+
+def log(msg: str) -> None:
+    os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(f"[mabd] {msg}\n")
+
+def read_secret() -> str:
+    cp = configparser.ConfigParser()
+    cp.read(CFG_PATH)
+    return cp.get("RADIUS", "secret", fallback="")
+
+def radclient_attempt(secret: str) -> bool:
+    attrs = "\n".join([
+        f'User-Name = "{IOT_USER}"',
+        'User-Password = "mab"',
+        f'Calling-Station-Id = "{IOT_MAC.replace(":", "-")}"',
+        f'NAS-IP-Address = {NAS_IP}',
+        'Service-Type = Framed-User',
+        ''
+    ])
+    cmd = ["radclient", "-x", f"{RADIUS_SERVER}:{RADIUS_PORT}", "auth", secret]
+    p = subprocess.run(cmd, input=attrs.encode(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    out = p.stdout.decode(errors="replace")
+    log("radclient output: " + out.strip().replace("\n", " | "))
+    return "Access-Accept" in out
+
+def main():
+    # Wait a bit for network and RADIUS
+    time.sleep(4)
+    log("MAB daemon started; waiting for IOT traffic to appear")
+
+    # simple trigger: wait until we see a frame from IOT on eth2
+    seen = False
+    while not seen:
+        try:
+            # tcpdump one packet from eth2 (may block)
+            td = subprocess.run(["timeout", "2", "tcpdump", "-e", "-n", "-i", "eth2", "-c", "1"],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            out = td.stdout.decode(errors="replace").lower()
+            if IOT_MAC.lower() in out:
+                seen = True
+                log("detected IOT MAC on eth2; starting MAB attempts")
+            else:
+                time.sleep(1)
+        except Exception as e:
+            log(f"tcpdump error: {e}")
+            time.sleep(1)
+
+    while True:
+        secret = read_secret().strip()
+        if not secret:
+            log("secret missing in mab.conf; retrying")
+            time.sleep(3)
+            continue
+        ok = radclient_attempt(secret)
+        if ok:
+            log("MAB Access-Accept; allowing IOT MAC in bridge")
+            subprocess.run(["/usr/local/bin/tr-mgmt", "br0", "allow_mac", IOT_MAC], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            break
+        else:
+            log("MAB failed (Access-Reject or error); retrying in 5s")
+            time.sleep(5)
+
+    # keep running for logs
+    while True:
+        time.sleep(60)
+
+if __name__ == "__main__":
+    main()
+[?2004hroot@auth:/# sed -i '/Service-Type = Framed-User/a\        f"Message-Authenticatoor = 0x00",' /usr/local/bin/mabd.py
+[?2004l[?2004hroot@auth:/# cat /usr/local/bin/mabd.py
+[?2004l#!/usr/bin/env python3
+import configparser, subprocess, time, re, os, sys
+
+CFG_PATH = "/config/mab.conf"
+LOG_PATH = "/var/log/netcon/auth.log"
+RADIUS_SERVER = "192.168.20.10"
+RADIUS_PORT = 1812
+NAS_IP = "192.168.20.2"
+
+# Fixed IoT MAC (also set in iot container)
+IOT_MAC = "02:42:ac:10:00:c8"
+IOT_USER = "mab-0242ac1000c8"
+
+def log(msg: str) -> None:
+    os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(f"[mabd] {msg}\n")
+
+def read_secret() -> str:
+    cp = configparser.ConfigParser()
+    cp.read(CFG_PATH)
+    return cp.get("RADIUS", "secret", fallback="")
+
+def radclient_attempt(secret: str) -> bool:
+    attrs = "\n".join([
+        f'User-Name = "{IOT_USER}"',
+        'User-Password = "mab"',
+        f'Calling-Station-Id = "{IOT_MAC.replace(":", "-")}"',
+        f'NAS-IP-Address = {NAS_IP}',
+        'Service-Type = Framed-User',
+        f"Message-Authenticator = 0x00",
+        ''
+    ])
+    cmd = ["radclient", "-x", f"{RADIUS_SERVER}:{RADIUS_PORT}", "auth", secret]
+    p = subprocess.run(cmd, input=attrs.encode(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    out = p.stdout.decode(errors="replace")
+    log("radclient output: " + out.strip().replace("\n", " | "))
+    return "Access-Accept" in out
+
+def main():
+    # Wait a bit for network and RADIUS
+    time.sleep(4)
+    log("MAB daemon started; waiting for IOT traffic to appear")
+
+    # simple trigger: wait until we see a frame from IOT on eth2
+    seen = False
+    while not seen:
+        try:
+            # tcpdump one packet from eth2 (may block)
+            td = subprocess.run(["timeout", "2", "tcpdump", "-e", "-n", "-i", "eth2", "-c", "1"],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            out = td.stdout.decode(errors="replace").lower()
+            if IOT_MAC.lower() in out:
+                seen = True
+                log("detected IOT MAC on eth2; starting MAB attempts")
+            else:
+                time.sleep(1)
+        except Exception as e:
+            log(f"tcpdump error: {e}")
+            time.sleep(1)
+
+    while True:
+        secret = read_secret().strip()
+        if not secret:
+            log("secret missing in mab.conf; retrying")
+            time.sleep(3)
+            continue
+        ok = radclient_attempt(secret)
+        if ok:
+            log("MAB Access-Accept; allowing IOT MAC in bridge")
+            subprocess.run(["/usr/local/bin/tr-mgmt", "br0", "allow_mac", IOT_MAC], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            break
+        else:
+            log("MAB failed (Access-Reject or error); retrying in 5s")
+            time.sleep(5)
+
+    # keep running for logs
+    while True:
+        time.sleep(60)
+
+if __name__ == "__main__":
+    main()
+[?2004hroot@auth:/# pkill -f mabd.py 2>/dev/null; sleep 1; python3 /usr/local/bin/mabd.ppy &
+[?2004l[1] 337
+[?2004hroot@auth:/# tail -20 /var/log/netcon/auth.log
+[?2004l[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 5 from 0.0.0.0:39493 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 5 from 0.0.0.0:39493 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 5 from 0.0.0.0:39493 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 5 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 8 from 0.0.0.0:47521 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 8 from 0.0.0.0:47521 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 8 from 0.0.0.0:47521 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 8 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 71 from 0.0.0.0:34240 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 71 from 0.0.0.0:34240 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 71 from 0.0.0.0:34240 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 71 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 26 from 0.0.0.0:43107 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 26 from 0.0.0.0:43107 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 26 from 0.0.0.0:43107 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 26 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] radclient output: Sent Access-Request Id 191 from 0.0.0.0:49448 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 191 from 0.0.0.0:49448 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | Sent Access-Request Id 191 from 0.0.0.0:49448 to 192.168.20.10:1812 length 87 | 	User-Name = "mab-0242ac1000c8" | 	User-Password = "mab" | 	Calling-Station-Id = "02-42-ac-10-00-c8" | 	NAS-IP-Address = 192.168.20.2 | 	Service-Type = Framed-User | 	Cleartext-Password = "mab" | (0) No reply from server for ID 191 socket 3
+[mabd] MAB failed (Access-Reject or error); retrying in 5s
+[mabd] MAB daemon started; waiting for IOT traffic to appear
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+VLAN: RTM_NEWLINK: ifi_index=2450 ifname=eth2 ifi_family=0 ifi_flags=0x11043 ([UP][RUNNING][LOWER_UP])
+VLAN: vlan_newlink(eth2)
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 3
+[?2004hroot@iot:/# ping -c 3 8.8.8.8 2>&1
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=2028 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=1025 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=0.061 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2028ms
+rtt min/avg/max/mdev = 0.061/1017.835/2028.355/828.063 ms, pipe 3
+[?2004hroot@iot:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 4
+[?2004hroot@pc:/# ping -c 3 8.8.8.8 2>&1
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=0.154 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=0.093 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=0.079 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2033ms
+rtt min/avg/max/mdev = 0.079/0.108/0.154/0.032 ms
+[?2004hroot@pc:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

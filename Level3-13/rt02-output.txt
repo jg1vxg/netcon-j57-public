@@ -1,0 +1,97 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-010-dpt42@203.0.113.1
+Session ID: 927a8abc8fde3efe87145b3bd8e5e1ee897717ca1df8de274cf03a84d48440b6
+Trace ID: a27ab4c99545a22ef01ab7442a6c7974
+nc_kaz-010-dpt42@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: SV-01
+     0: (exit)
+Your select: 2
+
+
+
+RT-02>enable
+Password: 
+% Access denied
+
+RT-02>terminal length 0
+      ^
+% Invalid input detected at '^' marker.
+
+RT-02>show running-config
+           ^
+% Invalid input detected at '^' marker.
+
+RT-02>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.0.0.15       YES TFTP   up                    up      
+GigabitEthernet2       10.0.12.2       YES TFTP   up                    up      
+GigabitEthernet3       10.0.23.2       YES TFTP   up                    up      
+GigabitEthernet4       unassigned      YES unset  up                    up      
+Loopback0              2.2.2.2         YES TFTP   up                    up      
+RT-02>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+      2.0.0.0/32 is subnetted, 1 subnets
+C        2.2.2.2 is directly connected, Loopback0
+      10.0.0.0/8 is variably subnetted, 5 subnets, 2 masks
+C        10.0.12.0/24 is directly connected, GigabitEthernet2
+L        10.0.12.2/32 is directly connected, GigabitEthernet2
+O IA     10.0.13.0/24 [110/2] via 10.0.12.1, 19:35:42, GigabitEthernet2
+C        10.0.23.0/24 is directly connected, GigabitEthernet3
+ --More--         
+RT-02>how ip bgp summary
+      ^
+% Invalid input detected at '^' marker.
+
+RT-02>show ip bgp neighbors
+BGP neighbor is 1.1.1.1,  remote AS 65001, external link
+  BGP version 4, remote router ID 0.0.0.0
+  BGP state = Idle, down for never
+  Last update received: n/a
+  Neighbor sessions:
+    0 active, is not multisession capable (disabled)
+    Stateful switchover support enabled: NO
+  Do log neighbor state changes (via global configuration)
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  BGP table version 2, neighbor version 1/2
+  Output queue size : 0
+  Index 0, Advertise bit 0
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               0          0
+    Prefixes Total:                 0          0
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          0
+ --More--         
+RT-02>xit
+      ^
+% Invalid input detected at '^' marker.
+
+RT-02>0
+      ^
+% Invalid input detected at '^' marker.
+
+RT-02>

@@ -1,0 +1,76 @@
+#!/usr/bin/expect -f
+set timeout 900
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-4/fix-roa-cache.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Fix SLURM file - change 6520 to 65200
+send "cat /usr/local/etc/slurm.json\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "sed -i 's/\"asn\": 6520,/\"asn\": 65200,/' /usr/local/etc/slurm.json\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "cat /usr/local/etc/slurm.json\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Run rpki-client to refresh the cache (takes ~10 minutes)
+send "rpki-client -v 2>&1 | tail -30\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check result
+send "ls -la /usr/local/var/db/rpki-client/json\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Restart stayrtr
+send "/usr/local/bin/restart_stayrtr\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Wait a moment for stayrtr to load data
+sleep 5
+
+# Check stayrtr log
+send "tail -20 /var/log/stayrtr.log\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

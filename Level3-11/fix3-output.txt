@@ -1,0 +1,246 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 3d04f8afdbb923a8def881d5ca9a19d56af3abe3aeee8ef1d7a7438ceb0f5322
+Trace ID: 22b9222a8cfa28810334c20f80b58f13
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#write memory
+Copy completed successfully.
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 2
+RT-L-02>enable
+RT-L-02#terminal length 0
+Pagination disabled.
+RT-L-02#configure terminal
+RT-L-02(config)#router bgp 65202
+RT-L-02(config-router-bgp)#vrf l3vni-3000
+RT-L-02(config-router-bgp-vrf-l3vni-3000)#rd 10.1.254.22:3000
+RT-L-02(config-router-bgp-vrf-l3vni-3000)#end
+RT-L-02#write memory
+Copy completed successfully.
+RT-L-02#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.22, local AS number 65202
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >      RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 -                     -       -       0       i
+RT-L-02#disable
+RT-L-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 3
+RT-L-03>enable
+RT-L-03#terminal length 0
+Pagination disabled.
+RT-L-03#configure terminal
+RT-L-03(config)#router bgp 65203
+RT-L-03(config-router-bgp)#vrf l3vni-3000
+RT-L-03(config-router-bgp-vrf-l3vni-3000)#rd 10.1.254.23:3000
+RT-L-03(config-router-bgp-vrf-l3vni-3000)#end
+RT-L-03#write memory
+Copy completed successfully.
+RT-L-03#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.23, local AS number 65203
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >      RD: 10.1.254.23:3000 ip-prefix 192.168.10.0/24
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.22           -       100     0       65100 65202 i
+RT-L-03#disable
+RT-L-03>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 4
+RT-L-04>enable
+RT-L-04#terminal length 0
+Pagination disabled.
+RT-L-04#configure terminal
+RT-L-04(config)#router bgp 65204
+RT-L-04(config-router-bgp)#vrf l3vni-3000
+RT-L-04(config-router-bgp-vrf-l3vni-3000)#rd 10.1.254.24:3000
+RT-L-04(config-router-bgp-vrf-l3vni-3000)#end
+RT-L-04#write memory
+Copy completed successfully.
+RT-L-04#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.24, local AS number 65204
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >Ec    RD: 10.1.254.23:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >      RD: 10.1.254.24:3000 ip-prefix 192.168.20.0/24
+                                 -                     -       -       0       i
+RT-L-04#disable
+RT-L-04>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >      RD: 10.1.254.21:3000 ip-prefix 192.168.10.0/24
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.23:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:3000 ip-prefix 192.168.10.0/24
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.24:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:3000 ip-prefix 192.168.20.0/24
+                                 10.1.254.24           -       100     0       65100 65204 i
+RT-L-01#show ip route vrf l3vni-3000
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ C        192.168.10.0/24
+           directly connected, Vlan10
+ B E      192.168.20.2/32 [200/0]
+           via VTEP 10.1.254.22 VNI 3000 router-mac 00:1c:73:57:b3:d4 local-interface Vxlan1
+ B E      192.168.20.0/24 [200/0]
+           via VTEP 10.1.254.22 VNI 3000 router-mac 00:1c:73:57:b3:d4 local-interface Vxlan1
+           via VTEP 10.1.254.24 VNI 3000 router-mac 00:1c:73:71:91:2f local-interface Vxlan1
+
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

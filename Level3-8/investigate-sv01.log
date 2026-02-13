@@ -1,0 +1,74 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+Session ID: fda3637d82f1860ba62be18fe2b1f1107afc64418b6abeb54f3c085d67ee1c7f
+Trace ID: cb89cf806b2b85565fc9de826ded64fb
+nc_kaz-006-wbqpd@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-02
+     2: SV-01
+     0: (exit)
+Your select: 2
+[?2004hSV-01:~# ip route
+[?2004ldefault via 192.168.10.1 dev eth1 
+100.64.0.0/10 dev eth0 proto kernel scope link src 100.64.0.38 
+192.168.10.0/24 dev eth1 proto kernel scope link src 192.168.10.100 
+[?2004hSV-01:~# ip addr
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 8a89:12ca:15a9::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1958: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 46:e2:0d:cb:99:57 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.38/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1961: eth1@if1960: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:c1:ab:31:4d:d3 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 192.168.10.100/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:fe31:4dd3/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+[?2004hSV-01:~# ping -c 3 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=1 Destination Net Unreachable
+From 192.168.10.1 icmp_seq=2 Destination Net Unreachable
+From 192.168.10.1 icmp_seq=3 Destination Net Unreachable
+
+--- 192.168.20.200 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2002ms
+
+[?2004hSV-01:~# traceroute -n -w 2 192.168.20.200
+[?2004ltraceroute to 192.168.20.200 (192.168.20.200), 30 hops max, 46 byte packets
+ 1  192.168.10.1  1.425 ms !N  *  0.942 ms !N
+[?2004hSV-01:~# ping -c 3 10.0.12.2
+[?2004lPING 10.0.12.2 (10.0.12.2) 56(84) bytes of data.
+64 bytes from 10.0.12.2: icmp_seq=1 ttl=254 time=2.15 ms
+64 bytes from 10.0.12.2: icmp_seq=2 ttl=254 time=1.78 ms
+64 bytes from 10.0.12.2: icmp_seq=3 ttl=254 time=1.68 ms
+
+--- 10.0.12.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.683/1.871/2.151/0.201 ms
+[?2004hSV-01:~# ping -c 3 10.0.23.2
+[?2004lPING 10.0.23.2 (10.0.23.2) 56(84) bytes of data.
+From 192.168.10.1 icmp_seq=1 Destination Net Unreachable
+From 192.168.10.1 icmp_seq=2 Destination Net Unreachable
+From 192.168.10.1 icmp_seq=3 Destination Net Unreachable
+
+--- 10.0.23.2 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2037ms
+
+[?2004hSV-01:~# 

@@ -1,0 +1,77 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-002-8df5t@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Enter config mode
+send "configure terminal\r"
+expect "(config)#"
+
+# Fix the RT-01 neighbor: change remote-as from 65001 to 65010
+# and add local-as 65020 so RT-01 sees us as AS 65020
+send "router bgp 65002\r"
+expect "(config-bgp)#"
+
+# Remove old neighbor with wrong remote-as
+send "no neighbor 10.0.12.1\r"
+expect "(config-bgp)#"
+
+# Add correct neighbor
+send "neighbor 10.0.12.1\r"
+expect "(config-bgp-nbr)#"
+send "remote-as 65010\r"
+expect "(config-bgp-nbr)#"
+send "local-as 65020 no-prepend replace-as\r"
+expect "(config-bgp-nbr)#"
+send "address-family ipv4 unicast\r"
+expect "(config-bgp-nbr-af)#"
+send "route-policy BGP-IN-ALL in\r"
+expect "(config-bgp-nbr-af)#"
+send "route-policy BGP-OUT-ALL out\r"
+expect "(config-bgp-nbr-af)#"
+send "next-hop-self\r"
+expect "(config-bgp-nbr-af)#"
+send "exit\r"
+expect "(config-bgp-nbr)#"
+send "exit\r"
+expect "(config-bgp)#"
+
+# Also add next-hop-self to RT-03 neighbor
+send "neighbor 10.0.23.3\r"
+expect "(config-bgp-nbr)#"
+send "address-family ipv4 unicast\r"
+expect "(config-bgp-nbr-af)#"
+send "next-hop-self\r"
+expect "(config-bgp-nbr-af)#"
+send "exit\r"
+expect "(config-bgp-nbr)#"
+send "exit\r"
+expect "(config-bgp)#"
+
+# Commit
+send "commit\r"
+expect "(config-bgp)#"
+send "end\r"
+expect "#"
+
+# Wait and verify
+sleep 5
+send "show ip bgp summary\r"
+expect "#"
+send "show ip bgp\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

@@ -1,0 +1,170 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-007-jrwhn@203.0.113.1
+Session ID: ff4c16fd03960c58ff28bb8961d89ea4e5673dde60d23d61f8ca6eb8e4ce1f6d
+Trace ID: 5f72e6a19fac19b58b88ef741e7fcc0b
+nc_nag-007-jrwhn@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+RT-S-01>enable
+RT-S-01#terminal length 0
+Pagination disabled.
+RT-S-01#show running-config
+! Command: show running-config
+! device: RT-S-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$G3j4kCVyjWrQrAy0$SvduDC78MrtK0NN28M5xBQUuzWMZwAC6wZwLm.KBtd4f8Ne57b2XRctbwz6u1CH/ShIrBkHm6YtMvaLH43KUH.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-S-01
+!
+spanning-tree mode none
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.1.254.11/32
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.5/10
+!
+ip routing ipv6 interfaces 
+no ip routing vrf MGMT
+!
+ip prefix-list PREFIX_LOOPBACK seq 5 permit 10.1.254.0/24 ge 32
+!
+ipv6 unicast-routing
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map ACCEPT_PREFIX_LOOPBACK permit 10
+   match ip address prefix-list PREFIX_LOOPBACK
+!
+peer-filter ALLOW-ASN
+   10 match as-range 65200-65299 result accept
+!
+router bgp 65100
+   router-id 10.1.254.11
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   bgp listen range 10.1.254.0/24 peer-group EVPN peer-filter ALLOW-ASN
+   neighbor EVPN peer group
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop
+   neighbor LEAF peer group
+   neighbor LEAF bfd
+   neighbor interface Et1-2 peer-group LEAF peer-filter ALLOW-ASN
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor LEAF activate
+      neighbor LEAF route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor LEAF route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor LEAF next-hop address-family ipv6 originate
+      network 10.1.255.11/32
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-S-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+fe80::a8c1:abff:fe5b:be01%Et2       65202 Established   IPv4 Unicast            Negotiated              1          1          1
+fe80::a8c1:abff:fefb:f803%Et1       65201 Established   IPv4 Unicast            Negotiated              1          1          1
+RT-S-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+RT-S-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ C        10.1.254.11/32 [0/0]
+           via Loopback0, directly connected
+ B E      10.1.254.21/32 [200/0]
+           via fe80::a8c1:abff:fefb:f803, Ethernet1
+ B E      10.1.254.22/32 [200/0]
+           via fe80::a8c1:abff:fe5b:be01, Ethernet2
+
+RT-S-01#disable
+RT-S-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

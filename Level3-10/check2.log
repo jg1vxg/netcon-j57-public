@@ -1,0 +1,303 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 9d3cefc000adf3830c7fe33ca350ffb6fb7ae122665969d9a7974281602e261b
+Trace ID: bf8ef22e07c3ccb3387c6980de9909b1
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:13:46 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:15:08.315 UTC
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast rd 65100:57 200.200.200.0/24
+Wed Feb 11 06:15:09.377 UTC
+BGP routing table entry for 200.200.200.0/24, Route Distinguisher: 65100:57
+Versions:
+  Process           bRIB/RIB   SendTblVer
+  Speaker                  8            8
+Last Modified: Feb 11 06:12:47.252 for 00:02:22
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Not advertised to any peer
+  Local
+    3:3:3::3 (metric 20) from 3:3:3::3 (3.3.3.3)
+      Received Label 0xe0010
+      Origin IGP, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, imported
+      Received Path ID 0, Local Path ID 1, version 8
+      Extended community: RT:65100:57 
+      PSID-Type:L3, SubTLV Count:1
+       SubTLV:
+        T:1(Sid information), Sid:3:3:3::(Transposed), Behavior:63, SS-TLV Count:1
+         SubSubTLV:
+          T:1(Sid structure):
+      Source AFI: VPNv4 Unicast, Source VRF: NETCON, Source Route Distinguisher: 65100:57
+RP/0/RP0/CPU0:RT-01#show route ipv6 3:3:3::3
+Wed Feb 11 06:15:10.443 UTC
+
+Routing entry for 3:3:3::3/128
+  Known via "isis 1", distance 115, metric 20, type level-1
+  Installed Feb 11 06:12:37.488 for 00:02:32
+  Routing Descriptor Blocks
+    fe80::a8c1:abff:fec3:d50a, from 3:3:3::3, via GigabitEthernet0/0/0/1
+      Route metric is 20
+  No advertising protos. 
+RP/0/RP0/CPU0:RT-01#show route ipv6 3:3:3::/48
+Wed Feb 11 06:15:11.453 UTC
+
+Routing entry for 3:3:3::/48
+  Known via "isis 1", distance 115, metric 21, SRv6-locator, type level-1
+  Installed Feb 11 06:12:37.489 for 00:02:33
+  Routing Descriptor Blocks
+    fe80::a8c1:abff:fec3:d50a, from 3:3:3::3, via GigabitEthernet0/0/0/1
+      Route metric is 21
+  No advertising protos. 
+RP/0/RP0/CPU0:RT-01#show cef vrf NETCON 200.200.200.0/24
+Wed Feb 11 06:15:12.442 UTC
+200.200.200.0/24, version 3, internal 0x5000001 0x30 (ptr 0x9d050b30) [1], 0x0 (0x0), 0x0 (0x0)
+ Updated Feb 11 06:12:47.165 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 24, traffic index 0, precedence n/a, priority 3
+  gateway array (0x9d052098) reference count 1, flags 0x2010, source rib (7), 0 backups
+                [1 type 3 flags 0x48501 (0x89446220) ext 0x0 (0x0) (collapsed)]
+  LW-LDI[type=0, refc=0, ptr=0x0, sh-ldi=0x0]
+  gateway array update type-time 1 Feb 11 06:12:47.165
+ LDI Update time Feb 11 06:12:47.195
+   via 3:3:3::3/128, 2 dependencies, recursive [flags 0x6000]
+    path-idx 0 NHID 0x0 [0x8832f4f8 0x0]
+    next hop VRF - 'default', table - 0xe0800000
+    next hop 3:3:3::3/128 via 3:3:3::3/128
+
+    Load distribution: 0 (refcount 1)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fec3:d50a
+RP/0/RP0/CPU0:RT-01#show cef vrf NETCON 200.200.200.0/24 detail
+Wed Feb 11 06:15:13.443 UTC
+200.200.200.0/24, version 3, internal 0x5000001 0x30 (ptr 0x9d050b30) [1], 0x0 (0x0), 0x0 (0x0)
+ Updated Feb 11 06:12:47.166 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 24, traffic index 0, precedence n/a, priority 3
+  gateway array (0x9d052098) reference count 1, flags 0x2010, source rib (7), 0 backups
+                [1 type 3 flags 0x48501 (0x89446220) ext 0x0 (0x0) (collapsed)]
+  LW-LDI[type=0, refc=0, ptr=0x0, sh-ldi=0x0]
+  gateway array update type-time 1 Feb 11 06:12:47.165
+ LDI Update time Feb 11 06:12:47.195
+   via 3:3:3::3/128, 2 dependencies, recursive [flags 0x6000]
+    path-idx 0 NHID 0x0 [0x8832f4f8 0x0]
+    next hop VRF - 'default', table - 0xe0800000
+    next hop 3:3:3::3/128 via 3:3:3::3/128
+
+    Load distribution: 0 (refcount 1)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fec3:d50a
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 locator J57 detail
+Wed Feb 11 06:15:15.439 UTC
+Name                  ID       Algo  Prefix                    Status   Flags   
+--------------------  -------  ----  ------------------------  -------  --------
+J57                   1        0     1:1:1::/48                Up       U       
+  (U): Micro-segment (behavior: uN (PSP/USD))
+  Interface: 
+    Name: srv6-J57
+    IFH : 0x00000014
+    IPv6 address: 1:1:1::/48
+  Number of SIDs: 2
+  LIB Ranges:
+    LIB:   0xE000 - 0xFDFF
+    ELIB:  0xFE00 - 0xFEFF
+    WLIB:  0xFFF00000 - 0xFFF6FFFF
+    EWLIB: 0xFFF70000 - 0xFFF7FFFF
+  Created: Feb 11 05:16:34.591 (00:58:40 ago)
+RP/0/RP0/CPU0:RT-01#show ipv6 neighbors
+Wed Feb 11 06:15:16.435 UTC
+IPv6 Address                             Age  Link-layer Add State Interface            Location
+fe80::a8c1:abff:fec3:d50a                151  aac1.abc3.d50a REACH Gi0/0/0/1            0/RP0/CPU0     
+[Mcast adjacency]                           - 0000.0000.0000 REACH Gi0/0/0/1            0/RP0/CPU0     
+RP/0/RP0/CPU0:RT-01#ping ipv6 3:3:3::3 source 1:1:1::1
+Wed Feb 11 06:15:17.450 UTC
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 3:3:3::3, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/2/3 ms
+RP/0/RP0/CPU0:RT-01#
+RP/0/RP0/CPU0:RT-01#show interfaces GigabitEthernet0/0/0/1
+Wed Feb 11 06:15:24.439 UTC
+GigabitEthernet0/0/0/1 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is aac1.abd8.3215 (bia aac1.abd8.3215)
+  Internet address is Unknown
+  MTU 1514 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability 255/255, txload 0/255, rxload 0/255
+  Encapsulation ARPA,
+  Full-duplex, 1000Mb/s, unknown, link type is force-up
+  output flow control is off, input flow control is off
+  Carrier delay (up) is 10 msec
+  loopback not set,
+  Last link flapped 00:58:46
+  Last input 00:00:00, output 00:00:00
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 0 packets/sec
+  5 minute output rate 1000 bits/sec, 0 packets/sec
+     457 packets input, 616730 bytes, 0 total input drops
+     0 drops for unrecognized upper-level protocol
+     Received 0 broadcast packets, 441 multicast packets
+              0 runts, 0 giants, 0 throttles, 0 parity
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     458 packets output, 617640 bytes, 0 total output drops
+     Output 0 broadcast packets, 440 multicast packets
+     0 output errors, 0 underruns, 0 applique, 0 resets
+     0 output buffer failures, 0 output buffers swapped out
+     1 carrier transitions
+
+
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 2
+Last login: Wed Feb 11 06:11:40 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#terminal length 0
+Wed Feb 11 06:15:29.144 UTC
+RP/0/RP0/CPU0:RT-02#show route ipv6
+Wed Feb 11 06:15:30.193 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+i L1 1:1:1::/48 
+      [115/11] via fe80::a8c1:abff:fed8:3215, 00:02:52, GigabitEthernet0/0/0/1
+i L1 1:1:1::1/128 
+      [115/10] via fe80::a8c1:abff:fed8:3215, 00:02:52, GigabitEthernet0/0/0/1
+s    2:2:2::/48, SRv6 Endpoint uN (shift) 
+      [0/0] via ::, 3d10h
+s    2:2:2::/64, SRv6 Endpoint uN (PSP/USD) 
+      [0/0] via ::, 3d10h
+L    2:2:2::2/128 is directly connected,
+      00:58:52, Loopback0
+s    2:2:2:2::/64 
+      [0/0] via ::, 3d10h, Null0
+s    2:2:2:e000::/64, SRv6 Endpoint uA (shift) 
+      [0/0] via fe80::a8c1:abff:fe24:6b0d, 00:58:43, GigabitEthernet0/0/0/2
+s    2:2:2:e000::/80, SRv6 Endpoint uA (PSP/USD) 
+      [0/0] via fe80::a8c1:abff:fe24:6b0d, 00:58:43, GigabitEthernet0/0/0/2
+s    2:2:2:e001::/64, SRv6 Endpoint uA (shift) 
+      [0/0] via fe80::a8c1:abff:fed8:3215, 00:02:56, GigabitEthernet0/0/0/1
+s    2:2:2:e001::/80, SRv6 Endpoint uA (PSP/USD) 
+      [0/0] via fe80::a8c1:abff:fed8:3215, 00:02:56, GigabitEthernet0/0/0/1
+s    2:2:e000::/48, SRv6 Endpoint uA (shift) 
+      [0/0] via fe80::a8c1:abff:fe24:6b0d, 00:58:43, GigabitEthernet0/0/0/2
+s    2:2:e000::/64, SRv6 Endpoint uA (PSP/USD) 
+      [0/0] via fe80::a8c1:abff:fe24:6b0d, 00:58:43, GigabitEthernet0/0/0/2
+s    2:2:e001::/48, SRv6 Endpoint uA (shift) 
+      [0/0] via fe80::a8c1:abff:fed8:3215, 00:02:56, GigabitEthernet0/0/0/1
+s    2:2:e001::/64, SRv6 Endpoint uA (PSP/USD) 
+      [0/0] via fe80::a8c1:abff:fed8:3215, 00:02:56, GigabitEthernet0/0/0/1
+i L1 3:3:3::/48 
+      [115/11] via fe80::a8c1:abff:fe24:6b0d, 00:58:37, GigabitEthernet0/0/0/2
+i L1 3:3:3::3/128 
+      [115/10] via fe80::a8c1:abff:fe24:6b0d, 00:58:37, GigabitEthernet0/0/0/2
+C    12:12:12::/64 is directly connected,
+      00:58:52, GigabitEthernet0/0/0/1
+L    12:12:12::2/128 is directly connected,
+      00:58:52, GigabitEthernet0/0/0/1
+C    23:23:23::/64 is directly connected,
+      00:58:52, GigabitEthernet0/0/0/2
+L    23:23:23::2/128 is directly connected,
+      00:58:52, GigabitEthernet0/0/0/2
+RP/0/RP0/CPU0:RT-02#show segment-routing srv6 sid
+Wed Feb 11 06:15:31.279 UTC
+
+*** Locator: 'J57' *** 
+
+SID                         Behavior          Identification                    Owner               State  RW
+--------------------------  ----------------  --------------------------------  ------------------  -----  --
+2:2:2::                     uN (PSP/USD)      'default':2                       sidmgr              InUse  Y 
+2:2:2:e000::                uA (PSP/USD)      [Gi0/0/0/2, Link-Local]:0         isis-1              InUse  Y 
+2:2:2:e001::                uA (PSP/USD)      [Gi0/0/0/1, Link-Local]:0         isis-1              InUse  Y 
+RP/0/RP0/CPU0:RT-02#show cef ipv6 1:1:1::/48
+Wed Feb 11 06:15:32.345 UTC
+1:1:1::/48, version 31, internal 0x1000001 0x220 (ptr 0x88317d10) [1], 0x400 (0x89578a58), 0x0 (0x0)
+ Updated Feb 11 06:12:37.489 
+ local adjacency to GigabitEthernet0/0/0/1
+
+ Prefix Len 48, traffic index 0, precedence n/a, priority 2
+  gateway array (0x89410e98) reference count 2, flags 0x0, source rib (7), 0 backups
+                [3 type 3 flags 0x8401 (0x894b4a90) ext 0x0 (0x0)]
+  LW-LDI[type=3, refc=1, ptr=0x89578a58, sh-ldi=0x894b4a90]
+  gateway array update type-time 1 Feb 11 06:12:37.489
+ LDI Update time Feb 11 06:12:37.489
+ LW-LDI-TS Feb 11 06:12:37.489
+ Accounting: Disabled
+   via fe80::a8c1:abff:fed8:3215/128, GigabitEthernet0/0/0/1, 7 dependencies, weight 0, class 0 [flags 0x0]
+    path-idx 0 NHID 0x20003 [0x9ca563e8 0x0]
+    next hop fe80::a8c1:abff:fed8:3215/128
+    local adjacency
+
+    Load distribution: 0 (refcount 3)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/1    fe80::a8c1:abff:fed8:3215
+RP/0/RP0/CPU0:RT-02#show cef ipv6 3:3:3::/48
+Wed Feb 11 06:15:33.422 UTC
+3:3:3::/48, version 23, internal 0x1000001 0x220 (ptr 0x88318250) [1], 0x400 (0x895788d8), 0x0 (0x0)
+ Updated Feb 11 05:16:52.806 
+ local adjacency to GigabitEthernet0/0/0/2
+
+ Prefix Len 48, traffic index 0, precedence n/a, priority 2
+  gateway array (0x89410c98) reference count 2, flags 0x0, source rib (7), 0 backups
+                [3 type 3 flags 0x8401 (0x894b49e0) ext 0x0 (0x0)]
+  LW-LDI[type=3, refc=1, ptr=0x895788d8, sh-ldi=0x894b49e0]
+  gateway array update type-time 1 Feb 11 05:16:52.806
+ LDI Update time Feb 11 05:16:52.806
+ LW-LDI-TS Feb 11 05:16:52.806
+ Accounting: Disabled
+   via fe80::a8c1:abff:fe24:6b0d/128, GigabitEthernet0/0/0/2, 7 dependencies, weight 0, class 0 [flags 0x0]
+    path-idx 0 NHID 0x20002 [0x9ca56148 0x0]
+    next hop fe80::a8c1:abff:fe24:6b0d/128
+    local adjacency
+
+    Load distribution: 0 (refcount 3)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/2    fe80::a8c1:abff:fe24:6b0d
+RP/0/RP0/CPU0:RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,70 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+# === Configure DNS-01 ===
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_ats-001-4zwtf@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "3\r"
+expect "#"
+sleep 1
+
+# Add www A record to zone file
+send "cat >> /etc/bind/example.com.zone << 'EOF'\nwww     IN A 203.0.113.1\nEOF\r"
+expect "#"
+sleep 1
+
+# Verify
+send "cat /etc/bind/example.com.zone\r"
+expect "#"
+sleep 1
+
+# Increment serial and reload
+send "sed -i 's/2025010101/2025010102/' /etc/bind/example.com.zone\r"
+expect "#"
+sleep 1
+
+# Restart BIND
+send "rc-service named restart\r"
+expect "#"
+sleep 1
+
+# Verify DNS resolution
+send "dig www.example.com @127.0.0.1\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Configure CDN-01 ===
+send "1\r"
+expect "#"
+sleep 1
+
+# Write the new VCL - keeping existing structure but adding needed parts
+send "cat > /etc/varnish/default.vcl << 'VCLEOF'\nvcl 4.0;\n\nbackend default {\n    .host = \"192.0.2.100\";\n    .port = \"80\";\n    .host_header = \"origin.example.com\";\n}\n\nsub vcl_recv {\n    set req.http.X-Auth-String = \"netcon\";\n    set req.http.Host = \"origin.example.com\";\n}\n\nsub vcl_backend_response {\n    unset beresp.http.Set-Cookie;\n\n    if (bereq.url ~ \"^/now\") {\n        set beresp.uncacheable = true;\n        set beresp.http.cache-control = \"no-store\";\n    }\n}\n\nsub vcl_deliver {\n    if (obj.uncacheable) {\n        set resp.http.X-Cacheable = \"NO\";\n    } else {\n        set resp.http.X-Cacheable = \"YES\";\n    }\n\n    if (obj.hits > 0) {\n        set resp.http.X-Cache = \"HIT\";\n    } else {\n        set resp.http.X-Cache = \"MISS\";\n    }\n}\nVCLEOF\r"
+expect "#"
+sleep 1
+
+# Verify VCL
+send "cat /etc/varnish/default.vcl\r"
+expect "#"
+sleep 1
+
+# Start varnishd service
+send "rc-service varnishd start 2>&1\r"
+expect "#"
+sleep 1
+
+# Check if running
+send "ps aux | grep varnish\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

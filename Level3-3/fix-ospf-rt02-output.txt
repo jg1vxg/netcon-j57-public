@@ -1,0 +1,52 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 536c395de1c14692699284924e8b26d33d5c99ec924c774e07f1a98cce3e7151
+Trace ID: b7bdf6ea6b2e26c2f4dace693e1a9d23
+nc_nag-005-fzt9z@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 2
+Last login: Wed Feb 11 03:11:38 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#terminal length 0
+Wed Feb 11 03:12:14.889 UTC
+RP/0/RP0/CPU0:RT-02#configure terminal
+Wed Feb 11 03:12:14.938 UTC
+RP/0/RP0/CPU0:RT-02(config)#router ospf 1
+RP/0/RP0/CPU0:RT-02(config-ospf)#area 0
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#interface Loopback0
+RP/0/RP0/CPU0:RT-02(config-ospf-ar-if)#cost 0
+                                            ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-02(config-ospf-ar-if)#commit
+Wed Feb 11 03:12:15.315 UTC
+RP/0/RP0/CPU0:RT-02(config-ospf-ar-if)#end
+RP/0/RP0/CPU0:RT-02#show ospf interface brief
+Wed Feb 11 03:12:15.514 UTC
+
+* Indicates MADJ interface, (P) Indicates fast detect hold down state
+
+Interfaces for OSPF 1
+
+Interface          PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0                1     0               2.2.2.2/32         1     LOOP  0/0
+Gi0/0/0/1          1     0               10.0.0.2/30        1     P2P   1/1
+Gi0/0/0/2          1     0               10.0.0.5/30        1     P2P   1/1
+RP/0/RP0/CPU0:RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 

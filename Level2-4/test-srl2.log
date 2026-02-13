@@ -1,0 +1,49 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+Session ID: 1fd6a20578d6604aea2df8a857956eda2cf0027a6107370c88c0105dfd0805fb
+Trace ID: 21840eaddda27512213fadd2fc03a421
+nc_inu-002-sczs4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8environment cli-engine type basic
+Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+[6n[?2004h[?1l[?25l[0m[?7l[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-01#[13D[14C[?7h[0m[?12l[?25h[?25l[?7l[0menvironment cli-engine type basic[?7h[0m[?12l[?25h[?25l[?7l[2A[47D[0m[J[0m
+[0m--{ running }--[  ]--[0m
+[0mA:root@RT-01# environment cli-engine type basic[47D[0m
+[J[?7h[0m[?12l[?25h[?2004linfo network-instance default protocols bgp
+
+--{ running }--[  ]--
+A:root@RT-01# info network-instance default protocols bgp
+    admin-state enable
+    autonomous-system 65001
+    router-id 192.168.10.1
+    afi-safi ipv4-unicast {
+        admin-state enable
+    }
+    group PG-IPv4 {
+        admin-state enable
+        afi-safi ipv4-unicast {
+            admin-state enable
+        }
+    }
+    neighbor 192.168.10.2 {
+        admin-state enable
+        peer-as 65002
+        peer-group PG-IPv4
+    }
+
+--{ running }--[  ]--
+A:root@RT-01# quit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

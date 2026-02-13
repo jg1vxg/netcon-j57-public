@@ -1,0 +1,67 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 4c29679d2135a2c6fac2eb1f067f4c77072d9e616827d3b0c9689580114727aa
+Trace ID: 80d7f2dcbaf8dcc030ffde86bea5f5d5
+nc_nag-005-fzt9z@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+root@RT-03> set cli screen-length 0 
+Screen length set to 0
+
+root@RT-03> configure 
+Entering configuration mode
+
+[edit]
+root@RT-03# set protocols ospf area 0 interface lo0.0 metric 1 
+
+[edit]
+root@RT-03# commit 
+commit complete
+
+[edit]
+root@RT-03# exit 
+Exiting configuration mode
+
+root@RT-03> show ospf interface detail 
+Interface           State   Area            DR ID           BDR ID          Nbrs
+eth1                PtToPt  0.0.0.0         0.0.0.0         0.0.0.0            1
+  Type: P2P, Address: 10.0.0.9, Mask: 255.255.255.252, MTU: 1500, Cost: 1
+  Adj count: 1
+  Hello: 10, Dead: 40, ReXmit: 5, Not Stub
+  Auth type: None
+  Protection type: None
+  Topology default (ID 0) -> Cost: 1
+eth2                PtToPt  0.0.0.0         0.0.0.0         0.0.0.0            1
+  Type: P2P, Address: 10.0.0.6, Mask: 255.255.255.252, MTU: 1500, Cost: 1
+  Adj count: 1
+  Hello: 10, Dead: 40, ReXmit: 5, Not Stub
+  Auth type: None
+  Protection type: None
+  Topology default (ID 0) -> Cost: 1
+lo0.0               DR      0.0.0.0         3.3.3.3         0.0.0.0            0
+  Type: LAN, Address: 3.3.3.3, Mask: 255.255.255.255, MTU: 65535, Cost: 1
+  DR addr: 3.3.3.3, Priority: 128
+  Adj count: 0
+  Hello: 10, Dead: 40, ReXmit: 5, Not Stub
+  Auth type: None
+  Protection type: None
+  Topology default (ID 0) -> Cost: 1
+
+root@RT-03> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 

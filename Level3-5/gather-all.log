@@ -1,0 +1,43 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_enk-004-vdst4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 93d2e7c3647e05056f64072ad4e2e733e04e9e9db8a6359de9051b030bfe553a
+Trace ID: 6563e3cec7634ff3156dac2ea114873b
+nc_enk-004-vdst4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: show
+Please input collect value.
+Your select: connect Spine-01
+Please input collect value.
+Your select: enable
+Please input collect value.
+Your select: terminal length 0
+Please input collect value.
+Your select: show running-config
+Please input collect value.
+Your select: show bgp summary
+Please input collect value.
+Your select: show bgp evpn summary
+Please input collect value.
+Your select: show interfaces vxlan 1
+Please input collect value.
+Your select: show vxlan vtep
+Please input collect value.
+Your select: show vxlan vni
+Please input collect value.
+Your select: show ip route
+Please input collect value.
+Your select: exit
+Connection to 203.0.113.1 closed.
+send: spawn id exp4 not open
+    while executing
+"send "connect Leaf-01\r""
+    (file "gather-all.exp" line 72)

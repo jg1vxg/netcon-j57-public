@@ -1,0 +1,39 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/test-srl2.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+
+# Wait for DSR query and respond
+expect {
+    -re "\x1b\\\[6n" {
+        # Respond with cursor position report: 24 rows, 80 columns
+        send "\x1b\[24;80R"
+    }
+    timeout { puts "NO DSR RECEIVED" }
+}
+sleep 3
+
+# Now the CLI should be responsive
+send "environment cli-engine type basic\r"
+sleep 3
+
+send "info network-instance default protocols bgp\r"
+sleep 5
+
+# Try to capture
+expect {
+    -re ".+" {
+        puts "GOT: $expect_out(buffer)"
+        exp_continue
+    }
+    timeout { puts "TIMEOUT after info bgp" }
+}
+
+send "quit\r"
+sleep 2
+send "0\r"
+expect eof

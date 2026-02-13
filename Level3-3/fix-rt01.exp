@@ -1,0 +1,28 @@
+#!/usr/bin/expect -f
+set timeout 15
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-005-fzt9z@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "(config)#"
+send "router bgp 65100\r"
+expect "(config-bgp)#"
+send "address-family ipv4 unicast\r"
+expect "(config-bgp-af)#"
+send "maximum-paths ibgp 2\r"
+expect "(config-bgp-af)#"
+send "commit\r"
+expect "#"
+send "end\r"
+expect "#"
+send "show bgp ipv4 unicast 192.168.200.0/24\r"
+expect "#"
+send "show ip route bgp\r"
+expect "#"
+send "exit\r"
+expect eof

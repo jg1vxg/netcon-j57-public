@@ -1,0 +1,67 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 2132997a2fcafdfc18c877ae06c7f618d2694e0c584d246cb801326ff4e190e6
+Trace ID: e0d33efe3b2b86afabcc22a3d4556b57
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 5
+root@RT-04> show system license 
+License usage: 
+                                 Licensed     Licensed    Licensed
+                                  Feature      Feature     Feature
+  Feature name                       used    installed      needed    Expiry
+  containerized-rpd-advanced            1            1           0    2026-08-10 02:04:39 UTC
+
+Licenses installed: 
+  License identifier: E20231213001
+  License version: 4
+  Order Type: trial
+  Software Serial Number: S-CRPD-10-A1-PF-5
+  Customer ID: “Juniper”
+  Features:
+    containerized-rpd-advanced - Containerized routing protocol daemon with advanced features
+      date-based, 2026-02-11 02:04:39 UTC - 2026-08-10 02:04:39 UTC
+
+root@RT-04> request system license add /config/license/license.lic 
+|warning: E20231213001: License already exists, not modified
+add license complete (no errors)
+
+root@RT-04> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 3 Peers: 3 Down peers: 0
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                      64         58          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+172.16.10.1           65100         17          5       0       0          19 Establ
+  inet.0: 54/56/56/0
+172.16.20.1           65200        172        185       0       0     1:15:24 Establ
+  inet.0: 2/4/4/0
+172.16.30.1           65300          4         18       0       0          17 Establ
+  inet.0: 2/4/4/0
+
+root@RT-04> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

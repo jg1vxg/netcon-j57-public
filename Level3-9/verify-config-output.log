@@ -1,0 +1,13 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-7fx2r@203.0.113.1
+Session ID: 7c2835aa74000760fb324d49095f0d06e2d3998daf3ef6949c152e0a22a5e819
+Trace ID: 4692f53b7be3c75d4368e7eda24cb0a4
+nc_nag-009-7fx2r@203.0.113.1's password: 
+Permission denied, please try again.
+nc_nag-009-7fx2r@203.0.113.1's password: 
+Permission denied, please try again.
+nc_nag-009-7fx2r@203.0.113.1's password: 
+nc_nag-009-7fx2r@203.0.113.1: Permission denied (password).
+send: spawn id exp4 not open
+    while executing
+"send "show running-config interfaces Ethernet3 | include lacp\r""
+    (file "/home/hoge/netcon-j57-9rn5/Level3-9/verify-config.exp" line 21)

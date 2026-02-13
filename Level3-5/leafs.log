@@ -1,0 +1,674 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_enk-004-vdst4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 0784ade02ca54dfc623c392cbab766663f970ab5b4df426dcc856167a5ba3ae1
+Trace ID: 10bfa2daf111c5757b7ce5cdbe0ee48b
+nc_enk-004-vdst4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 1
+Leaf-01>enable
+Leaf-01#terminal length 0
+Pagination disabled.
+Leaf-01#show running-config
+! Command: show running-config
+! device: Leaf-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$y1LU0f8WtFixovPQ$PvAoRY5MsWbnWgH7FBA7/D9ZBHLLdi1Wkyr0E/yawT1athD1XQ7KFeUuOojpUZlYQbee2AzRHqFBaxYQ9gpeg.
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Leaf-01
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 100
+!
+vrf instance VRF-1
+   rd 10.1.20.2:9999
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   switchport access vlan 100
+!
+interface Loopback0
+   ip address 10.1.20.1/32
+!
+interface Loopback1
+   ip address 10.1.20.2/32
+!
+interface Management0
+   ip address 100.64.0.33/10
+!
+interface Vlan100
+   vrf VRF-1
+   ip address 192.168.10.1/24
+   ipv6 address 2001:db8:cafe:c01::1/64
+!
+interface Vxlan1
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+   vxlan vlan 100 vni 10100
+   vxlan vrf VRF-1 vni 9999
+!
+ip virtual-router mac-address 00:00:00:00:00:0a
+!
+ip routing ipv6 interfaces 
+ip routing vrf VRF-1
+!
+ipv6 unicast-routing
+ipv6 unicast-routing vrf VRF-1
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+router bgp 65100
+   router-id 10.1.20.1
+   bgp default ipv4-unicast transport ipv6
+   distance bgp 20 200 200
+   maximum-paths 3 ecmp 6
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65057
+   neighbor SPINE allowas-in 1
+   neighbor SPINE send-community
+   neighbor SPINE-EVPN peer group
+   neighbor SPINE-EVPN remote-as 65057
+   neighbor SPINE-EVPN update-source Loopback0
+   neighbor SPINE-EVPN ebgp-multihop 3
+   neighbor SPINE-EVPN send-community extended
+   neighbor SPINE-EVPN maximum-routes 12000
+   neighbor 10.1.10.1 peer group SPINE-EVPN
+   redistribute connected
+   neighbor interface Et1 peer-group SPINE remote-as 65057
+   !
+   vlan 100
+      rd 10.1.20.2:100
+      route-target both 100:10100
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SPINE-EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE next-hop address-family ipv6 originate
+      no neighbor SPINE-EVPN activate
+   !
+   vrf VRF-1
+      rd 10.1.20.2:9999
+      route-target import 99:9999
+      route-target export 99:9999
+      redistribute connected
+      !
+      address-family ipv6
+         redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+Leaf-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.20.1, local AS number 65100
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.10.1                           65057 Active        L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:feeb:9637%Et1       65057 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:feeb:9637%Et1       65057 Active        L2VPN EVPN              Configured              0          0          0
+Leaf-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.20.1, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor  V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.10.1 4 65057              0         0    0    0    1d07h Active
+Leaf-01#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback1 and is active with 10.1.20.2
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [100, 10100]     
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4097, 9999]     
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is 
+   [VRF-1, 9999]
+  Shared Router MAC is 0000.0000.0000
+Leaf-01#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP       Tunnel Type(s)
+---------- --------------
+
+Total number of remote VTEPS:  0
+Leaf-01#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI         VLAN       Source       Interface       802.1Q Tag
+----------- ---------- ------------ --------------- ----------
+10100       100        static       Ethernet2       untagged  
+                                    Vxlan1          100       
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI        VLAN       VRF         Source       
+---------- ---------- ----------- ------------ 
+9999       4097       VRF-1       evpn         
+
+Leaf-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        10.1.20.1/32
+           directly connected, Loopback0
+ C        10.1.20.2/32
+           directly connected, Loopback1
+ C        100.64.0.0/10
+           directly connected, Management0
+
+Leaf-01#logout
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 2
+Leaf-02>enable
+Leaf-02#terminal length 0
+Pagination disabled.
+Leaf-02#show running-config
+! Command: show running-config
+! device: Leaf-02 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$y1LU0f8WtFixovPQ$PvAoRY5MsWbnWgH7FBA7/D9ZBHLLdi1Wkyr0E/yawT1athD1XQ7KFeUuOojpUZlYQbee2AzRHqFBaxYQ9gpeg.
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Leaf-02
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 100
+!
+vrf instance VRF-1
+   rd 10.1.30.2:9999
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   switchport access vlan 100
+!
+interface Loopback0
+   ip address 10.1.30.1/32
+!
+interface Loopback1
+   ip address 10.1.30.2/32
+!
+interface Management0
+   ip address 100.64.0.32/10
+!
+interface Vlan100
+   vrf VRF-1
+   ip address 192.168.20.1/24
+   ipv6 address 2001:db8:cafe:c02::1/64
+!
+interface Vxlan1
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+   vxlan vlan 100 vni 10100
+   vxlan vrf VRF-1 vni 9999
+!
+ip virtual-router mac-address 00:00:00:00:00:0a
+!
+ip routing ipv6 interfaces 
+ip routing vrf VRF-1
+!
+ipv6 unicast-routing
+ipv6 unicast-routing vrf VRF-1
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+router bgp 65200
+   router-id 10.1.30.1
+   bgp default ipv4-unicast transport ipv6
+   distance bgp 20 200 200
+   maximum-paths 3 ecmp 6
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65057
+   neighbor SPINE allowas-in 1
+   neighbor SPINE send-community
+   neighbor SPINE-EVPN peer group
+   neighbor SPINE-EVPN remote-as 65057
+   neighbor SPINE-EVPN update-source Loopback0
+   neighbor SPINE-EVPN ebgp-multihop 3
+   neighbor SPINE-EVPN send-community extended
+   neighbor SPINE-EVPN maximum-routes 12000
+   neighbor 10.1.10.1 peer group SPINE-EVPN
+   redistribute connected
+   neighbor interface Et1 peer-group SPINE remote-as 65057
+   !
+   vlan 100
+      rd 10.1.30.2:100
+      route-target both 100:10100
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SPINE-EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE next-hop address-family ipv6 originate
+      no neighbor SPINE-EVPN activate
+   !
+   vrf VRF-1
+      rd 10.1.30.2:9999
+      route-target import 99:9999
+      route-target export 99:9999
+      redistribute connected
+      !
+      address-family ipv6
+         redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+Leaf-02#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.30.1, local AS number 65200
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.10.1                           65057 Active        L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:fe18:576b%Et1       65057 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:fe18:576b%Et1       65057 Active        L2VPN EVPN              Configured              0          0          0
+Leaf-02#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.30.1, local AS number 65200
+Neighbor Status Codes: m - Under maintenance
+  Neighbor  V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.10.1 4 65057              0         0    0    0    1d07h Active
+Leaf-02#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback1 and is active with 10.1.30.2
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [100, 10100]     
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4097, 9999]     
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is 
+   [VRF-1, 9999]
+  Shared Router MAC is 0000.0000.0000
+Leaf-02#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP       Tunnel Type(s)
+---------- --------------
+
+Total number of remote VTEPS:  0
+Leaf-02#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI         VLAN       Source       Interface       802.1Q Tag
+----------- ---------- ------------ --------------- ----------
+10100       100        static       Ethernet2       untagged  
+                                    Vxlan1          100       
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI        VLAN       VRF         Source       
+---------- ---------- ----------- ------------ 
+9999       4097       VRF-1       evpn         
+
+Leaf-02#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        10.1.30.1/32
+           directly connected, Loopback0
+ C        10.1.30.2/32
+           directly connected, Loopback1
+ C        100.64.0.0/10
+           directly connected, Management0
+
+Leaf-02#logout
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 3
+Leaf-03>enable
+Leaf-03#terminal length 0
+Pagination disabled.
+Leaf-03#show running-config
+! Command: show running-config
+! device: Leaf-03 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$y1LU0f8WtFixovPQ$PvAoRY5MsWbnWgH7FBA7/D9ZBHLLdi1Wkyr0E/yawT1athD1XQ7KFeUuOojpUZlYQbee2AzRHqFBaxYQ9gpeg.
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Leaf-03
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 100
+!
+vrf instance VRF-1
+   rd 10.1.40.2:9999
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   switchport access vlan 100
+!
+interface Loopback0
+   ip address 10.1.40.1/32
+!
+interface Loopback1
+   ip address 10.1.40.2/32
+!
+interface Management0
+   ip address 100.64.0.30/10
+!
+interface Vlan100
+   vrf VRF-1
+   ip address 192.168.30.1/24
+   ipv6 address 2001:db8:cafe:c03::1/64
+!
+interface Vxlan1
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+   vxlan vlan 100 vni 10100
+   vxlan vrf VRF-1 vni 9999
+!
+ip virtual-router mac-address 00:00:00:00:00:0a
+!
+ip routing ipv6 interfaces 
+ip routing vrf VRF-1
+!
+ipv6 unicast-routing
+ipv6 unicast-routing vrf VRF-1
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+router bgp 65300
+   router-id 10.1.40.1
+   bgp default ipv4-unicast transport ipv6
+   distance bgp 20 200 200
+   maximum-paths 3 ecmp 6
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65057
+   neighbor SPINE allowas-in 1
+   neighbor SPINE send-community
+   neighbor SPINE-EVPN peer group
+   neighbor SPINE-EVPN remote-as 65057
+   neighbor SPINE-EVPN update-source Loopback0
+   neighbor SPINE-EVPN ebgp-multihop 3
+   neighbor SPINE-EVPN send-community extended
+   neighbor SPINE-EVPN maximum-routes 12000
+   neighbor 10.1.10.1 peer group SPINE-EVPN
+   redistribute connected
+   neighbor interface Et1 peer-group SPINE remote-as 65057
+   !
+   vlan 100
+      rd 10.1.40.2:100
+      route-target both 100:10100
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SPINE-EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE next-hop address-family ipv6 originate
+      no neighbor SPINE-EVPN activate
+   !
+   vrf VRF-1
+      rd 10.1.40.2:9999
+      route-target import 99:9999
+      route-target export 99:9999
+      redistribute connected
+      !
+      address-family ipv6
+         redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+Leaf-03#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.40.1, local AS number 65300
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.10.1                           65057 Active        L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:fe22:30f1%Et1       65057 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:fe22:30f1%Et1       65057 Active        L2VPN EVPN              Configured              0          0          0
+Leaf-03#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.40.1, local AS number 65300
+Neighbor Status Codes: m - Under maintenance
+  Neighbor  V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.10.1 4 65057              0         0    0    0    1d07h Active
+Leaf-03#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback1 and is active with 10.1.40.2
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [100, 10100]     
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4097, 9999]     
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is 
+   [VRF-1, 9999]
+  Shared Router MAC is 0000.0000.0000
+Leaf-03#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP       Tunnel Type(s)
+---------- --------------
+
+Total number of remote VTEPS:  0
+Leaf-03#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI         VLAN       Source       Interface       802.1Q Tag
+----------- ---------- ------------ --------------- ----------
+10100       100        static       Ethernet2       untagged  
+                                    Vxlan1          100       
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI        VLAN       VRF         Source       
+---------- ---------- ----------- ------------ 
+9999       4097       VRF-1       evpn         
+
+Leaf-03#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        10.1.40.1/32
+           directly connected, Loopback0
+ C        10.1.40.2/32
+           directly connected, Loopback1
+ C        100.64.0.0/10
+           directly connected, Management0
+
+Leaf-03#logout
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

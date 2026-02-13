@@ -1,0 +1,802 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-006-nt48s@203.0.113.1
+Session ID: ffa046d4ea61d575677f569eeec55e4070bbd2aa9e152c3a8e68f501f1f72f66
+Trace ID: d891e0e328a46b70703ec61b1ef7a5b8
+nc_nag-006-nt48s@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 1
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show running-config
+! Command: show running-config
+! device: RT-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$LrjUO8rutp0/wYf/$xhoXZrbH5mtD9SdTQUVFmwI8X.OmWSOUvSaIgKoCiQgmslJ7xhtO95sQUzoNUEusTkf9gSdC2w9ueCeUxE9DJ0
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-01
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.255.14.1/24
+!
+interface Ethernet2
+   no switchport
+   ip address 10.10.0.1/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet3
+   no switchport
+   ip address 10.10.0.10/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Loopback0
+   ip address 1.1.1.1/32
+   ip ospf cost 1
+   ip ospf area 0.0.0.0
+!
+interface Management0
+   ip address 100.64.0.32/10
+!
+ip routing
+no ip routing vrf MGMT
+!
+ip route 192.168.10.0/24 10.10.0.6
+!
+route-map AS65200-LP permit 10
+   set local-preference 100
+!
+route-map AS65200-MED permit 10
+   set metric 50
+!
+router bgp 65100
+   router-id 1.1.1.1
+   neighbor eBGP peer group
+   neighbor eBGP remote-as 65200
+   neighbor eBGP route-map AS65200-MED out
+   neighbor iBGP peer group
+   neighbor iBGP remote-as 65100
+   neighbor iBGP next-hop-self
+   neighbor iBGP update-source Loopback0
+   neighbor iBGP route-map AS65200-LP out
+   neighbor 2.2.2.2 peer group iBGP
+   neighbor 3.3.3.3 peer group iBGP
+   neighbor 10.255.14.2 peer group eBGP
+   network 192.168.10.0/24
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   router-id 1.1.1.1
+   max-lsa 12000
+!
+end
+RT-01#show ip bgp
+BGP routing table information for VRF default
+Router identifier 1.1.1.1, local AS number 65100
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        10.10.0.9             -       -          -       0       ?
+ *        192.168.10.0/24        3.3.3.3               0       -          100     0       i
+ * >      192.168.20.0/24        10.255.14.2           0       -          100     0       65200 i
+ *        192.168.20.0/24        2.2.2.2               0       -          50      0       65200 i
+RT-01#show ip bgp summary
+BGP summary information for VRF default
+Router identifier 1.1.1.1, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  2.2.2.2     4 65100            333       337    0    0 04:40:52 Estab   1      1      2
+  3.3.3.3     4 65100            334       335    0    0 04:40:57 Estab   1      1      2
+  10.255.14.2 4 65200            336       335    0    0 04:41:09 Estab   1      1      1
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#show running-config
+! Command: show running-config
+! device: RT-02 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$314x/Y9l8w6Ztoyo$0wkJsoqniaPHhzgbEzbGg0jFLs9PveewL.XiEnGsM6fh7B7Duy8.PHiCsO.PNfX4ggAp3u5VSXBtXJrKz/UjW1
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-02
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.255.25.1/24
+!
+interface Ethernet2
+   no switchport
+   ip address 10.10.0.2/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet3
+   no switchport
+   ip address 10.10.0.5/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Loopback0
+   ip address 2.2.2.2/32
+   ip ospf cost 1
+   ip ospf area 0.0.0.0
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.26/10
+!
+ip routing
+no ip routing vrf MGMT
+!
+route-map AS65200-LP permit 10
+   set local-preference 50
+!
+route-map AS65200-MED permit 10
+   set metric 100
+!
+router bgp 65100
+   router-id 2.2.2.2
+   neighbor eBGP peer group
+   neighbor eBGP remote-as 65200
+   neighbor eBGP route-map AS65200-MED out
+   neighbor iBGP peer group
+   neighbor iBGP remote-as 65100
+   neighbor iBGP next-hop-self
+   neighbor iBGP update-source Loopback0
+   neighbor iBGP route-map AS65200-LP out
+   neighbor 1.1.1.1 peer group iBGP
+   neighbor 3.3.3.3 peer group iBGP
+   neighbor 10.255.25.2 peer group eBGP
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   router-id 2.2.2.2
+   max-lsa 12000
+!
+end
+RT-02#show ip bgp
+BGP routing table information for VRF default
+Router identifier 2.2.2.2, local AS number 65100
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        3.3.3.3               0       -          100     0       i
+ *        192.168.10.0/24        1.1.1.1               0       -          100     0       ?
+ * >      192.168.20.0/24        10.255.25.2           0       -          100     0       65200 i
+ *        192.168.20.0/24        1.1.1.1               0       -          100     0       65200 i
+RT-02#show ip bgp summary
+BGP summary information for VRF default
+Router identifier 2.2.2.2, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  1.1.1.1     4 65100            337       333    0    0 04:40:54 Estab   2      2      1
+  3.3.3.3     4 65100            335       332    0    0 04:40:54 Estab   1      1      1
+  10.255.25.2 4 65200            334       335    0    0 04:41:11 Estab   1      1      1
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 3
+RT-03>enable
+RT-03#terminal length 0
+Pagination disabled.
+RT-03#show running-config
+! Command: show running-config
+! device: RT-03 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$vN.0xivZ3p5KkOnv$./cbq0tv2q7PvI2AirGzbV2JN0/3TzS/O6oDVyI9HnSrIoWzZ0t5h0rwcNnh1mluH..xlj7ZldMirVPyaF9p4.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-03
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.10.0.9/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet2
+   no switchport
+   ip address 10.10.0.6/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet3
+   no switchport
+   ip address 192.168.10.254/24
+!
+interface Loopback0
+   ip address 3.3.3.3/32
+   ip ospf cost 1
+   ip ospf area 0.0.0.0
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.27/10
+!
+ip routing
+no ip routing vrf MGMT
+!
+router bgp 65100
+   router-id 3.3.3.3
+   neighbor iBGP peer group
+   neighbor iBGP remote-as 65100
+   neighbor iBGP update-source Loopback0
+   neighbor 1.1.1.1 peer group iBGP
+   neighbor 2.2.2.2 peer group iBGP
+   network 192.168.10.0/24
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   router-id 3.3.3.3
+   max-lsa 12000
+!
+end
+RT-03#show ip bgp
+BGP routing table information for VRF default
+Router identifier 3.3.3.3, local AS number 65100
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        -                     -       -          -       0       i
+ *        192.168.10.0/24        1.1.1.1               0       -          100     0       ?
+ * >      192.168.20.0/24        1.1.1.1               0       -          100     0       65200 i
+ *        192.168.20.0/24        2.2.2.2               0       -          50      0       65200 i
+RT-03#show ip bgp summary
+BGP summary information for VRF default
+Router identifier 3.3.3.3, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  1.1.1.1  4 65100            335       335    0    0 04:41:01 Estab   2      2      1
+  2.2.2.2  4 65100            332       335    0    0 04:40:56 Estab   1      1      1
+RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 4
+RT-04>enable
+RT-04#terminal length 0
+Pagination disabled.
+RT-04#show running-config
+! Command: show running-config
+! device: RT-04 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$8Yp9qMmMktsO7TDn$x2Gtz4CRXhkzokcaC11YVmABst7fRE0Dq3vFkeoQgPK2Tjh8b0EsHlZRP1y3963YHKT/EqKZ/7wrSnv8r5/qM/
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-04
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.255.14.2/24
+!
+interface Ethernet2
+   no switchport
+   ip address 10.20.0.1/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet3
+   no switchport
+   ip address 10.20.0.10/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Loopback0
+   ip address 4.4.4.4/32
+   ip ospf cost 1
+   ip ospf area 0.0.0.0
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.29/10
+!
+ip routing
+no ip routing vrf MGMT
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+router bgp 65200
+   router-id 4.4.4.4
+   neighbor eBGP peer group
+   neighbor eBGP remote-as 65100
+   neighbor iBGP peer group
+   neighbor iBGP remote-as 65200
+   neighbor iBGP next-hop-self
+   neighbor iBGP update-source Loopback0
+   neighbor 5.5.5.5 peer group iBGP
+   neighbor 6.6.6.6 peer group iBGP
+   neighbor 10.255.14.1 peer group eBGP
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   max-lsa 12000
+!
+end
+RT-04#show ip bgp
+BGP routing table information for VRF default
+Router identifier 4.4.4.4, local AS number 65200
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        5.5.5.5               100     -          100     0       65100 i
+ *        192.168.10.0/24        10.255.14.1           50      -          100     0       65100 ?
+ * >      192.168.20.0/24        6.6.6.6               0       -          100     0       i
+RT-04#show ip bgp summary
+BGP summary information for VRF default
+Router identifier 4.4.4.4, local AS number 65200
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  5.5.5.5     4 65200            336       337    0    0 04:41:05 Estab   1      1      0
+  6.6.6.6     4 65200            334       336    0    0 04:41:05 Estab   1      1      0
+  10.255.14.1 4 65100            335       337    0    0 04:41:14 Estab   1      1      2
+RT-04#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 5
+RT-05>enable
+RT-05#terminal length 0
+Pagination disabled.
+RT-05#show running-config
+! Command: show running-config
+! device: RT-05 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$psGJ6UrapIXbZvYK$BmylaNNzjye6zwGJAVIeb52OA8.SyLj8Bt/LEISRJdWtnB/mu30mW42NcjYG9/9Z5W.WimDZElV4BwqDP5mnt/
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-05
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.255.25.2/24
+!
+interface Ethernet2
+   no switchport
+   ip address 10.20.0.2/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet3
+   no switchport
+   ip address 10.20.0.5/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Loopback0
+   ip address 5.5.5.5/32
+   ip ospf cost 1
+   ip ospf area 0.0.0.0
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.28/10
+!
+ip routing
+no ip routing vrf MGMT
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+router bgp 65200
+   router-id 5.5.5.5
+   neighbor eBGP peer group
+   neighbor eBGP remote-as 65100
+   neighbor iBGP peer group
+   neighbor iBGP remote-as 65200
+   neighbor iBGP next-hop-self
+   neighbor iBGP update-source Loopback0
+   neighbor 4.4.4.4 peer group iBGP
+   neighbor 6.6.6.6 peer group iBGP
+   neighbor 10.255.25.1 peer group eBGP
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   max-lsa 12000
+!
+end
+RT-05#show ip bgp
+BGP routing table information for VRF default
+Router identifier 5.5.5.5, local AS number 65200
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        10.255.25.1           100     -          100     0       65100 i
+ * >      192.168.20.0/24        6.6.6.6               0       -          100     0       i
+RT-05#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 6
+RT-06>enable
+RT-06#terminal length 0
+Pagination disabled.
+RT-06#show running-config
+! Command: show running-config
+! device: RT-06 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$3pVqbXo62RMcFRfD$JIO7jQzhk4sgp8yNAmvz2PXLmkWEllJaElcrORnfMsNjsszDtk1Ffg4dHPTvf2glsM3hl/rNkCnv11XqLwhXi0
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-06
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.20.0.9/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet2
+   no switchport
+   ip address 10.20.0.6/30
+   ip ospf cost 10
+   ip ospf network point-to-point
+   ip ospf area 0.0.0.0
+!
+interface Ethernet3
+   no switchport
+   ip address 192.168.20.254/24
+!
+interface Loopback0
+   ip address 6.6.6.6/32
+   ip ospf cost 1
+   ip ospf area 0.0.0.0
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.30/10
+!
+ip routing
+no ip routing vrf MGMT
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+router bgp 65200
+   router-id 6.6.6.6
+   neighbor iBGP peer group
+   neighbor iBGP remote-as 65200
+   neighbor iBGP update-source Loopback0
+   neighbor 4.4.4.4 peer group iBGP
+   neighbor 5.5.5.5 peer group iBGP
+   network 192.168.20.0/24
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   max-lsa 12000
+!
+end
+RT-06#show ip bgp
+BGP routing table information for VRF default
+Router identifier 6.6.6.6, local AS number 65200
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      192.168.10.0/24        5.5.5.5               100     -          100     0       65100 i
+ * >      192.168.20.0/24        -                     -       -          -       0       i
+RT-06#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     5: RT-05
+     6: RT-06
+     7: SV-01
+     8: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

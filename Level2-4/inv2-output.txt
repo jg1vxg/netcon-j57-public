@@ -1,0 +1,19 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-zl7zl@203.0.113.1
+Session ID: f2e8e59897d84ed5f718272ba7f12308d8b3a429d3e78e66a0516ef3e4d8805f
+Trace ID: 57e8ef793bea0b4b58cbaffbd8d9f75a
+nc_inu-002-zl7zl@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+
+
+=== RT-01 BGP NEIGHBOR ===
+show network-instance default protocols bgp neighbor
+
+=== RT-01 BGP CONFIG ===
+info from running /network-instance default protocols bgp

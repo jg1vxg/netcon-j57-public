@@ -1,0 +1,111 @@
+#!/usr/bin/expect -f
+set timeout 15
+
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-001-w4bcf"
+set ssh_pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+# === Fix RT-03 (node 2) ===
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+
+# Configure route-map to set metric-type 1 for redistributed BGP routes
+send "configure terminal\r"
+expect "#"
+
+# Create route-map for redistribution with metric-type 1
+send "route-map BGP_TO_OSPF permit 10\r"
+expect "#"
+send "set metric-type type-1\r"
+expect "#"
+send "set metric 100\r"
+expect "#"
+send "exit\r"
+expect "#"
+
+# Apply to OSPF redistribution
+send "router ospf 3\r"
+expect "#"
+send "no redistribute bgp\r"
+expect "#"
+send "redistribute bgp route-map BGP_TO_OSPF\r"
+expect "#"
+send "end\r"
+expect "#"
+
+# Also remove the max-metric which could be causing issues
+send "configure terminal\r"
+expect "#"
+send "router ospf 3\r"
+expect "#"
+send "no max-metric router-lsa external-lsa on-startup wait-for-bgp\r"
+expect "#"
+send "end\r"
+expect "#"
+
+# Verify the config
+send "show running-config section ospf\r"
+expect "#"
+
+send "show running-config section route-map\r"
+expect "#"
+
+# Check OSPF database
+send "show ip ospf database external\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === Verify on RT-01 (node 1) ===
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+
+# Also fix RT-01 max-metric issue
+send "configure terminal\r"
+expect "#"
+send "router ospf 1\r"
+expect "#"
+send "no max-metric router-lsa external-lsa on-startup wait-for-bgp\r"
+expect "#"
+send "end\r"
+expect "#"
+
+# Wait for OSPF to reconverge
+sleep 5
+
+send "show ip route 10.1.0.0/24 detail\r"
+expect "#"
+
+send "show ip ospf database external\r"
+expect "#"
+
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === Test traceroute from SV-01 ===
+send "4\r"
+expect "\\$"
+
+send "traceroute 10.1.0.1\r"
+expect -timeout 60 "\\$"
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

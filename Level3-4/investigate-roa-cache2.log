@@ -1,0 +1,241 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 19db36c55850beb87f54c8a8c1e201232bb8a70da7a97337baa03392d88d1362
+Trace ID: ae5813684dd18f3bbd341b023e749393
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 1
+[?2004hROA-Cache-Server:~# ls -la /usr/local/var/db/rpki-client/
+[?2004ltotal 205592
+drwxr-xr-x    1 _rpki-client root          4096 Jan  9 07:01 [1;34m.[m
+drwxr-xr-x    1 root     root          4096 Jan  4 07:41 [1;34m..[m
+-rw-r--r--    1 _rpki-client _rpki-client  31683855 Jan  9 07:01 [0;0mbird[m
+-rw-r--r--    1 _rpki-client _rpki-client  34327164 Jan  9 07:01 [0;0mcsv[m
+-rw-r--r--    1 _rpki-client _rpki-client  81619491 Jan  9 07:01 [0;0mjson[m
+-rw-r--r--    1 _rpki-client _rpki-client    823371 Jan  9 07:01 [0;0mmetrics[m
+-rw-r--r--    1 _rpki-client _rpki-client  42257464 Jan  9 07:01 [0;0mopenbgpd[m
+-rw-r--r--    1 _rpki-client _rpki-client  19790896 Jan  9 07:01 [0;0mrpki.ccr[m
+[?2004hROA-Cache-Server:~# cat /usr/local/var/db/rpki-client/json 2>/dev/null | head -50
+[?2004l{
+	"metadata": {
+		"buildmachine": "ROA-Cache-Server",
+		"buildtime": "2026-01-09T07:01:44Z",
+		"elapsedtime": 635,
+		"usertime": 408,
+		"systemtime": 116,
+		"ccr_mfts_hash": "LqJIfMWWkVhIh4dGVXxsffFAw0Ih0O/Rr1VwzuXxIhk=",
+		"ccr_vrps_hash": "ZG5ueKzqdmCge5B22E276S22kJLyIM8lE0bS9Za7IrY=",
+		"ccr_vaps_hash": "kLrBTW+LV8cHziDCxWBXaWqx9Q//WNvM9/dsM97PsH0=",
+		"ccr_brks_hash": "ul+0Sc77a6APNhJ5YqLupuhn/oUSu92t6cbkuLwWwdI=",
+		"ccr_tas_hash": "ubpmsrzVTkgSJJ9g7S3pNXZwzEj/hI8bw19ZhnA95x8=",
+		"roas": 342771,
+		"failedroas": 109,
+		"invalidroas": 0,
+		"aspas": 612,
+		"failedaspas": 0,
+		"invalidaspas": 0,
+		"bgpsec_pubkeys": 2,
+		"certificates": 49803,
+		"invalidcertificates": 13,
+		"nonfunctionalcas": 141,
+		"taks": 0,
+		"tals": 5,
+		"invalidtals": 0,
+		"talfiles": [
+			"/usr/local/etc/rpki/apnic.tal",
+			"/usr/local/etc/rpki/arin.tal",
+			"/usr/local/etc/rpki/ripe.tal",
+			"/usr/local/etc/rpki/lacnic.tal",
+			"/usr/local/etc/rpki/afrinic.tal"
+		],
+		"manifests": 49790,
+		"failedmanifests": 141,
+		"crls": 49649,
+		"gbrs": 1,
+		"repositories": 107,
+		"vrps": 791693,
+		"uniquevrps": 786222,
+		"vsps": 0,
+		"uniquevsps": 0,
+		"vaps": 612,
+		"uniquevaps": 612,
+		"cachedir_new_files": 471379,
+		"cachedir_del_files": 353,
+		"cachedir_del_dirs": 86876,
+		"cachedir_superfluous_files": 9292,
+		"cachedir_del_superfluous_files": 5
+	},
+	"roas": [
+[?2004hROA-Cache-Server:~# wc -l /usr/local/var/db/rpki-client/json 2>/dev/null
+[?2004l787047 /usr/local/var/db/rpki-client/json
+[?2004hROA-Cache-Server:~# cat /var/log/stayrtr.log 2>/dev/null | tail -30
+[?2004ltime="2026-02-11T03:09:39Z" level=info msg="Accepted tcp connection from 172.16.40.2:37906 (1/0)"
+time="2026-02-11T03:09:49Z" level=info msg="Accepted tcp connection from 172.16.20.1:57736 (2/0)"
+time="2026-02-11T03:11:39Z" level=info msg="Disconnecting client 172.16.40.2:37906 (v0) / Serial: 0"
+time="2026-02-11T03:11:39Z" level=info msg="Accepted tcp connection from 172.16.40.2:40648 (2/0)"
+time="2026-02-11T03:11:39Z" level=info msg="Disconnecting client 172.16.40.2:40648 (v0) / Serial: 0"
+time="2026-02-11T03:11:49Z" level=info msg="Disconnecting client 172.16.20.1:57736 (v0) / Serial: 0"
+time="2026-02-11T03:11:49Z" level=info msg="Accepted tcp connection from 172.16.20.1:47870 (1/0)"
+time="2026-02-11T03:11:49Z" level=info msg="Disconnecting client 172.16.20.1:47870 (v0) / Serial: 0"
+time="2026-02-11T03:12:09Z" level=info msg="Accepted tcp connection from 172.16.40.2:40476 (1/0)"
+time="2026-02-11T03:12:19Z" level=info msg="Accepted tcp connection from 172.16.20.1:53966 (2/0)"
+time="2026-02-11T03:14:09Z" level=info msg="Disconnecting client 172.16.40.2:40476 (v0) / Serial: 0"
+time="2026-02-11T03:14:09Z" level=info msg="Accepted tcp connection from 172.16.40.2:45152 (2/0)"
+time="2026-02-11T03:14:09Z" level=info msg="Disconnecting client 172.16.40.2:45152 (v0) / Serial: 0"
+time="2026-02-11T03:14:19Z" level=info msg="Disconnecting client 172.16.20.1:53966 (v0) / Serial: 0"
+time="2026-02-11T03:14:19Z" level=info msg="Accepted tcp connection from 172.16.20.1:60356 (1/0)"
+time="2026-02-11T03:14:19Z" level=info msg="Disconnecting client 172.16.20.1:60356 (v0) / Serial: 0"
+time="2026-02-11T03:14:27Z" level=error msg="Slurm: File /usr/local/etc/slurm.json is identical to the previous version"
+time="2026-02-11T03:14:27Z" level=info msg="File /usr/local/var/db/rpki-client/json is identical to the previous version"
+time="2026-02-11T03:14:27Z" level=warning msg="RPKI JSON file is older than 24 hours: 2026-01-09 07:01:44 +0000 UTC"
+time="2026-02-11T03:14:27Z" level=error msg="Error updating from current state: RPKI JSON file is older than 24 hours"
+time="2026-02-11T03:14:39Z" level=info msg="Accepted tcp connection from 172.16.40.2:56434 (1/0)"
+time="2026-02-11T03:14:49Z" level=info msg="Accepted tcp connection from 172.16.20.1:35686 (2/0)"
+time="2026-02-11T03:16:39Z" level=info msg="Disconnecting client 172.16.40.2:56434 (v0) / Serial: 0"
+time="2026-02-11T03:16:39Z" level=info msg="Accepted tcp connection from 172.16.40.2:59330 (2/0)"
+time="2026-02-11T03:16:39Z" level=info msg="Disconnecting client 172.16.40.2:59330 (v0) / Serial: 0"
+time="2026-02-11T03:16:49Z" level=info msg="Disconnecting client 172.16.20.1:35686 (v0) / Serial: 0"
+time="2026-02-11T03:16:49Z" level=info msg="Accepted tcp connection from 172.16.20.1:46344 (1/0)"
+time="2026-02-11T03:16:49Z" level=info msg="Disconnecting client 172.16.20.1:46344 (v0) / Serial: 0"
+time="2026-02-11T03:17:09Z" level=info msg="Accepted tcp connection from 172.16.40.2:45714 (1/0)"
+time="2026-02-11T03:17:19Z" level=info msg="Accepted tcp connection from 172.16.20.1:34264 (2/0)"
+[?2004hROA-Cache-Server:~# find / -name '*.tal' 2>/dev/null | head -20
+[?2004l/usr/local/etc/rpki/apnic.tal
+/usr/local/etc/rpki/arin.tal
+/usr/local/etc/rpki/ripe.tal
+/usr/local/etc/rpki/lacnic.tal
+/usr/local/etc/rpki/afrinic.tal
+/usr/local/var/cache/rpki-client/.rrdp/2A58FCECAC1BEAAECDB0232275D0A971B146A47C3E64FEF2FA46A24F5F6B1821/rpki.afrinic.net/repository/AfriNIC-simple.tal
+[?2004hROA-Cache-Server:~# ls -la /usr/local/var/cache/rpki-client/ 2>/dev/null
+[?2004ltotal 264
+drwxr-xr-x    1 _rpki-client root          4096 Jan  9 07:01 [1;34m.[m
+drwxr-xr-x    1 root     root          4096 Jan  4 07:41 [1;34m..[m
+drwxr-xr-x    1 _rpki-client _rpki-client     12288 Jan  9 07:01 [1;34m.rrdp[m
+drwxr-xr-x    2 _rpki-client _rpki-client      4096 Jan  4 07:47 [1;34m.rsync[m
+drwxr-xr-x    2 _rpki-client _rpki-client      4096 Jan  4 07:47 [1;34m.ta[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34makane.maru.co.jp[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:46 [1;34mca.nat.moe[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mca.rg.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mchloe.sobornost.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mcloudie-repo.rpki.app[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mkrill.47272.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mkrill.accuristechnologies.ca[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mkrill.peering.ee.columbia.edu[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mkrill.rg.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mkrill.starlamp.su[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mkrill.sy5.nsw.au.infininet.com.au[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mkrill.uta.ng[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mr.magellan.ipxo.com[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrepo-rpki.idnic.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:46 [1;34mrepodepot.wildtky.com[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:42 [1;34mrepository.lacnic.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrki.plasmanodes.com[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrov-measurements.nlnetlabs.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki-01.pdxnet.uk[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki-repo.as207960.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki-repo.registro.br[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki-repository.haruue.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki-repository.nic.ad.jp[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki-rps.arin.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki-rps.cnnic.cn[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki-rsync.us-east-2.amazonaws.com[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki-rsync.warpnet.xyz[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.admin.freerangecloud.com[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:42 [1;34mrpki.afrinic.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki.apernet.io[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.apnic.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:43 [1;34mrpki.arin.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki.axivora.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki.blw.moe[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.cc[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.cernet.edu.cn[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.cernet.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.cnnic.cn[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.gxt.network[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.komorebi.network[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki.multacom.com[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.nellicus.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.owl.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.pudu.be[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.rand.apnic.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:42 [1;34mrpki.ripe.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.roa.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki.ruinet.work[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:46 [1;34mrpki.sailx.co[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.sub.apnic.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpki.sunoaki.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:46 [1;34mrpki.tools.westconnect.ca[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:45 [1;34mrpki.xindi.eu[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrpkica.twnic.tw[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrsync.krill.nlnetlabs.nl[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrsync.paas.rpki.ripe.net[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34mrsync.rp.ki[m
+drwxr-xr-x    1 _rpki-client _rpki-client      4096 Jan  4 07:44 [1;34msakuya.nat.moe[m
+drwxr-xr-x    7 _rpki-client _rpki-client      4096 Jan  4 07:42 [1;34mta[m
+[?2004hROA-Cache-Server:~# rpki-client -n 2>&1 | head -5
+[?2004lrpki-client: rpki.apnic.net/repository/838DB214166511E2B3BC286172FD1FF2/C5zKkN0Neoo3ZmsZIX_g2EA3t6I.mft: CRL has expired
+rpki-client: rpki.afrinic.net/repository/04E8B0D80F4D11E0B657D8931367AE7D/62gPOPXWxxu0sQa4vQZYUBLaMbY.mft: CRL has expired
+rpki-client: rpki.arin.net/repository/arin-rpki-ta/5e4a23ea-e80a-403e-b08c-2171da2157d3/5e4a23ea-e80a-403e-b08c-2171da2157d3.mft: CRL has expired
+rpki-client: rpki.ripe.net/repository/aca/7DNNDzoYvgAht7joQih2Qayxcxo.mft: CRL has expired
+rpki-client: repository.lacnic.net/rpki/lacnic/E5AA1B2C690D34DD3A42E0C0268C3218ED158E15D29FCBD0BAB66B4786D632E6/0/946DAE8464E7C581E9BA5787F74CBDA9DCF6F8CD.mft: CRL has expired
+[?2004hROA-Cache-Server:~# ip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host proto kernel_lo 
+       valid_lft forever preferred_lft forever
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+5: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr f6a6:88dd:46b2::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if1614: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether f2:a2:41:a8:cf:21 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 100.64.0.22/10 brd 100.127.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+1624: eth1@if1623: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default 
+    link/ether aa:c1:ab:b8:93:4d brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 172.16.40.1/24 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a8c1:abff:feb8:934d/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+[?2004hROA-Cache-Server:~# ping -c 2 8.8.8.8 2>&1
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=2.05 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=1.44 ms
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1000ms
+rtt min/avg/max/mdev = 1.444/1.749/2.054/0.305 ms
+[?2004hROA-Cache-Server:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

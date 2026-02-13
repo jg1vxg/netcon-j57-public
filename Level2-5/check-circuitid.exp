@@ -1,0 +1,37 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+set host "203.0.113.1"
+set port "2222"
+set user "nc_snd-001-s2qk5"
+set pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "interface Ethernet1\r"
+expect "#"
+send "ip dhcp relay information option circuit-id ?\r"
+expect "#"
+send "ip dhcp relay information option circuit-id okonorniyaki\r"
+expect "#"
+send "end\r"
+expect "#"
+send "show running-config interfaces Ethernet1\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

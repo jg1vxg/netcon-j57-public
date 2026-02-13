@@ -1,0 +1,71 @@
+#!/usr/bin/expect -f
+set timeout 15
+set host "203.0.113.1"
+set port "2222"
+set user "nc_enk-004-vdst4"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-5/fix-spine01.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# Spine-01 = 7
+send "7\r"
+expect ">"
+sleep 1
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+# Fix BGP address-family configuration
+send "configure terminal\r"
+expect "(config)#"
+send "router bgp 65057\r"
+expect "(config-router-bgp)#"
+
+# Fix EVPN address-family: activate LEAF-EVPN instead of LEAF
+send "address-family evpn\r"
+expect "(config-router-bgp-af)#"
+send "no neighbor LEAF activate\r"
+expect "(config-router-bgp-af)#"
+send "neighbor LEAF-EVPN activate\r"
+expect "(config-router-bgp-af)#"
+send "exit\r"
+expect "(config-router-bgp)#"
+
+# Fix IPv4 address-family: activate LEAF instead of LEAF-EVPN
+send "address-family ipv4\r"
+expect "(config-router-bgp-af)#"
+send "neighbor LEAF activate\r"
+expect "(config-router-bgp-af)#"
+send "neighbor LEAF next-hop address-family ipv6 originate\r"
+expect "(config-router-bgp-af)#"
+send "no neighbor LEAF-EVPN activate\r"
+expect "(config-router-bgp-af)#"
+send "exit\r"
+expect "(config-router-bgp)#"
+
+send "end\r"
+expect "#"
+send "write memory\r"
+expect "#"
+sleep 1
+
+# Verify
+send "show bgp summary\r"
+expect "#"
+sleep 1
+send "show bgp evpn summary\r"
+expect "#"
+sleep 1
+
+send "logout\r"
+expect "Your select:"
+sleep 1
+send "0\r"
+expect eof

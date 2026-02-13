@@ -1,0 +1,155 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cvdl7@203.0.113.1
+Session ID: 082401559bf9808fe731f5aa233a5c80409d9600baf47661843983b9b9230ab8
+Trace ID: ee4735c4655d0298761de31adbfa511a
+nc_nag-004-cvdl7@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 1
+[?2004hSV-01:~# cat /root/set-ospf-intLo-gnmic.yml
+[?2004lusername: admin
+
+common_srl_subscriptions: &common_srl_subs
+  skip-verify: true
+  insecure: false
+  password: NokiaSrl1!
+
+targets:
+  172.16.0.251: *common_srl_subs
+  172.16.0.252: *common_srl_subs
+
+set-replace-path:
+  - /network-instance[name=*]/protocols/ospf/area[area-id=*]/interface[interface-name=*]/admin-state/
+
+set-replace-value:
+  - enable
+[?2004hSV-01:~# cat /root/get-route-by-ospf-gnmic.yml
+[?2004lusername: admin
+
+common_srl_subscriptions: &common_srl_subs
+  skip-verify: true
+  insecure: false
+  password: NokiaSrl1!
+  encoding: json_ietf
+
+targets:
+  172.16.0.251: *common_srl_subs
+
+get-path:
+  - /network-instance[name=default]/route-table/route/
+[?2004hSV-01:~# echo 'dXNlcm5hbWU6IGFkbWluCgpjb21tb25fc3JsX3N1YnNjcmlwdGlvbnM6ICZjb21tb25fc3JsX3N1YnMKICBza2lwLXZlcmlmeTogdHJ1ZQogIGluc2VjdXJlOiBmYWxzZQogIHBhc3N3b3JkOiBOb2tpYVNybDEhCgp0YXJnZXRzOgogIDE3Mi4xNi4wLjI1MTogKmNvbW1vbl9zcmxfc3VicwogIDE3Mi4xNi4wLjI1MjogKmNvbW1vbl9zcmxfc3VicwoKc2V0LXJlcGxhY2UtcGF0aDoKICAtIC9uZXR3b3JrLWluc3RhbmNlW25hbWU9ZGVmYXVsdF0vcHJvdG9jb2xzL29zcGYvaW5zdGFuY2VbbmFtZT1tYWluXS9hcmVhW2FyZWEtaWQ9MC4wLjAuMF0vaW50ZXJmYWNlW2ludGVyZmFjZS1uYW1lPWxvMC4wXS9hZG1pbi1zdGF0ZQoKc2V0LXJlcGxhY2UtdmFsdWU6CiAgLSBlbmFibGUK' | base64 -d > /root/set-ospf-intLo-gnmic.yml
+[?2004l[?2004hSV-01:~# echo 'dXNlcm5hbWU6IGFkbWluCgpjb21tb25fc3JsX3N1YnNjcmlwdGlvbnM6ICZjb21tb25fc3JsX3N1YnMKICBza2lwLXZlcmlmeTogdHJ1ZQogIGluc2VjdXJlOiBmYWxzZQogIHBhc3N3b3JkOiBOb2tpYVNybDEhCiAgZW5jb2Rpbmc6IGpzb25faWV0ZgoKdGFyZ2V0czoKICAxNzIuMTYuMC4yNTE6ICpjb21tb25fc3JsX3N1YnMKCmdldC1wYXRoOgogIC0gL25ldHdvcmstaW5zdGFuY2VbbmFtZT1kZWZhdWx0XS9yb3V0ZS10YWJsZS9pcHY0LXVuaWNhc3Qvcm91dGVbcm91dGUtdHlwZT1zcmxfbm9raWEtY29tbW9uOm9zcGZ2Ml0K' | base64 -d > /root/get-route-by-ospf-gnmic.yml
+[?2004l[?2004hSV-01:~# echo '=== VERIFY set-ospf ==='
+[?2004l=== VERIFY set-ospf ===
+[?2004hSV-01:~# cat /root/set-ospf-intLo-gnmic.yml
+[?2004lusername: admin
+
+common_srl_subscriptions: &common_srl_subs
+  skip-verify: true
+  insecure: false
+  password: NokiaSrl1!
+
+targets:
+  172.16.0.251: *common_srl_subs
+  172.16.0.252: *common_srl_subs
+
+set-replace-path:
+  - /network-instance[name=default]/protocols/ospf/instance[name=main]/area[area-id=0.0.0.0]/interface[interface-name=lo0.0]/admin-state
+
+set-replace-value:
+  - enable
+[?2004hSV-01:~# echo '=== VERIFY get-route ==='
+[?2004l=== VERIFY get-route ===
+[?2004hSV-01:~# cat /root/get-route-by-ospf-gnmic.yml
+[?2004lusername: admin
+
+common_srl_subscriptions: &common_srl_subs
+  skip-verify: true
+  insecure: false
+  password: NokiaSrl1!
+  encoding: json_ietf
+
+targets:
+  172.16.0.251: *common_srl_subs
+
+get-path:
+  - /network-instance[name=default]/route-table/ipv4-unicast/route[route-type=srl_nokia-common:ospfv2]
+[?2004hSV-01:~# echo '=== GNMIC SET ==='
+[?2004l=== GNMIC SET ===
+[?2004hSV-01:~# gnmic --config /root/set-ospf-intLo-gnmic.yml set
+[?2004l[172.16.0.252] {
+[172.16.0.252]   "source": "172.16.0.252",
+[172.16.0.252]   "timestamp": 1770799799477346090,
+[172.16.0.252]   "time": "2026-02-11T08:49:59.47734609Z",
+[172.16.0.252]   "results": [
+[172.16.0.252]     {
+[172.16.0.252]       "operation": "REPLACE",
+[172.16.0.252]       "path": "network-instance[name=default]/protocols/ospf/instance[name=main]/area[area-id=0.0.0.0]/interface[interface-name=lo0.0]/admin-state"
+[172.16.0.252]     }
+[172.16.0.252]   ]
+[172.16.0.252] }
+[172.16.0.251] {
+[172.16.0.251]   "source": "172.16.0.251",
+[172.16.0.251]   "timestamp": 1770799799476434449,
+[172.16.0.251]   "time": "2026-02-11T08:49:59.476434449Z",
+[172.16.0.251]   "results": [
+[172.16.0.251]     {
+[172.16.0.251]       "operation": "REPLACE",
+[172.16.0.251]       "path": "network-instance[name=default]/protocols/ospf/instance[name=main]/area[area-id=0.0.0.0]/interface[interface-name=lo0.0]/admin-state"
+[172.16.0.251]     }
+[172.16.0.251]   ]
+[172.16.0.251] }
+[?2004hSV-01:~# echo '=== GNMIC GET ==='
+[?2004l=== GNMIC GET ===
+[?2004hSV-01:~# gnmic --config /root/get-route-by-ospf-gnmic.yml get
+[?2004l[
+  {
+    "source": "172.16.0.251",
+    "timestamp": 1770799804443656325,
+    "time": "2026-02-11T08:50:04.443656325Z",
+    "updates": [
+      {
+        "Path": "srl_nokia-network-instance:network-instance[name=default]/route-table/srl_nokia-ip-route-tables:ipv4-unicast",
+        "values": {
+          "srl_nokia-network-instance:network-instance/route-table/srl_nokia-ip-route-tables:ipv4-unicast": {
+            "route": [
+              {
+                "active": true,
+                "dynamic-load-balancing": false,
+                "fib-programming": {
+                  "last-failed-operation-type": "none",
+                  "last-successful-operation-timestamp": "2026-02-11T08:50:00.434Z",
+                  "last-successful-operation-type": "add",
+                  "pending-operation-type": "none",
+                  "suppressed": false
+                },
+                "id": 0,
+                "ipv4-prefix": "10.10.10.2/32",
+                "last-app-update": "2026-02-11T08:50:00.432Z",
+                "leakable": false,
+                "leaked": false,
+                "metric": 4,
+                "next-hop-group": "30156272541",
+                "next-hop-group-network-instance": "default",
+                "origin-network-instance": "default",
+                "preference": 10,
+                "resilient-hash": false,
+                "route-owner": "ospf_mgr",
+                "route-type": "srl_nokia-common:ospfv2"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

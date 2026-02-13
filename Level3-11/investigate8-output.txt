@@ -1,0 +1,118 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 37e9ee5cbb555e222892156b538de79dc8919ec267d7614a2e20e2a1c4fd16e0
+Trace ID: d72b9f6ff7106dc8aa2a2f0e98395d77
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+RT-L-01#show bgp evpn instance vlan 10
+EVPN instance: VLAN 10
+  Route distinguisher: 10.1.254.21:1010
+  Route target import: Route-Target-AS:10:1010
+  Route target export: Route-Target-AS:10:1010
+  Service interface: VLAN-based
+  Local VXLAN IP address: 10.1.254.21
+  VXLAN: enabled
+  MPLS: disabled
+RT-L-01#show bgp evpn instance
+EVPN instance: VLAN 10
+  Route distinguisher: 10.1.254.21:1010
+  Route target import: Route-Target-AS:10:1010
+  Route target export: Route-Target-AS:10:1010
+  Service interface: VLAN-based
+  Local VXLAN IP address: 10.1.254.21
+  VXLAN: enabled
+  MPLS: disabled
+RT-L-01#show ip bgp vrf l3vni-3000 detail
+% Invalid input
+RT-L-01#show bgp evpn route-type ip-prefix vrf l3vni-3000
+% Invalid input
+RT-L-01#show bgp neighbors 10.1.254.11 evpn advertised-routes
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+                    q - Queued for advertisement
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 10.1.254.21           -       100     0       65201 i
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 10.1.254.21           -       100     0       65201 i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65201 65100 65203 i
+ * >      RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 10.1.254.21           -       100     0       65201 i
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 5
+RT-S-01>enable
+RT-S-01#terminal length 0
+Pagination disabled.
+RT-S-01#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+RT-S-01#show bgp evpn route-type ip-prefix detail
+BGP routing table information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+RT-S-01#disable
+RT-S-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

@@ -1,0 +1,29 @@
+Script started on 2026-02-11 07:48:48+00:00 [COMMAND="expect /home/hoge/netcon-j57-9rn5/Level2-4/investigate-srl7.exp" <not executed on terminal>]
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+Session ID: 49dd8e1dfe814a152c2f13864752d82cdd7f366144f4cb9e8c545a6796258961
+Trace ID: c8a41b7d5fda452f0518321bc5836163
+nc_inu-002-sczs4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     0: (exit)
+Your select: 1
+7[r[999;999H[6n8Loading environment configuration file(s): ['/etc/opt/srlinux/srlinux.rc']
+Welcome to the Nokia SR Linux CLI.
+environment cli-engine type basic
+info network-instance default protocols bgp
+show network-instance default protocols bgp neighbor
+info routing-policy
+info interface ethernet-1/1
+quit
+2
+environment cli-engine type basic
+info network-instance default protocols bgp
+show network-instance default protocols bgp neighbor
+info routing-policy
+info interface ethernet-1/1
+quit
+0
+
+Script done on 2026-02-11 07:50:11+00:00 [COMMAND_EXIT_CODE="0"]

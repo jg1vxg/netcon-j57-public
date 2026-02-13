@@ -1,0 +1,62 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+Session ID: 2189f0a13219346b8fe447c0ea48e21596fc3e35538d55de658e8ccc8c0a1d30
+Trace ID: 3c042657aec3eda6f82c00c24ffc0ea5
+nc_kaz-006-wbqpd@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-02
+     2: SV-01
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 04:24:37 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-02#configure terminal
+Wed Feb 11 04:26:24.608 UTC
+RP/0/RP0/CPU0:RT-02(config)#router ospf 57
+RP/0/RP0/CPU0:RT-02(config-ospf)#area 12
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#virtual-link 1.1.1.1
+RP/0/RP0/CPU0:RT-02(config-ospf-ar-vl)#exit
+RP/0/RP0/CPU0:RT-02(config-ospf-ar)#exit
+RP/0/RP0/CPU0:RT-02(config-ospf)#exit
+RP/0/RP0/CPU0:RT-02(config)#commit
+Wed Feb 11 04:26:29.429 UTC
+RP/0/RP0/CPU0:RT-02(config)#end
+RP/0/RP0/CPU0:RT-02#show ip ospf virtual-links
+Wed Feb 11 04:26:32.828 UTC
+
+Virtual Links for OSPF 57
+
+Virtual Link OSPF_VL1 to router 1.1.1.1 is down
+  Run as demand circuit
+  DoNotAge LSA allowed.
+  Transit area 12, Cost of using 65535
+  Transmit Delay is 1 sec, State DOWN,
+  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+RP/0/RP0/CPU0:RT-02#show ip route
+Wed Feb 11 04:26:35.024 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+C    10.0.12.0/24 is directly connected, 02:09:10, GigabitEthernet0/0/0/0
+L    10.0.12.2/32 is directly connected, 02:09:10, GigabitEthernet0/0/0/0
+C    10.0.23.0/24 is directly connected, 02:09:10, GigabitEthernet0/0/0/1
+L    10.0.23.2/32 is directly connected, 02:09:10, GigabitEthernet0/0/0/1
+O    10.0.34.0/24 [110/2] via 10.0.23.3, 02:08:29, GigabitEthernet0/0/0/1
+C    100.64.0.0/10 is directly connected, 02:09:09, MgmtEth0/RP0/CPU0/0
+L    100.64.0.33/32 is directly connected, 02:09:09, MgmtEth0/RP0/CPU0/0
+O    192.168.10.0/24 [110/2] via 10.0.12.1, 02:08:25, GigabitEthernet0/0/0/0
+O IA 192.168.20.0/24 [110/3] via 10.0.23.3, 02:08:24, GigabitEthernet0/0/0/1
+RP/0/RP0/CPU0:RT-02#

@@ -1,0 +1,163 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-011-6r6vz"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-10/investigate.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# ============ SV-01 (node 4) ============
+send "4\r"
+expect {
+    "#" {}
+    "$" {}
+    ">" {}
+    timeout { puts "SV-01 login timeout" }
+}
+sleep 1
+
+send "echo '=== SV-01 ==='\r"
+expect -re {[#>$]}
+
+send "ip addr\r"
+expect -re {[#>$]}
+sleep 1
+
+send "ip route\r"
+expect -re {[#>$]}
+sleep 1
+
+send "ping -c 3 200.200.200.1\r"
+expect {
+    -re {[#>$]} {}
+    timeout {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ SV-02 (node 5) ============
+send "5\r"
+expect {
+    "#" {}
+    "$" {}
+    ">" {}
+    timeout { puts "SV-02 login timeout" }
+}
+sleep 1
+
+send "echo '=== SV-02 ==='\r"
+expect -re {[#>$]}
+
+send "ip addr\r"
+expect -re {[#>$]}
+sleep 1
+
+send "ip route\r"
+expect -re {[#>$]}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-01 (node 1) ============
+send "1\r"
+expect {
+    "#" {}
+    ">" {}
+    timeout { puts "RT-01 login timeout" }
+}
+sleep 1
+
+send "echo '=== RT-01 ==='\r"
+expect -re {[#>$]}
+sleep 1
+
+# Try to detect platform
+send "show version | head 5\r"
+expect -re {[#>$]}
+sleep 1
+
+send "terminal length 0\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show running-config\r"
+expect -re {[#>$]}
+sleep 3
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-02 (node 2) ============
+send "2\r"
+expect {
+    "#" {}
+    ">" {}
+    timeout { puts "RT-02 login timeout" }
+}
+sleep 1
+
+send "echo '=== RT-02 ==='\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show version | head 5\r"
+expect -re {[#>$]}
+sleep 1
+
+send "terminal length 0\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show running-config\r"
+expect -re {[#>$]}
+sleep 3
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ RT-03 (node 3) ============
+send "3\r"
+expect {
+    "#" {}
+    ">" {}
+    timeout { puts "RT-03 login timeout" }
+}
+sleep 1
+
+send "echo '=== RT-03 ==='\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show version | head 5\r"
+expect -re {[#>$]}
+sleep 1
+
+send "terminal length 0\r"
+expect -re {[#>$]}
+sleep 1
+
+send "show running-config\r"
+expect -re {[#>$]}
+sleep 3
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Exit
+send "0\r"
+expect eof

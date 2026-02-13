@@ -1,0 +1,106 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_shi-001-jk6tn@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 5a6eaddd31c26bb97cffd317107abc6e2eeff51afa6eb7905861cf2b19fff9dc
+Trace ID: 93484a2fff2e8f7b343ecde816213c7a
+nc_shi-001-jk6tn@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# kill $(cat /var/run/mabd.pid 2>/dev/null) 2>/dev/null; true
+[?2004l[?2004hroot@auth:/# kill -9 $(pgrep -f mabd.py) 2>/dev/null; true
+[?2004lbash: pgrep: command not found
+[?2004hroot@auth:/# for p in $(ls /proc/ | grep -E '^\d+$'); do if grep -q mabd /proc/$pp/cmdline 2>/dev/null; then kill -9 $p 2>/dev/null; fi; done
+[?2004l[?2004hroot@auth:/# nohup python3 /usr/local/bin/mabd.py > /tmp/mabd.log 2>&1 &
+[?2004l[1] 166
+[?2004hroot@auth:/# 
+[?2004l[?2004hroot@auth:/# 
+--- Waiting 30s for MAB authentication ---
+cat /tmp/mabd.log
+[?2004lnohup: ignoring input
+[?2004hroot@auth:/# brctl show 2>/dev/null || ip link show
+[?2004l2560: eth2@if2561: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue master br0 state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:2c:7f:75 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+2563: eth1@if2562: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue master br0 state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:ed:dc:2a brd ff:ff:ff:ff:ff:ff link-netnsid 2
+3: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+4: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+2565: eth3@if2564: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:ff:ed:c8 brd ff:ff:ff:ff:ff:ff link-netnsid 4
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 76b5:ab4:e582::
+7: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+8: eth0@if2554: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether e2:92:13:cc:7d:11 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+9: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether aa:c1:ab:2c:7f:75 brd ff:ff:ff:ff:ff:ff
+2558: eth4@if2559: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue master br0 state UP mode DEFAULT group default 
+    link/ether aa:c1:ab:b2:54:a6 brd ff:ff:ff:ff:ff:ff link-netnsid 3
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 3
+[?2004hroot@iot:/# ping -c 5 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=0.076 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=0.054 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=0.079 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=64 time=0.071 ms
+64 bytes from 8.8.8.8: icmp_seq=5 ttl=64 time=0.082 ms
+
+--- 8.8.8.8 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4083ms
+rtt min/avg/max/mdev = 0.054/0.072/0.082/0.009 ms
+[?2004hroot@iot:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 4
+[?2004hroot@pc:/# ping -c 3 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=0.087 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=0.074 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=0.076 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2052ms
+rtt min/avg/max/mdev = 0.074/0.079/0.087/0.005 ms
+[?2004hroot@pc:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

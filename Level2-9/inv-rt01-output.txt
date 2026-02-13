@@ -1,0 +1,146 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: ff633731c819b2cefbe985754d967061cea598e3a736d2135c694e0013640b1b
+Trace ID: ca958253e26193762d08def07f5b62b3
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 1
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#
+===== RT-01 RUNNING CONFIG =====
+show running-config
+! Command: show running-config
+! device: RT-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$fP1cyamA5K8Pp/Hz$9JyrdbDuQ1H6ISkoeF81uu/ndr9u4tqP5zq9OeUM03jG/oOy7U39akKTQzFcW3ONvRe8P17or.GKJzHZmseCg.
+!
+management api http-commands
+   no shutdown
+!
+switchport default mode routed
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-01
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.0.0.1/32
+!
+interface Loopback1
+   ip address 10.1.0.1/24
+!
+interface Management0
+   ip address 100.64.0.32/10
+!
+ip routing ipv6 interfaces 
+!
+ip prefix-list ALL_ROUTE
+   seq 10 permit 10.0.0.0/10 le 32
+!
+ipv6 unicast-routing
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+route-map PERMIT_ALL permit 10
+   match ip address prefix-list ALL_ROUTE
+!
+router bgp 65001
+   router-id 10.0.0.2
+   bgp default ipv4-unicast transport ipv6
+   timers bgp 3 9
+   bgp always-compare-med
+   maximum-paths 64
+   neighbor NETCON peer group
+   neighbor interface Et1 peer-group NETCON remote-as 65002
+   neighbor interface Et2 peer-group NETCON remote-as 65003
+   !
+   address-family ipv4
+      neighbor NETCON activate
+      neighbor NETCON route-map PERMIT_ALL in
+      neighbor NETCON route-map PERMIT_ALL out
+      neighbor NETCON next-hop address-family ipv6 originate
+      network 10.1.0.0/24
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-01#
+===== RT-01 BGP =====
+show ip bgp
+BGP routing table information for VRF default
+Router identifier 10.0.0.2, local AS number 65001
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast, q - Pending FIB install
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      10.1.0.0/24            -                     -       -          -       0       i
+ * >Ec    10.2.0.0/24            fe80::a8c1:abff:fe93:135e%Et1 0       -          100     0       65002 65004 i
+ *  ec    10.2.0.0/24            fe80::a8c1:abff:feaf:7c9a%Et2 0       -          100     0       65003 65004 i
+RT-01#
+===== RT-01 ROUTE-MAP =====
+show route-map
+route-map PERMIT_ALL permit 10
+  Description:
+  Match clauses:
+    match ip address prefix-list ALL_ROUTE
+  SubRouteMap:
+  Set clauses:
+RT-01#
+===== RT-01 MAINTENANCE =====
+show maintenance
+! Maintenance Mode is disabled.
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

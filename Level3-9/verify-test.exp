@@ -1,0 +1,75 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -a /home/hoge/netcon-j57-9rn5/Level3-9/verify-test-output.log
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-009-xb7nj@203.0.113.1
+expect {
+    "password:" { send "P@ssw0rd\r" }
+    "Password:" { send "P@ssw0rd\r" }
+}
+expect "Your select:"
+
+# Start a ping from SV-03 to SV-01 in background
+send "9\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "ping 192.168.10.1 -c 30 &\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 3
+send "exit\r"
+expect "Your select:"
+
+# Now on RT-L-01, shut down Et3 (link to SV-01), wait, then bring it back up
+send "1\r"
+expect {
+    ">" { send "enable\r"; expect "#" }
+    "#" { }
+}
+send "configure terminal\r"
+expect "#"
+send "interface Ethernet3\r"
+expect "#"
+send "shutdown\r"
+expect "#"
+sleep 5
+send "no shutdown\r"
+expect "#"
+send "end\r"
+expect "#"
+sleep 10
+# Check port-channel status
+send "show port-channel dense\r"
+expect "#"
+sleep 1
+send "show lacp interface\r"
+expect "#"
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+# Check ping results on SV-03
+send "9\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 5
+# Wait for ping to complete
+send "\r"
+expect {
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

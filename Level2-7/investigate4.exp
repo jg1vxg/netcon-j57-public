@@ -1,0 +1,43 @@
+#!/usr/bin/expect -f
+set timeout 15
+
+set ssh_host "203.0.113.1"
+set ssh_port "2222"
+set ssh_user "nc_hig-001-w4bcf"
+set ssh_pass "P@ssw0rd"
+
+spawn ssh -o StrictHostKeyChecking=no -p $ssh_port $ssh_user@$ssh_host
+expect "password:"
+send "$ssh_pass\r"
+expect "Your select:"
+
+# === RT-04 (node 3) ===
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# === RT-01 (node 1) ===
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip ospf\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

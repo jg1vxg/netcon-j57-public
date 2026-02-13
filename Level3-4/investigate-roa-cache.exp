@@ -1,0 +1,138 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-4/investigate-roa-cache.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check date/time
+send "date\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client
+send "which rpki-client\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check stayrtr
+send "which stayrtr\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check if stayrtr is running
+send "ps aux | grep stayrtr\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check stayrtr restart script
+send "cat /usr/local/bin/restart_stayrtr\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check SLURM file
+send "cat /usr/local/etc/slurm.json\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check crontab
+send "crontab -l\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client cache directory
+send "ls -la /var/db/rpki-client/ 2>/dev/null || ls -la /var/cache/rpki-client/ 2>/dev/null\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client output directory
+send "find / -name 'json' -path '*/rpki*' 2>/dev/null | head -5\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "ls -la /var/lib/rpki-client/ 2>/dev/null\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check TAL files
+send "ls -la /usr/share/rpki-client/tal/ 2>/dev/null || ls -la /etc/rpki/ 2>/dev/null || ls -la /etc/tals/ 2>/dev/null\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check rpki-client help
+send "rpki-client -h 2>&1 | head -20\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check listening ports
+send "ss -tlnp\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check systemctl for stayrtr
+send "systemctl status stayrtr 2>/dev/null || true\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+# Check /etc/default or /etc/sysconfig for stayrtr config
+send "cat /etc/default/stayrtr 2>/dev/null || cat /etc/sysconfig/stayrtr 2>/dev/null || true\r"
+expect {
+    "#" {}
+    "\\$" {}
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

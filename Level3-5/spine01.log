@@ -1,0 +1,196 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_enk-004-vdst4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: f130192bd6e2d01e08d3b6aee29a2898f1a9cba83e9972c52b8f9611463ab69d
+Trace ID: bbfb050294e98f5b5250790d35048d54
+nc_enk-004-vdst4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 7
+Spine-01>
+Spine-01>enable
+Spine-01#terminal length 0
+Pagination disabled.
+Spine-01#show running-config
+! Command: show running-config
+! device: Spine-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$rvsaEqoGrJp9LxFa$D1bk/VQv9bWux7M6Pza5OMBdqVqFTiMF4eRHgh0d0yzkTvy3qZZRxZr5Qv.1duQPbleTjef3f3LW7XF27LyWN1
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Spine-01
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance VRF-1
+   rd 10.1.10.1:9999
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Ethernet3
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.1.10.1/32
+!
+interface Loopback100
+   ip address 192.168.100.1/32
+   ipv6 address 2001:db8:cafe::1/128
+!
+interface Management0
+   ip address 100.64.0.34/10
+!
+ip routing ipv6 interfaces 
+ip routing vrf VRF-1
+!
+ipv6 unicast-routing
+ipv6 unicast-routing vrf VRF-1
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+router bgp 65057
+   router-id 10.1.10.1
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   distance bgp 20 200 200
+   maximum-paths 3 ecmp 6
+   neighbor LEAF peer group
+   neighbor LEAF-EVPN peer group
+   neighbor LEAF-EVPN next-hop-unchanged
+   neighbor LEAF-EVPN update-source Loopback0
+   neighbor LEAF-EVPN ebgp-multihop 3
+   neighbor LEAF-EVPN send-community extended
+   neighbor LEAF-EVPN maximum-routes 12000
+   neighbor 10.1.20.1 peer group LEAF-EVPN
+   neighbor 10.1.20.1 remote-as 65100
+   neighbor 10.1.30.1 peer group LEAF-EVPN
+   neighbor 10.1.30.1 remote-as 65200
+   neighbor 10.1.40.1 peer group LEAF-EVPN
+   neighbor 10.1.40.1 remote-as 65300
+   redistribute connected
+   neighbor interface Et1 peer-group LEAF remote-as 65100
+   neighbor interface Et2 peer-group LEAF remote-as 65200
+   neighbor interface Et3 peer-group LEAF remote-as 65300
+   !
+   address-family evpn
+      neighbor LEAF activate
+   !
+   address-family ipv4
+      no neighbor LEAF activate
+      neighbor LEAF-EVPN activate
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+Spine-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.20.1                           65100 Active        IPv4 Unicast            Configured              0          0          0
+10.1.30.1                           65200 Active        IPv4 Unicast            Configured              0          0          0
+10.1.40.1                           65300 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:fec8:3145%Et3       65300 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:fec8:3145%Et3       65300 Active        L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:feec:9816%Et2       65200 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:feec:9816%Et2       65200 Active        L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:fef2:de00%Et1       65100 Active        IPv4 Unicast            Configured              0          0          0
+fe80::a8c1:abff:fef2:de00%Et1       65100 Active        L2VPN EVPN              Configured              0          0          0
+Spine-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.10.1, local AS number 65057
+Neighbor Status Codes: m - Under maintenance
+  Neighbor                      V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  fe80::a8c1:abff:fec8:3145%Et3 4 65300            667      1350    0    0    1d07h Active
+  fe80::a8c1:abff:feec:9816%Et2 4 65200            669      1343    0    0    1d07h Active
+  fe80::a8c1:abff:fef2:de00%Et1 4 65100            669      1343    0    0    1d07h Active
+Spine-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not reachable
+
+ C        10.1.10.1/32
+           directly connected, Loopback0
+ C        100.64.0.0/10
+           directly connected, Management0
+ C        192.168.100.1/32
+           directly connected, Loopback100
+
+Spine-01#show interfaces loopback 0
+Loopback0 is up, line protocol is up (connected)
+  Hardware is Loopback
+  Internet address is 10.1.10.1/32
+  Broadcast address is 255.255.255.255
+  IP MTU 65535 bytes (default)
+  Up 1 day, 7 hours, 2 minutes, 56 seconds
+Spine-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: Leaf-01
+     2: Leaf-02
+     3: Leaf-03
+     4: SV-01
+     5: SV-02
+     6: SV-03
+     7: Spine-01
+     0: (exit)
+Your select: 

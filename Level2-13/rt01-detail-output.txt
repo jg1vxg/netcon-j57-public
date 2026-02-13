@@ -1,0 +1,151 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-003-6r9bz@203.0.113.1
+Session ID: c694b1b6027ce404d7ee329a0c711f4c1e33c8f2cff55fcdc69694e4ae83948b
+Trace ID: a17321f60eeaf79e257c1b94b2ff1626
+nc_enk-003-6r9bz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: 3
+RT-01>enable
+RT-01#terminal length 0
+Pagination disabled.
+RT-01#show ip ospf interface Ethernet1
+Ethernet1 is up
+  Interface Address 10.1.2.1/24, instance 1, VRF default, Area 0.0.0.0
+  Network Type Broadcast, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Interface Speed: 1000 mbps
+  Designated Router is 1.1.1.1
+  No Backup Designated Router on this network
+  Timer intervals configured, Hello 10, Dead 40, Retransmit 5
+  Neighbor Count is 0
+  No authentication
+  Traffic engineering is disabled
+  TI-LFA protection is disabled
+RT-01#show ip ospf interface Ethernet2
+Ethernet2 is up
+  Interface Address 10.1.3.1/24, instance 1, VRF default, Area 0.0.0.0
+  Network Type Broadcast, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Interface Speed: 1000 mbps
+  Designated Router is 1.1.1.1
+  No Backup Designated Router on this network
+  Timer intervals configured, Hello 10, Dead 40, Retransmit 5
+  Neighbor Count is 0
+  No authentication
+  Traffic engineering is disabled
+  TI-LFA protection is disabled
+RT-01#show ip ospf 1
+OSPF instance 1 with ID 1.1.1.1 VRF default
+ Supports opaque LSA
+Maximum number of LSA allowed 12000
+  Threshold for warning message 75%
+  Ignore-time 5 minutes, reset-time 5 minutes
+  Ignore-count allowed 5, current 0
+ It is not an autonomous system boundary router and is not an area border router
+ Initial SPF schedule delay 0 msecs
+ Minimum hold time between two consecutive SPFs 5000 msecs
+ Current hold time between two consecutive SPFs 5000 msecs
+ Maximum wait time between two consecutive SPFs 5000 msecs
+ Minimum LSA arrival 1000 msecs
+ Initial LSA throttle delay 1000 msecs
+ Minimum hold time for LSA throttle 5000 msecs
+ Maximum wait time for LSA throttle 5000 msecs
+ Number of external LSA 0, Checksum sum 0
+ Number of opaque AS LSA 0, Checksum sum 0
+ Number of areas in this router is 1. 1 normal, 0 stub, 0 nssa
+ Number of LSA 1
+ Time since last SPF 35502 secs
+ No Scheduled SPF
+ Adjacency exchange-start threshold is 20
+ Maximum number of next-hops supported in ECMP is 128
+ Retransmission threshold for LSA is 10
+ Number of backbone neighbors is 0
+ Routes over tunnel interfaces disabled
+ Graceful-restart is not configured
+ Graceful-restart-helper mode is enabled
+ Area 0.0.0.0
+ Number of interface in this area is 2
+   It is a normal area
+   Traffic engineering is disabled
+   Area has None authentication 
+   SPF algorithm executed 2 times
+   Number of LSA 1. Checksum Sum 14495
+   Number of opaque link LSA 0. Checksum Sum 0
+   Number of opaque area LSA 0. Checksum Sum 0
+   Number of indication LSA 0
+   Number of DC-clear LSA 0
+
+RT-01#show ip ospf database
+
+            OSPF Router with ID(1.1.1.1) (Instance ID 1) (VRF default)
+
+
+                 Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age         Seq#         Checksum Link count
+1.1.1.1         1.1.1.1         203         0x80000015   0x389f   2
+RT-01#show interfaces Ethernet1
+Ethernet1 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is aac1.ab1d.0de3 (bia aac1.ab1d.0de3)
+  Internet address is 10.1.2.1/24
+  Broadcast address is 255.255.255.255
+  IPv6 link-local address is fe80::a8c1:abff:fe1d:de3/64
+  IPv6 global unicast address(es):
+    2001:db8:cafe:1:1000::1, subnet is 2001:db8:cafe:1:1000::/80
+  IP MTU 1500 bytes (default), BW 1000000 kbit
+  Full-duplex, 1Gb/s, auto negotiation: off, uni-link: n/a
+  Up 9 hours, 52 minutes, 24 seconds
+  Loopback Mode : None
+  2 link status changes since last clear
+  Last clearing of "show interface" counters never
+  5 minutes input rate 226 bps (0.0% with framing overhead), 0 packets/sec
+  5 minutes output rate 0 bps (0.0% with framing overhead), 0 packets/sec
+     8703 packets input, 1012019 bytes
+     Received 4 broadcasts, 8687 multicast
+     0 runts, 0 giants
+     0 input errors, 0 CRC, 0 alignment, 0 symbol, 0 input discards
+     0 PAUSE input
+     0 packets output, 0 bytes
+     Sent 0 broadcasts, 0 multicast
+     0 output errors, 0 collisions
+     0 late collision, 0 deferred, 0 output discards
+     0 PAUSE output
+RT-01#show interfaces Ethernet2
+Ethernet2 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is aac1.abb9.3b5d (bia aac1.abb9.3b5d)
+  Internet address is 10.1.3.1/24
+  Broadcast address is 255.255.255.255
+  IPv6 link-local address is fe80::a8c1:abff:feb9:3b5d/64
+  IPv6 global unicast address(es):
+    2001:db8:cafe:1:1:1:1000:1, subnet is 2001:db8:cafe:1:1:1:1000:0/112
+  IP MTU 1500 bytes (default), BW 1000000 kbit
+  Full-duplex, 1Gb/s, auto negotiation: off, uni-link: n/a
+  Up 9 hours, 52 minutes, 25 seconds
+  Loopback Mode : None
+  2 link status changes since last clear
+  Last clearing of "show interface" counters never
+  5 minutes input rate 225 bps (0.0% with framing overhead), 0 packets/sec
+  5 minutes output rate 0 bps (0.0% with framing overhead), 0 packets/sec
+     8703 packets input, 1012127 bytes
+     Received 4 broadcasts, 8690 multicast
+     0 runts, 0 giants
+     0 input errors, 0 CRC, 0 alignment, 0 symbol, 0 input discards
+     0 PAUSE input
+     0 packets output, 0 bytes
+     Sent 0 broadcasts, 0 multicast
+     0 output errors, 0 collisions
+     0 late collision, 0 deferred, 0 output discards
+     0 PAUSE output
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: PC-01
+     2: PC-02
+     3: RT-01
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

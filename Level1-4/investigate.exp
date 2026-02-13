@@ -1,0 +1,172 @@
+#!/usr/bin/expect -f
+set timeout 30
+
+# SSH into the jump host
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-001-bw8vf@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+
+# Wait for menu
+expect "Your select:"
+
+# === Check RT01 first ===
+send "3\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+# Check BGP on RT01 - it uses cRPD (Juniper) based on the problem note
+send "show bgp summary\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show bgp neighbor\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show route\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show configuration\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show interfaces terse\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show route advertising-protocol bgp 192.168.1.2\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show route receive-protocol bgp 192.168.1.2\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Check RT02 ===
+send "4\r"
+expect {
+    ">" { }
+    "#" { }
+    "\\$" { }
+}
+sleep 1
+
+send "show bgp summary\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show bgp neighbor\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show route\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show configuration\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show interfaces terse\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show route advertising-protocol bgp 192.168.1.1\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "show route receive-protocol bgp 192.168.1.1\r"
+expect {
+    ">" { }
+    "#" { }
+}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Check PC01 ===
+send "1\r"
+expect "\\$"
+sleep 1
+
+send "ip addr\r"
+expect "\\$"
+sleep 1
+
+send "ip route\r"
+expect "\\$"
+sleep 1
+
+send "ping -c 3 192.168.3.1\r"
+expect "\\$"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+# === Check PC02 ===
+send "2\r"
+expect "\\$"
+sleep 1
+
+send "ip addr\r"
+expect "\\$"
+sleep 1
+
+send "ip route\r"
+expect "\\$"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

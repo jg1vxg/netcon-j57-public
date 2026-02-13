@@ -1,0 +1,74 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: e233f4385f48d0f9e5436dcbddb8169cc77cef827fe0aea43c5cb60493e575ac
+Trace ID: 868cc5a2b14738def84b77f2c6bd8326
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#servicein
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#unit System
+RT-02(config-builtin-unit-System)#group bgp AllBgpNeighborVrf-default
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#maintenance ?
+  profile  Configure profile
+
+RT-02(config-builtin-group-bgp-AllBgpNeighborVrf-default)#maintenance 
+maintenance profile ?
+RT-02(config-maintenance)#maintenance profile ?
+% Unrecognized command
+RT-02(config-maintenance)#maintenance profile 
+maintenance profile bgp ?
+maintenance profile bgp MAINT_BGP
+% Invalid input
+RT-02(config-maintenance)#maintenance profile bgp ?
+% Unrecognized command
+RT-02(config-maintenance)#maintenance profile bgp 
+exit
+exit
+% Invalid input
+RT-02(config-maintenance)#maintenance profile bgp MAINT_BGP
+exit
+% Invalid input
+RT-02(config-maintenance)#exit
+end
+RT-02(config)#exit
+
+===== RT-02 SHOW RUNNING-CONFIG SECTION MAINTENANCE =====
+show running-config section maintenance
+RT-02#exit
+
+===== RT-02 SHOW RUNNING-CONFIG ALL SECTION MAINTENANCE =====
+show running-config all section maintenance
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: serviceout
+Please input collect value.
+Your select: 
+===== RT-02 SHOW MAINTENANCE =====
+show maintenance
+Please input collect value.
+Your select: 
+===== RT-02 SHOW MAINTENANCE UNIT System =====
+show maintenance unit System
+Please input collect value.
+Your select: exit
+Connection to 203.0.113.1 closed.
+send: spawn id exp3 not open
+    while executing
+"send "exit\r""
+    (file "fix8.exp" line 75)

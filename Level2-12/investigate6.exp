@@ -1,0 +1,74 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-12/investigate6.log
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-cd5wg@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+send "1\r"
+expect -re {\$|#}
+sleep 1
+
+# Check mab.conf
+send "cat /config/mab.conf 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if /config directory exists
+send "ls -la /config/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# Check the actual radclient command that mabd.py builds
+send "python3 -c \"import configparser; cp = configparser.ConfigParser(); cp.read('/config/mab.conf'); print(cp.get('RADIUS', 'secret', fallback='NONE'))\" 2>&1\r"
+expect -re {\$|#}
+sleep 1
+
+# Let's also check if we can see what exact source IP radclient uses
+send "ip route get 192.168.20.10 2>&1\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if there are any other config files in /config
+send "find /config/ -type f 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+# The real problem: mabd.py doesn't send Message-Authenticator
+# But wait, the source addr might also be wrong.
+# Let's check what happens with radclient using the NAS-IP from mabd.py
+# But sending from 0.0.0.0 which resolves to 100.64.0.65 (eth0), not 192.168.20.2 (eth3)
+# The RADIUS server's clients.conf has auth client at 192.168.20.2
+# So the source IP might matter too
+send "echo 'User-Name = mab-0242ac1000c8\nUser-Password = mab\nCalling-Station-Id = 02-42-ac-10-00-c8\nNAS-IP-Address = 192.168.20.2\nService-Type = Framed-User' | radclient -x 192.168.20.10:1812 auth netcon123 2>&1\r"
+expect -re {\$|#}
+sleep 5
+
+# Test WITHOUT Message-Authenticator - this should fail (no reply)
+# Note: by default radclient doesn't include Message-Authenticator unless you add it
+# Wait - actually radtest includes it automatically via -x
+
+# Check the actual log on radius for the MAB failures
+send "exit\r"
+expect "Your select:"
+
+send "5\r"
+expect -re {\$|#}
+sleep 1
+
+send "cat /var/log/freeradius/radius.log 2>/dev/null | tail -30\r"
+expect -re {\$|#}
+sleep 1
+
+# Check if there's a more verbose log
+send "ls -la /var/log/freeradius/ 2>/dev/null\r"
+expect -re {\$|#}
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

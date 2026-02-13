@@ -1,0 +1,536 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-009-r8rjk@203.0.113.1
+Session ID: 86828c8441a666d663457a833da91633ac28cd47f96663bf429c35f0d8a57c7b
+Trace ID: 69d9e98fddecd9e697d77bd803f11772
+nc_kaz-009-r8rjk@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: SV-01
+     0: (exit)
+Your select: 1
+
+
+RT-01#enable
+RT-01#terminal length 0
+RT-01#show running-config
+Building configuration...
+
+Current configuration : 6812 bytes
+!
+! Last configuration change at 01:48:56 UTC Thu Feb 12 2026
+!
+version 17.15
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+platform sslvpn use-pd
+platform console serial
+!
+hostname RT-01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition clab-mgmt
+ description Containerlab management VRF (DO NOT DELETE)
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip domain name example.com
+!
+!
+!
+login on-success log
+!
+!
+subscriber templating
+ipv6 unicast-routing
+!
+! 
+! 
+! 
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-200029672
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-200029672
+ revocation-check none
+ rsakeypair TP-self-signed-200029672
+ hash sha512
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-200029672
+ certificate self-signed 01
+  3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  30312E30 2C060355 04030C25 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303030 32393637 32301E17 0D323630 32313230 31343931 
+  335A170D 33363032 31323031 34393133 5A303031 2E302C06 03550403 0C25494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3230 30303239 
+  36373230 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 
+  82010100 BE694B7E CD7C47EA 2B322743 A181AC16 3C76C1BE 7A5D750F F6A5C911 
+  599941CB 2A5AB2D1 0214ACE4 37DF214A 37072CEC B9B7340B 74476DE3 67E4C459 
+  1ED2C76D 9CB40C68 AA3CDC98 F024D9C6 CE05A0DB 455C027F B58EF754 EFF82304 
+  0FD9114E F1C8D30B E2EB1837 8FFEB7C5 CFB78B25 1FF4B5AF EE2A5837 87587684 
+  A793BF9D 8EC1D301 F3D7AF59 AFA47DF9 2EE58628 304D5F50 27D064A1 FF147DE7 
+  075CC74C F83AD392 128E208C 0612E85B 299C99B4 A5D02236 36C26292 D67BB66C 
+  5ECE0051 D2DC846E 78F1BCDA 68DFAC58 54DECFB2 845B7DD7 362FEBB7 CB2C5726 
+  93BDB884 B866517A 0FE9C8E0 9164389C B4A42724 FCF13501 44729795 2997E38C 
+  0C229235 02030100 01A35330 51301D06 03551D0E 04160414 64A267B6 E8C616A7 
+  59C0807B E72776B7 B2815E4A 301F0603 551D2304 18301680 1464A267 B6E8C616 
+  A759C080 7BE72776 B7B2815E 4A300F06 03551D13 0101FF04 05300301 01FF300D 
+  06092A86 4886F70D 01010D05 00038201 01009FAC AEDB22BF 2794070B 931F6BD7 
+  6D5059FB AD9F4A19 1F7936B4 B99B47B1 63F22E06 685DD4C6 3DFE703A 10AFCE39 
+  5B353739 D4536380 CC1A5B5F 7CCD1CB9 73DF887D 19DFFAAC DB5D78FA DA1669E8 
+  22651FEB 2B7A984B 864EE4DC D6E26EEA A37FD2E5 68F23EFC 82364B42 779ABAE7 
+  4BFBF0A0 30BD22F9 7634F244 35F3C4B7 A1E59611 B7720E30 AB038917 82C7CE02 
+  BE3B7A8C F3E753AD 20223485 2D49D708 EA842FB9 4DEF8023 2275662B 21CED7CE 
+  F3FA613B 6DE307AD 246FF855 FDA217D7 FD25C52F 1BA94C43 FD2B6BD9 007FA408 
+  067A7A6F F1F74EC2 F96293B1 81989E47 48AF3B0D 334818A0 41C6675B 6CA027FC 
+  051F65FB 1A2A3808 9C8950B4 78AF8AAE 60D7
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid C8000V sn 98JGUS7KECR
+license boot level network-premier addon dna-premier
+memory free low-watermark processor 165741
+diagnostic bootup level minimal
+!
+!
+spanning-tree extend system-id
+!
+!
+username admin privilege 15 password 0 admin
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet1
+ description Containerlab management interface
+ vrf forwarding clab-mgmt
+ ip address 10.0.0.15 255.255.255.0
+ negotiation auto
+ ipv6 address 2001:DB8::2/64
+!
+interface GigabitEthernet2
+ ip address 192.168.10.1 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet3
+ ip address 10.0.12.1 255.255.255.0
+ negotiation auto
+!
+router bgp 65001
+ bgp log-neighbor-changes
+ network 192.168.10.0
+ neighbor 10.0.12.2 remote-as 65001
+!
+ip forward-protocol nd
+!
+no ip http server
+ip http secure-server
+ip route 2.2.2.2 255.255.255.255 10.0.12.2
+ip route vrf clab-mgmt 0.0.0.0 0.0.0.0 10.0.0.2
+ip ssh maxstartups 128
+ip ssh bulk-mode 131072
+ip ssh server algorithm mac hmac-sha2-512
+!
+ipv6 route vrf clab-mgmt ::/0 2001:DB8::1
+!
+!
+!
+control-plane
+!
+!
+mgcp behavior rsip-range tgcp-only
+mgcp behavior comedia-role none
+mgcp behavior comedia-check-media-src disable
+mgcp behavior comedia-sdp-force disable
+!
+mgcp profile default
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+ stopbits 1
+line aux 0
+line vty 0
+ logging synchronous
+ login local
+ transport input all
+line vty 1
+ logging synchronous
+ login local
+ length 0
+ transport input all
+line vty 2 4
+ logging synchronous
+ login local
+ transport input all
+!
+!
+netconf detailed-error
+netconf max-sessions 16
+!
+!
+!
+!
+event manager applet BGP_DOWN_AS65002
+ event syslog pattern "BGP-5-ADJCHANGE.*Down"
+ action 1.0 syslog priority warnings msg "Remote-AS is not 65002, Please Seek NTCN by EPC and Wait patiently."
+!
+netconf-yang
+restconf
+end
+
+RT-01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+RT-01(config)#ip route 3.3.3.3 255.255.255.255 10.0.12.2
+RT-01(config)#interface Tunnel0
+RT-01(config-if)#ip unnumbered Loopback0
+RT-01(config-if)#tunnel source GigabitEthernet3
+RT-01(config-if)#tunnel destination 3.3.3.3
+RT-01(config-if)#no shutdown
+RT-01(config-if)#exit
+RT-01(config)#ip route 78.84.67.78 255.255.255.255 Tunnel0
+RT-01(config)#router bgp 65001
+RT-01(config-router)#no neighbor 10.0.12.2
+RT-01(config-router)#neighbor 10.0.12.2 remote-as 65002
+RT-01(config-router)#neighbor 78.84.67.78 remote-as 65004
+RT-01(config-router)#neighbor 78.84.67.78 update-source Loopback0
+RT-01(config-router)#neighbor 78.84.67.78 ebgp-multihop 255
+RT-01(config-router)#end
+RT-01#write memory
+Building configuration...
+[OK]
+RT-01#show ip interface brief | include Tunnel
+Tunnel0                1.1.1.1         YES TFTP   up                    up      
+RT-01#ping 78.84.67.78 source Loopback0
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 78.84.67.78, timeout is 2 seconds:
+Packet sent with a source address of 1.1.1.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/14 ms
+RT-01#show ip bgp summary
+BGP router identifier 1.1.1.1, local AS number 65001
+BGP table version is 3, main routing table version 3
+2 network entries using 496 bytes of memory
+2 path entries using 272 bytes of memory
+2/2 BGP path/bestpath attribute entries using 592 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 1384 total bytes of memory
+BGP activity 2/0 prefixes, 2/0 paths, scan interval 60 secs
+2 networks peaked at 02:00:24 Feb 12 2026 UTC (00:00:30.289 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.12.2       4        65002       0       0        1    0    0 00:00:05 Idle
+78.84.67.78     4        65004       4       5        3    0    0 00:00:34        1
+RT-01#show ip bgp neighbors 78.84.67.78 | include state|reset|Notification|AS$ neighbors 78.84.67.78 | include state|reset|Notification|AS|         hold|Esta78.84.67.78 | include state|reset|Notification|AS|hold|Estab         lished
+BGP neighbor is 78.84.67.78,  remote AS 65004, external link
+  BGP state = Established, up for 00:00:35
+  Last read 00:00:30, last write 00:00:35, hold time is 180, keepalive interval is 60 seconds
+    Four-octets ASN Capability: advertised and received
+    Notifications:          0          0
+  Do log neighbor state changes (via global configuration)
+  Last reset never
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0            
+minRTT: 57 ms, maxRTT: 1031 ms, ACK hold: 200 ms
+RT-01#show ip bgp neighbors 78.84.67.78 | include Bad|wrong AS
+RT-01#show ip bgp summary
+BGP router identifier 1.1.1.1, local AS number 65001
+BGP table version is 3, main routing table version 3
+2 network entries using 496 bytes of memory
+2 path entries using 272 bytes of memory
+2/2 BGP path/bestpath attribute entries using 592 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 1384 total bytes of memory
+BGP activity 2/0 prefixes, 2/0 paths, scan interval 60 secs
+2 networks peaked at 02:00:24 Feb 12 2026 UTC (00:01:03.484 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.12.2       4        65002       0       0        1    0    0 00:00:05 Idle
+78.84.67.78     4        65004       5       6        3    0    0 00:01:07        1
+RT-01#show ip bgp
+BGP table version is 3, local router ID is 1.1.1.1
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+              t secondary path, L long-lived-stale,
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>   192.168.10.0     0.0.0.0                  0         32768 i
+ *>   192.168.20.0     78.84.67.78              0             0 65004 i
+RT-01#show ip route bgp
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is not set
+
+B     192.168.20.0/24 [20/0] via 78.84.67.78, 00:01:04
+RT-01#show ip bgp neighbors 78.84.67.78
+BGP neighbor is 78.84.67.78,  remote AS 65004, external link
+  BGP version 4, remote router ID 82.84.48.52
+  BGP state = Established, up for 00:01:10
+  Last read 00:00:05, last write 00:00:11, hold time is 180, keepalive interval is 60 seconds
+  Last update received: 00:01:05
+  Neighbor sessions:
+    1 active, is not multisession capable (disabled)
+  Neighbor capabilities:
+    Route refresh: advertised and received(new)
+    Four-octets ASN Capability: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Enhanced Refresh Capability: advertised
+    Extended Next Hop Encoding Capability:
+        IPv4 Unicast: received
+        VPNv4 Unicast: received
+        IPv4 Multicast: received
+    Multisession Capability: 
+    Stateful switchover support enabled: NO for session 1
+  Message statistics:
+    InQ depth is 0
+    OutQ depth is 0
+    
+                         Sent       Rcvd
+    Opens:                  1          1
+    Notifications:          0          0
+    Updates:                2          2
+    Keepalives:             3          2
+    Route Refresh:          0          0
+    Total:                  6          5
+  Do log neighbor state changes (via global configuration)
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  Session: 78.84.67.78
+  BGP table version 3, neighbor version 3/0
+  Output queue size : 0
+  Index 2, Advertise bit 0
+  2 update-group member
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               1          1 (Consumes 136 bytes)
+    Prefixes Total:                 1          1
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          1
+    Used as multipath:            n/a          0
+    Used as secondary:            n/a          0
+
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Bestpath from this peer:              1        n/a
+    Total:                                1          0
+  Number of NLRIs in the update sent: max 1, min 0
+  Current session network count peaked at 1 entries at 02:00:24 Feb 12 2026 UTC (00:01:06.633 ago)
+  Highest network count observed at 1 entries at 02:00:24 Feb 12 2026 UTC (00:01:06.633 ago)
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+				       Sent	  Rcvd
+	Refresh activity:	       ----	  ----
+	  Refresh Start-of-RIB          0          0
+	  Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 78.84.67.78
+  Route to peer address reachability Up: 1; Down: 0
+    Last notification 00:01:19
+  Connections established 1; dropped 0
+  Last reset never
+  External BGP neighbor may be up to 255 hops away.
+  External BGP neighbor NOT configured for connected checks (multi-hop no-disable-connected-check)
+  Interface associated: (none) (peering address NOT in same link)
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+  SSO is disabled
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0            
+Connection is ECN Disabled, Mininum incoming TTL 0, Outgoing TTL 255
+Local host: 1.1.1.1, Local port: 38936
+Foreign host: 78.84.67.78, Foreign port: 179
+Connection tableid (VRF): 0
+Maximum output segment queue size: 50
+
+Enqueued packets for retransmit: 0, input: 0  mis-ordered: 0 (0 bytes)
+
+Event Timers (current time is 0xE7647):
+Timer          Starts    Wakeups            Next
+Retrans             4          0             0x0
+TimeWait            0          0             0x0
+AckHold             4          2             0x0
+SendWnd             0          0             0x0
+KeepAlive           0          0             0x0
+GiveUp              0          0             0x0
+PmtuAger            1          0        0x16896F
+DeadWait            0          0             0x0
+Linger              0          0             0x0
+ProcessQ            0          0             0x0
+
+iss: 4184184842  snduna: 4184185034  sndnxt: 4184185034
+irs:   87485877  rcvnxt:   87486068
+
+sndwnd:  32634  scale:      0  maxrcvwnd:  16384
+rcvwnd:  16194  scale:      0  delrcvwnd:    190
+
+SRTT: 417 ms, RTTO: 3228 ms, RTV: 2811 ms, KRTT: 0 ms
+minRTT: 57 ms, maxRTT: 1031 ms, ACK hold: 200 ms
+uptime: 70960 ms, Sent idletime: 5464 ms, Receive idletime: 5664 ms 
+Status Flags: active open
+Option Flags: nagle, path mtu capable, win-scale
+IP Precedence value : 6
+Window update Optimisation : Enabled
+ACK Optimisation : Dynamic ACK Tuning Enabled
+
+Datagrams (max data segment is 1240 bytes):
+Peer MSS:       1240
+Rcvd: 7 (out of order: 0), with data: 3, total data bytes: 190
+Sent: 9 (retransmit: 0, fastretransmit: 0, partialack: 0, Second Congestion: 0), with data: 5, total data bytes: 191
+
+ Packets received in fast path: 0, fast processed: 0, slow path: 0
+ fast lock acquisition failures: 0, slow path: 0
+TCP Semaphore      0x7B2E1D61D3C8  FREE 
+RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: SV-01
+     0: (exit)
+Your select: 2
+[?2004hSV-01:~# ping -c 5 192.168.20.200
+[?2004lPING 192.168.20.200 (192.168.20.200) 56(84) bytes of data.
+64 bytes from 192.168.20.200: icmp_seq=1 ttl=61 time=11.2 ms
+64 bytes from 192.168.20.200: icmp_seq=2 ttl=61 time=2.03 ms
+64 bytes from 192.168.20.200: icmp_seq=3 ttl=61 time=2.10 ms
+64 bytes from 192.168.20.200: icmp_seq=4 ttl=61 time=2.27 ms
+64 bytes from 192.168.20.200: icmp_seq=5 ttl=61 time=2.21 ms
+
+--- 192.168.20.200 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4003ms
+rtt min/avg/max/mdev = 2.032/3.965/11.212/3.624 ms
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: SV-01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

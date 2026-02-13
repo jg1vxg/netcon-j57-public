@@ -1,0 +1,174 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-006-wbqpd@203.0.113.1
+Session ID: 1a3215f3ec63b247fb1991a622379907118c86e50dfa5da70cc41438fb1dfeba
+Trace ID: 8a5cc8c20ff11a3f196c7092e8f01f11
+nc_kaz-006-wbqpd@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-02
+     2: SV-01
+     0: (exit)
+Your select: 1
+
+
+
+RP/0/RP0/CPU0:RT-02#show version | head 5
+                                   ^
+% Invalid input detected at '^' marker.
+RP/0/RP0/CPU0:RT-02#show running-config
+Wed Feb 11 04:24:39.763 UTC
+!! Building configuration...
+!! IOS XR Configuration 25.2.2
+!! Last configuration change at Wed Feb 11 02:17:29 2026 by ZTP
+!
+hostname RT-02
+username clab
+ group root-lr
+ group cisco-support
+ secret 10 $6$qEPNb1oKqtZRCb1.$2OMVEL7urkv4nRS18aQG8p1QYswQS6nzesklmjP/NqNVZywKvP08/AkJcBg1vfOaYXAji8op0wHmvisuusLVd1
+!
+ipv4 access-list SSH_IN
+ 10 deny tcp any any eq ssh
+ 20 permit ipv4 any any
+!
+interface MgmtEth0/RP0/CPU0/0
+ ipv4 address 100.64.0.33 255.192.0.0
+!
+interface GigabitEthernet0/0/0/0
+ ipv4 address 10.0.12.2 255.255.255.0
+ ipv4 access-group SSH_IN ingress
+!
+interface GigabitEthernet0/0/0/1
+ ipv4 address 10.0.23.2 255.255.255.0
+ ipv4 access-group SSH_IN ingress
+!
+router ospf 57
+ router-id 2.2.2.2
+ address-family ipv4 unicast
+ area 12
+  interface GigabitEthernet0/0/0/0
+  !
+ !
+ area 234
+  interface GigabitEthernet0/0/0/1
+  !
+ !
+!
+ssh server v2
+end
+
+RP/0/RP0/CPU0:RT-02#show ip route
+Wed Feb 11 04:24:42.028 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+C    10.0.12.0/24 is directly connected, 02:07:17, GigabitEthernet0/0/0/0
+L    10.0.12.2/32 is directly connected, 02:07:17, GigabitEthernet0/0/0/0
+C    10.0.23.0/24 is directly connected, 02:07:17, GigabitEthernet0/0/0/1
+L    10.0.23.2/32 is directly connected, 02:07:17, GigabitEthernet0/0/0/1
+O    10.0.34.0/24 [110/2] via 10.0.23.3, 02:06:36, GigabitEthernet0/0/0/1
+C    100.64.0.0/10 is directly connected, 02:07:16, MgmtEth0/RP0/CPU0/0
+L    100.64.0.33/32 is directly connected, 02:07:16, MgmtEth0/RP0/CPU0/0
+O    192.168.10.0/24 [110/2] via 10.0.12.1, 02:06:32, GigabitEthernet0/0/0/0
+O IA 192.168.20.0/24 [110/3] via 10.0.23.3, 02:06:31, GigabitEthernet0/0/0/1
+RP/0/RP0/CPU0:RT-02#show ip interface brief
+Wed Feb 11 04:24:43.101 UTC
+
+Interface                      IP-Address      Status          Protocol Vrf-Name
+MgmtEth0/RP0/CPU0/0            100.64.0.33     Up              Up       default 
+GigabitEthernet0/0/0/0         10.0.12.2       Up              Up       default 
+GigabitEthernet0/0/0/1         10.0.23.2       Up              Up       default 
+RP/0/RP0/CPU0:RT-02#show ip ospf neighbor
+Wed Feb 11 04:24:44.175 UTC
+
+* Indicates MADJ interface
+# Indicates Neighbor awaiting BFD session up
+
+Neighbors for OSPF 57
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1         1     FULL/BDR        00:00:31    10.0.12.1       GigabitEthernet0/0/0/0
+    Neighbor is up for 02:07:09
+3.3.3.3         1     FULL/DR         00:00:37    10.0.23.3       GigabitEthernet0/0/0/1
+    Neighbor is up for 02:07:09
+
+Total neighbor count: 2
+RP/0/RP0/CPU0:RT-02#show ip bgp summary
+Wed Feb 11 04:24:45.350 UTC
+% BGP instance 'default' not active
+RP/0/RP0/CPU0:RT-02#show ip ospf
+Wed Feb 11 04:24:46.343 UTC
+
+ Routing Process "ospf 57" with ID 2.2.2.2
+ Role: Primary Active
+ NSR (Non-stop routing) is Enabled
+ Supports only single TOS(TOS0) routes
+ Supports opaque LSA
+ Maximum number of non self-generated LSA allowed 500000
+    Current number of non self-generated LSA 6
+    Threshold for warning message 75%
+    Ignore-time 5 minutes, reset-time 10 minutes
+    Ignore-count allowed 5, current ignore-count 0
+ Maximum number of external prefixes per router 50000 (suppress-neighbor)
+  Warning threshold 75%
+ Maximum Exchange time 10 Hold time 5 Max Recovery count 300
+ Router is not originating router-LSAs with maximum metric
+ Initial SPF schedule delay 50 msecs
+ Minimum hold time between two consecutive SPFs 200 msecs
+ Maximum wait time between two consecutive SPFs 5000 msecs
+ Initial LSA throttle delay 50 msecs
+ Minimum hold time for LSA throttle 200 msecs
+ Maximum wait time for LSA throttle 5000 msecs
+ Minimum LSA interval 200 msecs. Minimum LSA arrival 100 msecs
+ LSA refresh interval 1800 seconds
+ Flood pacing interval 33 msecs. Retransmission pacing interval 66 msecs
+ Adjacency stagger enabled; initial (per area): 2, maximum: 64
+    Number of neighbors forming: 0, 2 full
+ Maximum number of configured interfaces 1024
+ Number of external LSA 0. Checksum Sum 00000000
+ Number of opaque AS LSA 0. Checksum Sum 00000000
+ Number of DCbitless external and opaque AS LSA 0
+ Number of DoNotAge external and opaque AS LSA 0
+ Number of areas in this router is 2. 2 normal 0 stub 0 nssa
+ External flood list length 0
+ SNMP trap is enabled
+ LSD not connected, revision 0
+ Segment Routing Global Block default (16000-23999), not allocated
+ Segment Routing Local Block, unknown
+ Segment Routing prefix-sid-map, Advertise local: Disabled, Receive remote: Disabled
+ Strict-SPF capability is enabled
+    Area 12
+	Number of interfaces in this area is 1
+	SPF algorithm executed 4 times
+	Number of LSA 3.  Checksum Sum 0x015715
+	Number of opaque link LSA 0.  Checksum Sum 00000000
+	Number of DCbitless LSA 0
+	Number of indication LSA 0
+	Number of DoNotAge LSA 0
+	Flood list length 0
+	Number of LFA enabled interfaces 0, LFA revision 0
+	Number of Per Prefix LFA enabled interfaces 0
+	Number of neighbors forming in staggered mode 0, 1 full
+    Area 234
+	Number of interfaces in this area is 1
+	SPF algorithm executed 6 times
+	Number of LSA 6.  Checksum Sum 0x02ed63
+	Number of opaque link LSA 0.  Checksum Sum 00000000
+	Number of DCbitless LSA 0
+	Number of indication LSA 0
+	Number of DoNotAge LSA 0
+	Flood list length 0
+	Number of LFA enabled interfaces 0, LFA revision 0
+	Number of Per Prefix LFA enabled interfaces 0
+	Number of neighbors forming in staggered mode 0, 1 full
+RP/0/RP0/CPU0:RT-02#

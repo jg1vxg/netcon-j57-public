@@ -1,0 +1,61 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+Session ID: 3101c779544c698641b8ba458261931ad2e54ee902f82e683b20c4ea2d030288
+Trace ID: 089f040acb9439026b14d5c18e154648
+nc_nag-004-cg68d@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 1
+[?2004hSV-01:~# find / -name '*gnmic*' -type f 2>/dev/null
+[?2004l/var/tmp/set-ospf-intLo-gnmic.yml
+/var/tmp/get-route-by-ospf-gnmic.yml
+/usr/local/bin/gnmic
+/root/set-ospf-intLo-gnmic.yml
+/root/get-route-by-ospf-gnmic.yml
+[?2004hSV-01:~# find / -name '*.yml' -type f 2>/dev/null | head -50
+[?2004l/var/tmp/set-ospf-intLo-gnmic.yml
+/var/tmp/get-route-by-ospf-gnmic.yml
+/usr/share/oh-my-zsh/plugins/alias-finder/.zunit.yml
+/usr/share/perl5/core_perl/CPAN/Kwalify/distroprefs.yml
+/root/set-ospf-intLo-gnmic.yml
+/root/get-route-by-ospf-gnmic.yml
+/root/.oh-my-zsh/custom/plugins/zsh-autosuggestions/.rubocop.yml
+/root/.oh-my-zsh/custom/plugins/zsh-autosuggestions/.github/workflows/integration.yml
+/root/.oh-my-zsh/.gitpod.yml
+/root/.oh-my-zsh/.github/dependencies.yml
+/root/.oh-my-zsh/.github/ISSUE_TEMPLATE/config.yml
+/root/.oh-my-zsh/.github/ISSUE_TEMPLATE/bug_report.yml
+/root/.oh-my-zsh/.github/ISSUE_TEMPLATE/bug_report_omz.yml
+/root/.oh-my-zsh/.github/ISSUE_TEMPLATE/feature_request.yml
+/root/.oh-my-zsh/.github/FUNDING.yml
+/root/.oh-my-zsh/.github/dependabot.yml
+/root/.oh-my-zsh/.github/workflows/installer.yml
+/root/.oh-my-zsh/.github/workflows/main.yml
+/root/.oh-my-zsh/.github/workflows/dependencies.yml
+/root/.oh-my-zsh/.github/workflows/project.yml
+/root/.oh-my-zsh/plugins/alias-finder/.zunit.yml
+[?2004hSV-01:~# ls -la ~/
+[?2004ltotal 32
+drwxrwx---    1 root     root          4096 Feb 11 02:16 [1;34m.[m
+drwxr-xr-x    1 root     root          4096 Feb 11 02:16 [1;34m..[m
+drwxrwxr-x    1 root     root          4096 Jun 23  2025 [1;34m.oh-my-zsh[m
+-rw-rw-r--    1 root     root          4626 Jun 23  2025 [0;0m.zshrc[m
+-rwxr-xr-x    1 root     root           252 Feb 11 02:16 [1;32mget-route-by-ospf-gnmic.yml[m
+-rw-rw-r--    1 root     root           592 Jun 23  2025 [0;0mmotd[m
+-rwxr-xr-x    1 root     root           349 Feb 11 02:16 [1;32mset-ospf-intLo-gnmic.yml[m
+[?2004hSV-01:~# ls -la /home/
+[?2004ltotal 8
+drwxr-xr-x    2 root     root          4096 May 30  2025 [1;34m.[m
+drwxr-xr-x    1 root     root          4096 Feb 11 02:16 [1;34m..[m
+[?2004hSV-01:~# whoami
+[?2004lroot
+[?2004hSV-01:~# cat /etc/hostname
+[?2004lSV-01
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: SV-01
+     0: (exit)
+Your select: 

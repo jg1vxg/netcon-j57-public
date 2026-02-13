@@ -1,0 +1,52 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-003-9hfw7@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+
+puts "\n===== FIX RT-02: Correct MD5 key (remove trailing space) ====="
+send "configure terminal\r"
+expect "(config)#"
+send "interface GigabitEthernet2\r"
+expect "(config-if)#"
+send "ip ospf message-digest-key 1 md5 netcon\r"
+expect "(config-if)#"
+send "end\r"
+expect "#"
+
+puts "\n===== VERIFY RT-02 CONFIG ====="
+send "show running-config interface GigabitEthernet2\r"
+expect "#"
+
+puts "\n===== WAIT FOR OSPF NEIGHBOR ====="
+sleep 15
+
+puts "\n===== CHECK OSPF NEIGHBOR ON RT-02 ====="
+send "show ip ospf neighbor\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+
+puts "\n===== CHECK OSPF NEIGHBOR ON RT-01 ====="
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show ip ospf neighbor\r"
+expect "#"
+
+puts "\n===== PING TEST FROM RT-01 ====="
+send "ping 2.2.2.2 source 1.1.1.1\r"
+expect "#"
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

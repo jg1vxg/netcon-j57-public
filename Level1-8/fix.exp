@@ -1,0 +1,76 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_kaz-003-7gwbh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Fix SV-01: Change default gateway from 200.0.0.5 (RT-02) to 200.0.0.1 (RT-01 direct)
+send "2\r"
+expect "#"
+send "ip route del default via 200.0.0.5 dev eth1\r"
+sleep 1
+expect "#"
+send "ip route add default via 200.0.0.1 dev eth1\r"
+sleep 1
+expect "#"
+send "ip route\r"
+sleep 1
+expect "#"
+# Test ping to 8.8.8.8
+send "ping -c 5 -i 0.2 8.8.8.8\r"
+sleep 5
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Fix RT-02: Change Ethernet1 from /29 to /28 so it can directly reach SV-01
+send "1\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "configure terminal\r"
+expect "#"
+send "interface Ethernet1\r"
+expect "#"
+send "ip address 200.0.0.5/28\r"
+expect "#"
+send "end\r"
+expect "#"
+send "show ip route\r"
+sleep 1
+expect "#"
+send "write memory\r"
+sleep 1
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Verify SV-01 -> 8.8.8.8
+send "2\r"
+expect "#"
+send "ping -c 20 -i 0.1 8.8.8.8\r"
+sleep 10
+expect "#"
+send "traceroute -n 8.8.8.8\r"
+sleep 10
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# Verify SV-02 -> 200.0.0.10
+send "3\r"
+expect "#"
+send "ping -c 20 -i 0.1 200.0.0.10\r"
+sleep 10
+expect "#"
+send "traceroute -n 200.0.0.10\r"
+sleep 10
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

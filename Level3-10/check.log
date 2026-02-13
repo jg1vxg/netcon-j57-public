@@ -1,0 +1,246 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_nag-011-6r6vz@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 69bf184bcf020058cf3c00c9d867d0b6be6088dac101c99dc8c587d2c4fc434e
+Trace ID: 245202934bd286a0b53a4274b3d3fd6f
+nc_nag-011-6r6vz@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+Last login: Wed Feb 11 06:12:42 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-01#terminal length 0
+Wed Feb 11 06:13:52.418 UTC
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast summary
+Wed Feb 11 06:13:56.854 UTC
+BGP router identifier 1.1.1.1, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 8
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer     bRIB/RIB     LabelVer    ImportVer    SendTblVer   StandbyVer
+Speaker            8             8             8             8             8             0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+3:3:3::3          0 65100       5       5            8    0    0 00:01:14          1
+
+RP/0/RP0/CPU0:RT-01#show bgp vpnv4 unicast
+Wed Feb 11 06:13:57.997 UTC
+BGP router identifier 1.1.1.1, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 8
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65100:57 (default for vrf NETCON)
+Route Distinguisher Version: 8
+*> 100.100.100.0/24   0.0.0.0                  0         32768 i
+*>i200.200.200.0/24   3:3:3::3                 0    100      0 i
+
+Processed 2 prefixes, 2 paths
+RP/0/RP0/CPU0:RT-01#show route vrf NETCON
+Wed Feb 11 06:13:59.134 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+C    100.100.100.0/24 is directly connected, 00:57:21, GigabitEthernet0/0/0/2
+L    100.100.100.254/32 is directly connected, 00:57:21, GigabitEthernet0/0/0/2
+B    200.200.200.0/24 [200/0] via 3:3:3::3 (nexthop in vrf default), 00:01:12
+RP/0/RP0/CPU0:RT-01#show isis database detail
+Wed Feb 11 06:14:00.257 UTC
+
+IS-IS 1 (Level-1) Link State Database
+LSPID                 LSP Seq Num  LSP Checksum  LSP Holdtime/Rcvd  ATT/P/OL
+RT-01.00-00         * 0x00000002   0xcf0e        1113 /*            0/0/0
+  Area Address:   49.0001
+  LSP MTU:        1492
+  NLPID:          0x8e
+  MT:             IPv6 Unicast                                 0/0/0
+  IPv6 Address:   1:1:1::1
+  Hostname:       RT-01
+  Router Cap:     0.0.0.0 D:0 S:0
+  SRv6 Locator:   MT (IPv6 Unicast) 1:1:1::/48 D:0 Metric: 1 Algorithm: 0
+  Metric: 10         MT (IPv6 Unicast) IS-Extended RT-02.00
+  Metric: 1          MT (IPv6 Unicast) IPv6 1:1:1::/48
+  Metric: 0          MT (IPv6 Unicast) IPv6 1:1:1::1/128
+  Metric: 10         MT (IPv6 Unicast) IPv6 12:12:12::/64
+RT-02.00-00           0x0000000a   0xa17d        1117 /1200         0/0/0
+  Area Address:   49.0001
+  LSP MTU:        1492
+  NLPID:          0x8e
+  MT:             IPv6 Unicast                                 0/0/0
+  IPv6 Address:   2:2:2::2
+  Hostname:       RT-02
+  Router Cap:     0.0.0.0 D:0 S:0
+  SRv6 Locator:   MT (IPv6 Unicast) 2:2:2::/48 D:0 Metric: 1 Algorithm: 0
+  Metric: 10         MT (IPv6 Unicast) IS-Extended RT-01.00
+  Metric: 10         MT (IPv6 Unicast) IS-Extended RT-03.00
+  Metric: 1          MT (IPv6 Unicast) IPv6 2:2:2::/48
+  Metric: 0          MT (IPv6 Unicast) IPv6 2:2:2::2/128
+  Metric: 10         MT (IPv6 Unicast) IPv6 12:12:12::/64
+  Metric: 10         MT (IPv6 Unicast) IPv6 23:23:23::/64
+RT-03.00-00           0x0000000a   0x8f77        1113 /892          0/0/0
+  Area Address:   49.0001
+  LSP MTU:        1492
+  NLPID:          0x8e
+  MT:             IPv6 Unicast                                 0/0/0
+  IPv6 Address:   3:3:3::3
+  Hostname:       RT-03
+  Router Cap:     0.0.0.0 D:0 S:0
+  SRv6 Locator:   MT (IPv6 Unicast) 3:3:3::/48 D:0 Metric: 1 Algorithm: 0
+  Metric: 10         MT (IPv6 Unicast) IS-Extended RT-02.00
+  Metric: 1          MT (IPv6 Unicast) IPv6 3:3:3::/48
+  Metric: 0          MT (IPv6 Unicast) IPv6 3:3:3::3/128
+  Metric: 10         MT (IPv6 Unicast) IPv6 23:23:23::/64
+
+ Total Level-1 LSP count: 3     Local Level-1 LSP count: 1
+RP/0/RP0/CPU0:RT-01#show segment-routing srv6 sid
+Wed Feb 11 06:14:14.036 UTC
+
+*** Locator: 'J57' *** 
+
+SID                         Behavior          Identification                    Owner               State  RW
+--------------------------  ----------------  --------------------------------  ------------------  -----  --
+1:1:1::                     uN (PSP/USD)      'default':1                       sidmgr              InUse  Y 
+1:1:1:e000::                uDT4              'NETCON'                          bgp-65100           InUse  Y 
+1:1:1:e001::                uA (PSP/USD)      [Gi0/0/0/1, Link-Local]:0         isis-1              InUse  Y 
+RP/0/RP0/CPU0:RT-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 3
+Last login: Wed Feb 11 06:11:48 2026 from 100.64.0.1
+
+
+
+RP/0/RP0/CPU0:RT-03#terminal length 0
+Wed Feb 11 06:14:18.816 UTC
+RP/0/RP0/CPU0:RT-03#show bgp vpnv4 unicast summary
+Wed Feb 11 06:14:19.936 UTC
+BGP router identifier 3.3.3.3, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 8
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process    RcvTblVer     bRIB/RIB     LabelVer    ImportVer    SendTblVer   StandbyVer
+Speaker            8             8             8             8             8             0
+
+Neighbor        Spk    AS MsgRcvd MsgSent       TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1:1:1::1          0 65100       5       5            8    0    0 00:01:37          1
+
+RP/0/RP0/CPU0:RT-03#show bgp vpnv4 unicast
+Wed Feb 11 06:14:21.107 UTC
+BGP router identifier 3.3.3.3, local AS number 65100
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0
+BGP main routing table version 8
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65100:57 (default for vrf NETCON)
+Route Distinguisher Version: 8
+*>i100.100.100.0/24   1:1:1::1                 0    100      0 i
+*> 200.200.200.0/24   0.0.0.0                  0         32768 i
+
+Processed 2 prefixes, 2 paths
+RP/0/RP0/CPU0:RT-03#show route vrf NETCON
+Wed Feb 11 06:14:22.198 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+       s - local SRv6 route, z - local IID route
+
+Gateway of last resort is not set
+
+B    100.100.100.0/24 [200/0] via 1:1:1::1 (nexthop in vrf default), 00:01:35
+C    200.200.200.0/24 is directly connected, 00:57:44, GigabitEthernet0/0/0/2
+L    200.200.200.254/32 is directly connected, 00:57:44, GigabitEthernet0/0/0/2
+RP/0/RP0/CPU0:RT-03#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 4
+[?2004hSV-01:~# ping -c 3 200.200.200.1
+[?2004lPING 200.200.200.1 (200.200.200.1) 56(84) bytes of data.
+
+--- 200.200.200.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2062ms
+
+[?2004hSV-01:~# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

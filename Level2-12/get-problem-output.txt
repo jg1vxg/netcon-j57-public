@@ -1,0 +1,605 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_shi-001-mc7fb@203.0.113.1
+Session ID: 928b950a74661694d642d9c43928410338d998ee3677843aa40a9d1ddf747200
+Trace ID: 1211bdef51c6a66d260b4860b61585ab
+nc_shi-001-mc7fb@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 1
+[?2004hroot@auth:/# find /etc -type f 2>/dev/null | sort
+[?2004l/etc/.pwd.lock
+/etc/adduser.conf
+/etc/alternatives/README
+/etc/apparmor.d/local/usr.bin.tcpdump
+/etc/apparmor.d/usr.bin.tcpdump
+/etc/apt/apt.conf.d/01autoremove
+/etc/apt/apt.conf.d/70debconf
+/etc/apt/apt.conf.d/docker-autoremove-suggests
+/etc/apt/apt.conf.d/docker-clean
+/etc/apt/apt.conf.d/docker-gzip-indexes
+/etc/apt/apt.conf.d/docker-no-languages
+/etc/apt/sources.list.d/debian.sources
+/etc/apt/trusted.gpg.d/debian-archive-bookworm-automatic.asc
+/etc/apt/trusted.gpg.d/debian-archive-bookworm-security-automatic.asc
+/etc/apt/trusted.gpg.d/debian-archive-bookworm-stable.asc
+/etc/apt/trusted.gpg.d/debian-archive-bullseye-automatic.asc
+/etc/apt/trusted.gpg.d/debian-archive-bullseye-security-automatic.asc
+/etc/apt/trusted.gpg.d/debian-archive-bullseye-stable.asc
+/etc/apt/trusted.gpg.d/debian-archive-trixie-automatic.asc
+/etc/apt/trusted.gpg.d/debian-archive-trixie-security-automatic.asc
+/etc/apt/trusted.gpg.d/debian-archive-trixie-stable.asc
+/etc/bash.bashrc
+/etc/bindresvport.blacklist
+/etc/ca-certificates.conf
+/etc/cron.d/e2scrub_all
+/etc/cron.daily/apt-compat
+/etc/cron.daily/dpkg
+/etc/dbus-1/system.d/wpa_supplicant.conf
+/etc/debconf.conf
+/etc/debian_version
+/etc/default/hostapd
+/etc/default/hwclock
+/etc/default/nss
+/etc/default/useradd
+/etc/deluser.conf
+/etc/dpkg/dpkg.cfg
+/etc/dpkg/dpkg.cfg.d/docker
+/etc/dpkg/dpkg.cfg.d/docker-apt-speedup
+/etc/dpkg/origins/debian
+/etc/e2scrub.conf
+/etc/environment
+/etc/freeradius/3.0/README.rst
+/etc/freeradius/3.0/certs/Makefile
+/etc/freeradius/3.0/certs/README.md
+/etc/freeradius/3.0/certs/bootstrap
+/etc/freeradius/3.0/certs/ca.cnf
+/etc/freeradius/3.0/certs/client.cnf
+/etc/freeradius/3.0/certs/dh
+/etc/freeradius/3.0/certs/inner-server.cnf
+/etc/freeradius/3.0/certs/server.cnf
+/etc/freeradius/3.0/certs/xpextensions
+/etc/freeradius/3.0/clients.conf
+/etc/freeradius/3.0/dictionary
+/etc/freeradius/3.0/experimental.conf
+/etc/freeradius/3.0/mods-available/README.rst
+/etc/freeradius/3.0/mods-available/abfab_psk_sql
+/etc/freeradius/3.0/mods-available/always
+/etc/freeradius/3.0/mods-available/attr_filter
+/etc/freeradius/3.0/mods-available/cache
+/etc/freeradius/3.0/mods-available/cache_auth
+/etc/freeradius/3.0/mods-available/chap
+/etc/freeradius/3.0/mods-available/couchbase
+/etc/freeradius/3.0/mods-available/counter
+/etc/freeradius/3.0/mods-available/cui
+/etc/freeradius/3.0/mods-available/date
+/etc/freeradius/3.0/mods-available/detail
+/etc/freeradius/3.0/mods-available/detail.example.com
+/etc/freeradius/3.0/mods-available/detail.log
+/etc/freeradius/3.0/mods-available/dhcp
+/etc/freeradius/3.0/mods-available/dhcp_files
+/etc/freeradius/3.0/mods-available/dhcp_passwd
+/etc/freeradius/3.0/mods-available/dhcp_sql
+/etc/freeradius/3.0/mods-available/dhcp_sqlippool
+/etc/freeradius/3.0/mods-available/digest
+/etc/freeradius/3.0/mods-available/dynamic_clients
+/etc/freeradius/3.0/mods-available/eap
+/etc/freeradius/3.0/mods-available/echo
+/etc/freeradius/3.0/mods-available/etc_group
+/etc/freeradius/3.0/mods-available/exec
+/etc/freeradius/3.0/mods-available/expiration
+/etc/freeradius/3.0/mods-available/expr
+/etc/freeradius/3.0/mods-available/files
+/etc/freeradius/3.0/mods-available/idn
+/etc/freeradius/3.0/mods-available/inner-eap
+/etc/freeradius/3.0/mods-available/ippool
+/etc/freeradius/3.0/mods-available/json
+/etc/freeradius/3.0/mods-available/krb5
+/etc/freeradius/3.0/mods-available/ldap
+/etc/freeradius/3.0/mods-available/ldap_google
+/etc/freeradius/3.0/mods-available/linelog
+/etc/freeradius/3.0/mods-available/logintime
+/etc/freeradius/3.0/mods-available/mac2ip
+/etc/freeradius/3.0/mods-available/mac2vlan
+/etc/freeradius/3.0/mods-available/moonshot-targeted-ids
+/etc/freeradius/3.0/mods-available/mschap
+/etc/freeradius/3.0/mods-available/ntlm_auth
+/etc/freeradius/3.0/mods-available/opendirectory
+/etc/freeradius/3.0/mods-available/pam
+/etc/freeradius/3.0/mods-available/pap
+/etc/freeradius/3.0/mods-available/passwd
+/etc/freeradius/3.0/mods-available/perl
+/etc/freeradius/3.0/mods-available/preprocess
+/etc/freeradius/3.0/mods-available/python
+/etc/freeradius/3.0/mods-available/python3
+/etc/freeradius/3.0/mods-available/radutmp
+/etc/freeradius/3.0/mods-available/realm
+/etc/freeradius/3.0/mods-available/redis
+/etc/freeradius/3.0/mods-available/rediswho
+/etc/freeradius/3.0/mods-available/replicate
+/etc/freeradius/3.0/mods-available/rest
+/etc/freeradius/3.0/mods-available/smbpasswd
+/etc/freeradius/3.0/mods-available/smsotp
+/etc/freeradius/3.0/mods-available/soh
+/etc/freeradius/3.0/mods-available/sometimes
+/etc/freeradius/3.0/mods-available/sql
+/etc/freeradius/3.0/mods-available/sql_map
+/etc/freeradius/3.0/mods-available/sqlcounter
+/etc/freeradius/3.0/mods-available/sqlippool
+/etc/freeradius/3.0/mods-available/sradutmp
+/etc/freeradius/3.0/mods-available/totp
+/etc/freeradius/3.0/mods-available/unbound
+/etc/freeradius/3.0/mods-available/unix
+/etc/freeradius/3.0/mods-available/unpack
+/etc/freeradius/3.0/mods-available/utf8
+/etc/freeradius/3.0/mods-available/wimax
+/etc/freeradius/3.0/mods-available/yubikey
+/etc/freeradius/3.0/mods-config/README.rst
+/etc/freeradius/3.0/mods-config/attr_filter/access_challenge
+/etc/freeradius/3.0/mods-config/attr_filter/access_reject
+/etc/freeradius/3.0/mods-config/attr_filter/accounting_response
+/etc/freeradius/3.0/mods-config/attr_filter/coa
+/etc/freeradius/3.0/mods-config/attr_filter/post-proxy
+/etc/freeradius/3.0/mods-config/attr_filter/pre-proxy
+/etc/freeradius/3.0/mods-config/files/accounting
+/etc/freeradius/3.0/mods-config/files/authorize
+/etc/freeradius/3.0/mods-config/files/dhcp
+/etc/freeradius/3.0/mods-config/files/pre-proxy
+/etc/freeradius/3.0/mods-config/perl/example.pl
+/etc/freeradius/3.0/mods-config/preprocess/hints
+/etc/freeradius/3.0/mods-config/preprocess/huntgroups
+/etc/freeradius/3.0/mods-config/python3/example.py
+/etc/freeradius/3.0/mods-config/python3/radiusd.py
+/etc/freeradius/3.0/mods-config/realm/freeradius-naptr-to-home-server.sh
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/dailycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/expire_on_login.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/monthlycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/noresetcounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/mysql/weeklycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/dailycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/expire_on_login.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/monthlycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/noresetcounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/postgresql/weeklycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/dailycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/expire_on_login.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/monthlycounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/noresetcounter.conf
+/etc/freeradius/3.0/mods-config/sql/counter/sqlite/weeklycounter.conf
+/etc/freeradius/3.0/mods-config/sql/cui/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/cui/mysql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/cui/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/cui/postgresql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/cui/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/cui/sqlite/schema.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/mssql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/mysql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/mysql/setup.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/oracle/schema.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/postgresql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/postgresql/setup.sql
+/etc/freeradius/3.0/mods-config/sql/dhcp/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/dhcp/sqlite/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mssql/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mssql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mysql/procedure-no-skip-locked.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mysql/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/mysql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/oracle/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/oracle/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/postgresql/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/postgresql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool-dhcp/sqlite/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/mongo/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/mssql/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/mssql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/mysql/procedure-no-skip-locked.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/mysql/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/mysql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/oracle/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/oracle/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/postgresql/procedure.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/postgresql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/ippool/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/ippool/sqlite/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/mongo/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mssql/process-radacct.sql
+/etc/freeradius/3.0/mods-config/sql/main/mssql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mssql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/mysql/extras/wimax/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mysql/extras/wimax/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/mysql/process-radacct.sql
+/etc/freeradius/3.0/mods-config/sql/main/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/mysql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/mysql/setup.sql
+/etc/freeradius/3.0/mods-config/sql/main/ndb/README
+/etc/freeradius/3.0/mods-config/sql/main/ndb/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/ndb/setup.sql
+/etc/freeradius/3.0/mods-config/sql/main/oracle/process-radacct.sql
+/etc/freeradius/3.0/mods-config/sql/main/oracle/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/oracle/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/extras/cisco_h323_db_schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/extras/voip-postpaid.conf
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/process-radacct.sql
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/postgresql/setup.sql
+/etc/freeradius/3.0/mods-config/sql/main/sqlite/process-radacct-close-after-reload.pl
+/etc/freeradius/3.0/mods-config/sql/main/sqlite/process-radacct-new-data-usage-period.sh
+/etc/freeradius/3.0/mods-config/sql/main/sqlite/process-radacct-schema.sql
+/etc/freeradius/3.0/mods-config/sql/main/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/main/sqlite/schema.sql
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/mysql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/mysql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/postgresql/queries.conf
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/postgresql/schema.sql
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/sqlite/queries.conf
+/etc/freeradius/3.0/mods-config/sql/moonshot-targeted-ids/sqlite/schema.sql
+/etc/freeradius/3.0/mods-config/unbound/default.conf
+/etc/freeradius/3.0/panic.gdb
+/etc/freeradius/3.0/policy.d/abfab-tr
+/etc/freeradius/3.0/policy.d/accounting
+/etc/freeradius/3.0/policy.d/canonicalization
+/etc/freeradius/3.0/policy.d/control
+/etc/freeradius/3.0/policy.d/cui
+/etc/freeradius/3.0/policy.d/debug
+/etc/freeradius/3.0/policy.d/dhcp
+/etc/freeradius/3.0/policy.d/eap
+/etc/freeradius/3.0/policy.d/filter
+/etc/freeradius/3.0/policy.d/moonshot-targeted-ids
+/etc/freeradius/3.0/policy.d/operator-name
+/etc/freeradius/3.0/policy.d/rfc7542
+/etc/freeradius/3.0/proxy.conf
+/etc/freeradius/3.0/radiusd.conf
+/etc/freeradius/3.0/sites-available/README
+/etc/freeradius/3.0/sites-available/abfab-tls
+/etc/freeradius/3.0/sites-available/abfab-tr-idp
+/etc/freeradius/3.0/sites-available/aws-nlb
+/etc/freeradius/3.0/sites-available/buffered-sql
+/etc/freeradius/3.0/sites-available/challenge
+/etc/freeradius/3.0/sites-available/channel_bindings
+/etc/freeradius/3.0/sites-available/check-eap-tls
+/etc/freeradius/3.0/sites-available/coa
+/etc/freeradius/3.0/sites-available/coa-relay
+/etc/freeradius/3.0/sites-available/control-socket
+/etc/freeradius/3.0/sites-available/copy-acct-to-home-server
+/etc/freeradius/3.0/sites-available/decoupled-accounting
+/etc/freeradius/3.0/sites-available/default
+/etc/freeradius/3.0/sites-available/dhcp
+/etc/freeradius/3.0/sites-available/dhcp.relay
+/etc/freeradius/3.0/sites-available/dynamic-clients
+/etc/freeradius/3.0/sites-available/example
+/etc/freeradius/3.0/sites-available/google-ldap-auth
+/etc/freeradius/3.0/sites-available/inner-tunnel
+/etc/freeradius/3.0/sites-available/originate-coa
+/etc/freeradius/3.0/sites-available/proxy-inner-tunnel
+/etc/freeradius/3.0/sites-available/resource-check
+/etc/freeradius/3.0/sites-available/robust-proxy-accounting
+/etc/freeradius/3.0/sites-available/soh
+/etc/freeradius/3.0/sites-available/status
+/etc/freeradius/3.0/sites-available/tls
+/etc/freeradius/3.0/sites-available/tls-cache
+/etc/freeradius/3.0/sites-available/totp
+/etc/freeradius/3.0/sites-available/virtual.example.com
+/etc/freeradius/3.0/sites-available/vmps
+/etc/freeradius/3.0/templates.conf
+/etc/freeradius/3.0/trigger.conf
+/etc/fstab
+/etc/gai.conf
+/etc/group
+/etc/group-
+/etc/gshadow
+/etc/gshadow-
+/etc/host.conf
+/etc/hostapd/hostapd.conf
+/etc/hostapd/ifupdown.sh
+/etc/hostname
+/etc/hosts
+/etc/init.d/hostapd
+/etc/init.d/hwclock.sh
+/etc/inputrc
+/etc/iproute2/bpf_pinning
+/etc/iproute2/ematch_map
+/etc/iproute2/group
+/etc/iproute2/nl_protos
+/etc/iproute2/rt_dsfield
+/etc/iproute2/rt_protos
+/etc/iproute2/rt_protos.d/README
+/etc/iproute2/rt_realms
+/etc/iproute2/rt_scopes
+/etc/iproute2/rt_tables
+/etc/iproute2/rt_tables.d/README
+/etc/issue
+/etc/issue.net
+/etc/ld.so.cache
+/etc/ld.so.conf
+/etc/ld.so.conf.d/libc.conf
+/etc/ld.so.conf.d/x86_64-linux-gnu.conf
+/etc/libaudit.conf
+/etc/libnl-3/classid
+/etc/libnl-3/pktloc
+/etc/login.defs
+/etc/logrotate.d/alternatives
+/etc/logrotate.d/apt
+/etc/logrotate.d/dpkg
+/etc/mime.types
+/etc/mke2fs.conf
+/etc/motd
+/etc/netconfig
+/etc/nftables.conf
+/etc/nsswitch.conf
+/etc/pam.conf
+/etc/pam.d/chfn
+/etc/pam.d/chpasswd
+/etc/pam.d/chsh
+/etc/pam.d/common-account
+/etc/pam.d/common-auth
+/etc/pam.d/common-password
+/etc/pam.d/common-session
+/etc/pam.d/common-session-noninteractive
+/etc/pam.d/login
+/etc/pam.d/newusers
+/etc/pam.d/other
+/etc/pam.d/passwd
+/etc/pam.d/runuser
+/etc/pam.d/runuser-l
+/etc/pam.d/su
+/etc/pam.d/su-l
+/etc/passwd
+/etc/passwd-
+/etc/profile
+/etc/python3.11/sitecustomize.py
+/etc/python3/debian_config
+/etc/resolv.conf
+/etc/security/access.conf
+/etc/security/faillock.conf
+/etc/security/group.conf
+/etc/security/limits.conf
+/etc/security/namespace.conf
+/etc/security/namespace.init
+/etc/security/opasswd
+/etc/security/pam_env.conf
+/etc/security/sepermit.conf
+/etc/security/time.conf
+/etc/selinux/semanage.conf
+/etc/shadow
+/etc/shadow-
+/etc/shells
+/etc/skel/.bash_logout
+/etc/skel/.bashrc
+/etc/skel/.profile
+/etc/ssl/certs/ca-certificates.crt
+/etc/ssl/certs/ssl-cert-snakeoil.pem
+/etc/ssl/openssl.cnf
+/etc/ssl/private/ssl-cert-snakeoil.key
+/etc/subgid
+/etc/subuid
+/etc/terminfo/README
+/etc/timezone
+/etc/update-motd.d/10-uname
+/etc/wpa_supplicant/action_wpa.sh
+/etc/wpa_supplicant/functions.sh
+/etc/wpa_supplicant/ifupdown.sh
+/etc/xattr.conf
+[?2004hroot@auth:/# cat /etc/default/hostapd
+[?2004l# Defaults for hostapd initscript
+#
+# WARNING: The DAEMON_CONF setting has been deprecated and will be removed
+#          in future package releases.
+#
+# See /usr/share/doc/hostapd/README.Debian for information about alternative
+# methods of managing hostapd.
+#
+# Uncomment and set DAEMON_CONF to the absolute path of a hostapd configuration
+# file and hostapd will be started during system boot. An example configuration
+# file can be found at /usr/share/doc/hostapd/examples/hostapd.conf.gz
+#
+#DAEMON_CONF=""
+
+# Additional daemon options to be appended to hostapd command:-
+# 	-d   show more debug messages (-dd for even more)
+# 	-K   include key data in debug messages
+# 	-t   include timestamps in some debug messages
+#
+# Note that -B (daemon mode) and -P (pidfile) options are automatically
+# configured by the init.d script and must not be added to DAEMON_OPTS.
+#
+#DAEMON_OPTS=""
+[?2004hroot@auth:/# cat /lib/systemd/system/hostapd.service
+[?2004l[Unit]
+Description=Access point and authentication server for Wi-Fi and Ethernet
+Documentation=man:hostapd(8)
+After=network.target
+ConditionFileNotEmpty=/etc/hostapd/hostapd.conf
+
+[Service]
+Type=forking
+PIDFile=/run/hostapd.pid
+Restart=on-failure
+RestartSec=2
+Environment=DAEMON_CONF=/etc/hostapd/hostapd.conf
+EnvironmentFile=-/etc/default/hostapd
+ExecStart=/usr/sbin/hostapd -B -P /run/hostapd.pid $DAEMON_OPTS ${DAEMON_CONF}
+
+[Install]
+WantedBy=multi-user.target
+[?2004hroot@auth:/# ls /usr/local/bin/ 2>/dev/null
+[?2004lhostapd_action.sh  mabd.py  tr-mgmt
+[?2004hroot@auth:/# ls /usr/local/sbin/ 2>/dev/null
+[?2004l[?2004hroot@auth:/# crontab -l 2>/dev/null
+[?2004l[?2004hroot@auth:/# cat /etc/hostapd/ifupdown.sh
+[?2004l#!/bin/sh
+
+# Copyright (C) 2006-2009 Debian hostapd maintainers 
+# 	Faidon Liambotis <paravoid@debian.org>
+#	Kel Modderman <kel@otaku42.de>
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# On Debian GNU/Linux systems, the text of the GPL license,
+# version 2, can be found in /usr/share/common-licenses/GPL-2.
+
+# quit if we're called for lo
+if [ "$IFACE" = lo ]; then
+	exit 0
+fi
+
+if [ -n "$IF_HOSTAPD" ]; then
+	HOSTAPD_CONF="$IF_HOSTAPD"
+else
+	exit 0
+fi
+
+HOSTAPD_BIN="/usr/sbin/hostapd"
+HOSTAPD_PNAME="hostapd"
+HOSTAPD_PIDFILE="/run/hostapd.$IFACE.pid"
+HOSTAPD_OMIT_PIDFILE="/run/sendsigs.omit.d/hostapd.$IFACE.pid"
+
+if [ ! -x "$HOSTAPD_BIN" ]; then
+	exit 0
+fi
+
+if [ "$VERBOSITY" = "1" ]; then
+	TO_NULL="/dev/stdout"
+else
+	TO_NULL="/dev/null"
+fi
+
+hostapd_msg () {
+	case "$1" in
+		verbose)
+			shift
+			echo "$HOSTAPD_PNAME: $@" > "$TO_NULL"
+			;;
+		stderr)
+			shift
+			echo "$HOSTAPD_PNAME: $@" > /dev/stderr
+			;;
+		*)
+			;;
+	esac
+}
+
+test_hostapd_pidfile () {
+	if [ -n "$1" ] && [ -f "$2" ]; then
+		if start-stop-daemon --stop --quiet --signal 0 \
+			--exec "$1" --pidfile "$2"; then
+			return 0
+		else
+			rm -f "$2"
+			return 1
+		fi
+	else
+		return 1
+	fi
+}
+
+init_hostapd () {
+	HOSTAPD_OPTIONS="-B -P $HOSTAPD_PIDFILE $HOSTAPD_CONF"
+	HOSTAPD_MESSAGE="$HOSTAPD_BIN $HOSTAPD_OPTIONS"
+	
+	test_hostapd_pidfile "$HOSTAPD_BIN" "$HOSTAPD_PIDFILE" && return 0
+
+	hostapd_msg verbose "$HOSTAPD_MESSAGE"
+	start-stop-daemon --start --oknodo --quiet --exec "$HOSTAPD_BIN" \
+		--pidfile "$HOSTAPD_PIDFILE" -- $HOSTAPD_OPTIONS > "$TO_NULL"
+
+	if [ "$?" -ne 0 ]; then
+		return "$?"
+	fi
+
+	HOSTAPD_PIDFILE_WAIT=0
+	until [ -s "$HOSTAPD_PIDFILE" ]; do
+		if [ "$HOSTAPD_PIDFILE_WAIT" -ge 5 ]; then
+			hostapd_msg stderr \
+				"timeout waiting for pid file creation"
+			return 1
+		fi
+
+		HOSTAPD_PIDFILE_WAIT=$(($HOSTAPD_PIDFILE_WAIT + 1))
+		sleep 1
+	done
+	cat "$HOSTAPD_PIDFILE" > "$HOSTAPD_OMIT_PIDFILE"
+
+	return 0
+}
+
+kill_hostapd () {
+	HOSTAPD_MESSAGE="stopping $HOSTAPD_PNAME via pidfile: $HOSTAPD_PIDFILE"
+
+	test_hostapd_pidfile "$HOSTAPD_BIN" "$HOSTAPD_PIDFILE" || return 0
+	
+	hostapd_msg verbose "$HOSTAPD_MESSAGE"
+	start-stop-daemon --stop --oknodo --quiet --exec "$HOSTAPD_BIN" \
+		--pidfile "$HOSTAPD_PIDFILE" > "$TO_NULL"
+	
+	[ "$HOSTAPD_OMIT_PIDFILE" ] && rm -f "$HOSTAPD_OMIT_PIDFILE"
+}
+
+case "$MODE" in 
+	start)
+		case "$PHASE" in
+			pre-up)
+				init_hostapd || exit 1
+				;;
+			*)
+				hostapd_msg stderr "unknown phase: \"$PHASE\""
+				exit 1
+				;;
+		esac
+		;;
+	stop)
+		case "$PHASE" in
+			post-down)
+				kill_hostapd
+				;;
+			*)
+				hostapd_msg stderr "unknown phase: \"$PHASE\""
+				exit 1
+				;;
+		esac
+		;;
+	*)
+		hostapd_msg stderr "unknown mode: \"$MODE\""
+		exit 1
+		;;
+esac
+
+exit 0
+[?2004hroot@auth:/# exit
+[?2004lexit
+Enter the number of the node you want to access
+Nodes:
+     1: auth
+     2: gw
+     3: iot
+     4: pc
+     5: radius
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

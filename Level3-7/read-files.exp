@@ -1,0 +1,62 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-7/read-files.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-004-cg68d@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+expect -re "\\$|#"
+sleep 1
+
+send "echo '=== SET FILE ===' && cat -A /root/set-ospf-intLo-gnmic.yml && echo '=== END SET FILE ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+send "echo '=== GET FILE ===' && cat -A /root/get-route-by-ospf-gnmic.yml && echo '=== END GET FILE ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+# Also check the var/tmp copies
+send "echo '=== VAR SET FILE ===' && cat -A /var/tmp/set-ospf-intLo-gnmic.yml && echo '=== END VAR SET FILE ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+send "echo '=== VAR GET FILE ===' && cat -A /var/tmp/get-route-by-ospf-gnmic.yml && echo '=== END VAR GET FILE ==='\r"
+expect -re "\\$|#"
+sleep 2
+
+# Check network connectivity and gnmic version
+send "gnmic version 2>&1\r"
+expect -re "\\$|#"
+sleep 1
+
+send "ip addr show 2>&1 | head -30\r"
+expect -re "\\$|#"
+sleep 1
+
+send "cat /etc/hosts 2>&1\r"
+expect -re "\\$|#"
+sleep 1
+
+# Check connectivity to RT-01
+send "ping -c 1 172.16.0.2 2>&1\r"
+expect -re "\\$|#"
+sleep 2
+
+send "ping -c 1 172.16.0.3 2>&1\r"
+expect -re "\\$|#"
+sleep 2
+
+# Check what RT-01 and RT-02 resolve to
+send "getent hosts RT-01 2>&1; getent hosts RT-02 2>&1\r"
+expect -re "\\$|#"
+sleep 1
+
+# Check MOTD
+send "cat /root/motd\r"
+expect -re "\\$|#"
+sleep 2
+
+send "exit\r"
+expect eof

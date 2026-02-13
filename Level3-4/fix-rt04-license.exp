@@ -1,0 +1,31 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-4/fix-rt04-license.log
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "5\r"
+expect ">"
+sleep 1
+
+# Check license
+send "show system license\r"
+expect ">"
+sleep 1
+
+# Try to add license
+send "request system license add /config/license/license.lic\r"
+expect ">"
+sleep 1
+
+# Check BGP
+send "show bgp summary\r"
+expect ">"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+send "0\r"
+expect eof

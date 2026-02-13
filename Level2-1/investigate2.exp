@@ -1,0 +1,98 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_kaz-008-ccrsn@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Investigate RT-02 with enable
+send "2\r"
+expect ">"
+send "enable\r"
+expect {
+    "Password:" { send "\r"; expect "#" }
+    "#" {}
+}
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip ospf neighbor\r"
+expect "#"
+send "show ip ospf interface brief\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# Investigate RT-03
+send "3\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show ip route\r"
+expect "#"
+send "show ip interface brief\r"
+expect "#"
+send "show ip ospf neighbor\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# SV-01
+send "4\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "ip addr\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "ip route\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "ping -c 3 192.168.20.200\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "exit\r"
+expect "Your select:"
+
+# SV-02
+send "5\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "ip addr\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "ip route\r"
+expect {
+    "#" {}
+    ">" {}
+    "$" {}
+}
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

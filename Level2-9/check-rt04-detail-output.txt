@@ -1,0 +1,40 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: 71652699cd6a14a3b63497e393c3d51a68e87e7fcd0dd9e940005ff1d781cd67
+Trace ID: 90396155489a312be9cb42e0fedf753a
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 4
+RT-04>enable
+RT-04#terminal length 0
+Pagination disabled.
+RT-04#
+===== RT-04 MULTIPATH RELAX =====
+show running-config all | include multipath-relax
+   bgp bestpath as-path multipath-relax
+RT-04#
+===== RT-04 BGP MAINTENANCE =====
+show running-config all | include maintenance
+   maintenance receiver route-map default local-preference 0
+      no designated-forwarder election candidate maintenance excluded
+      no designated-forwarder election maintenance local hold-time
+RT-04#
+===== RT-04 MAXIMUM-PATHS =====
+show running-config all | include maximum-paths
+   maximum-paths 64 ecmp 128
+RT-04#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+Connection to 203.0.113.1 closed.

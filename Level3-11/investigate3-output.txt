@@ -1,0 +1,623 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-008-t2964@203.0.113.1
+Session ID: 197a260f04a32873d2839043bdb99d388a336eb3c71096fa5e305bfdaffcddad
+Trace ID: d43e45f463a60495972d449390216faa
+nc_nag-008-t2964@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show ip route vrf l3vni-3000
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ B E      192.168.10.3/32 [200/0]
+           via VTEP 10.1.254.23 VNI 3000 router-mac 00:1c:73:0a:f6:b0 local-interface Vxlan1
+ C        192.168.10.0/24
+           directly connected, Vlan10
+ B E      192.168.20.2/32 [200/0]
+           via VTEP 10.1.254.22 VNI 3000 router-mac 00:1c:73:57:b3:d4 local-interface Vxlan1
+ B E      192.168.20.4/32 [200/0]
+           via VTEP 10.1.254.24 VNI 3000 router-mac 00:1c:73:71:91:2f local-interface Vxlan1
+
+RT-L-01#show bgp evpn
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 -                     -       -       0       i
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >      RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.22:1020 imet 10.1.254.22
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 imet 10.1.254.22
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.23:1010 imet 10.1.254.23
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 imet 10.1.254.23
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65100 65204 i
+RT-L-01#show bgp evpn route-type ip-prefix
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+RT-L-01#show bgp evpn route-type mac-ip
+BGP routing table information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 -                     -       -       0       i
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+RT-L-01#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback0 and is active with 10.1.254.21
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [10, 1010]       
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4097, 3000]     
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is 
+   [l3vni-3000, 3000]
+  Headend replication flood vtep list is:
+    10 10.1.254.23    
+  Shared Router MAC is 0000.0000.0000
+RT-L-01#show vxlan address-table
+          Vxlan Mac Address Table
+----------------------------------------------------------------------
+
+VLAN  Mac Address     Type      Prt  VTEP             Moves   Last Move
+----  -----------     ----      ---  ----             -----   ---------
+  10  aabb.cc10.1003  EVPN      Vx1  10.1.254.23      1       0:01:09 ago
+Total Remote Mac Addresses for this criterion: 1
+RT-L-01#disable
+RT-L-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 2
+RT-L-02>enable
+RT-L-02#terminal length 0
+Pagination disabled.
+RT-L-02#show ip route vrf l3vni-3000
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ B E      192.168.10.1/32 [200/0]
+           via VTEP 10.1.254.21 VNI 3000 router-mac 00:1c:73:55:99:5f local-interface Vxlan1
+ B E      192.168.10.3/32 [200/0]
+           via VTEP 10.1.254.23 VNI 3000 router-mac 00:1c:73:0a:f6:b0 local-interface Vxlan1
+ B E      192.168.20.4/32 [200/0]
+           via VTEP 10.1.254.24 VNI 3000 router-mac 00:1c:73:71:91:2f local-interface Vxlan1
+ C        192.168.20.0/24
+           directly connected, Vlan20
+
+RT-L-02#show bgp evpn
+BGP routing table information for VRF default
+Router identifier 10.1.254.22, local AS number 65202
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >Ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >      RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 -                     -       -       0       i
+ * >      RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >Ec    RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >      RD: 10.1.254.22:1020 imet 10.1.254.22
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.23:1010 imet 10.1.254.23
+                                 10.1.254.23           -       100     0       65100 65203 i
+ *  ec    RD: 10.1.254.23:1010 imet 10.1.254.23
+                                 10.1.254.23           -       100     0       65100 65203 i
+ * >Ec    RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65100 65204 i
+RT-L-02#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback0 and is active with 10.1.254.22
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [20, 1020]       
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4097, 3000]     
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is 
+   [l3vni-3000, 3000]
+  Headend replication flood vtep list is:
+    20 10.1.254.24    
+  Shared Router MAC is 0000.0000.0000
+RT-L-02#show vxlan address-table
+          Vxlan Mac Address Table
+----------------------------------------------------------------------
+
+VLAN  Mac Address     Type      Prt  VTEP             Moves   Last Move
+----  -----------     ----      ---  ----             -----   ---------
+  20  aabb.cc10.2004  EVPN      Vx1  10.1.254.24      1       0:00:39 ago
+Total Remote Mac Addresses for this criterion: 1
+RT-L-02#disable
+RT-L-02>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 3
+RT-L-03>enable
+RT-L-03#terminal length 0
+Pagination disabled.
+RT-L-03#show ip route vrf l3vni-3000
+
+VRF: l3vni-3000
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ B E      192.168.10.1/32 [200/0]
+           via VTEP 10.1.254.21 VNI 3000 router-mac 00:1c:73:55:99:5f local-interface Vxlan1
+ C        192.168.10.0/24
+           directly connected, Vlan10
+ B E      192.168.20.2/32 [200/0]
+           via VTEP 10.1.254.22 VNI 3000 router-mac 00:1c:73:57:b3:d4 local-interface Vxlan1
+ B E      192.168.20.4/32 [200/0]
+           via VTEP 10.1.254.24 VNI 3000 router-mac 00:1c:73:71:91:2f local-interface Vxlan1
+
+RT-L-03#show bgp evpn
+BGP routing table information for VRF default
+Router identifier 10.1.254.23, local AS number 65203
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >Ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >      RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 -                     -       -       0       i
+ * >      RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >Ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65100 65204 i
+ * >Ec    RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 10.1.254.21           -       100     0       65100 65201 i
+ *  ec    RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 10.1.254.21           -       100     0       65100 65201 i
+ * >Ec    RD: 10.1.254.22:1020 imet 10.1.254.22
+                                 10.1.254.22           -       100     0       65100 65202 i
+ *  ec    RD: 10.1.254.22:1020 imet 10.1.254.22
+                                 10.1.254.22           -       100     0       65100 65202 i
+ * >      RD: 10.1.254.23:1010 imet 10.1.254.23
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65100 65204 i
+ *  ec    RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65100 65204 i
+RT-L-03#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback0 and is active with 10.1.254.23
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [10, 1010]       
+  Dynamic VLAN to VNI mapping for 'evpn' is
+    [4097, 3000]     
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is 
+   [l3vni-3000, 3000]
+  Headend replication flood vtep list is:
+    10 10.1.254.21    
+  Shared Router MAC is 0000.0000.0000
+RT-L-03#show vxlan address-table
+          Vxlan Mac Address Table
+----------------------------------------------------------------------
+
+VLAN  Mac Address     Type      Prt  VTEP             Moves   Last Move
+----  -----------     ----      ---  ----             -----   ---------
+  10  aabb.cc10.1001  EVPN      Vx1  10.1.254.21      1       0:02:06 ago
+Total Remote Mac Addresses for this criterion: 1
+RT-L-03#disable
+RT-L-03>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 5
+RT-S-01>enable
+RT-S-01#terminal length 0
+Pagination disabled.
+RT-S-01#show running-config
+! Command: show running-config
+! device: RT-S-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$G3j4kCVyjWrQrAy0$SvduDC78MrtK0NN28M5xBQUuzWMZwAC6wZwLm.KBtd4f8Ne57b2XRctbwz6u1CH/ShIrBkHm6YtMvaLH43KUH.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-S-01
+!
+spanning-tree mode none
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   no switchport
+   ipv6 enable
+!
+interface Ethernet3
+   no switchport
+   ipv6 enable
+!
+interface Ethernet4
+   no switchport
+   ipv6 enable
+!
+interface Loopback0
+   ip address 10.1.254.11/32
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.57/10
+!
+ip routing ipv6 interfaces 
+no ip routing vrf MGMT
+!
+ip prefix-list PREFIX_LOOPBACK seq 5 permit 10.1.254.0/24 ge 32
+!
+ipv6 unicast-routing
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map ACCEPT_PREFIX_LOOPBACK permit 10
+   match ip address prefix-list PREFIX_LOOPBACK
+!
+peer-filter ALLOW-ASN
+   10 match as-range 65200-65299 result accept
+!
+router bgp 65100
+   router-id 10.1.254.11
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   maximum-paths 10
+   bgp listen range 10.1.254.0/24 peer-group EVPN peer-filter ALLOW-ASN
+   neighbor EVPN peer group
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop
+   neighbor EVPN send-community extended
+   neighbor LEAF peer group
+   neighbor LEAF bfd
+   neighbor interface Et1-4 peer-group LEAF peer-filter ALLOW-ASN
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor LEAF activate
+      neighbor LEAF route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor LEAF route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor LEAF next-hop address-family ipv6 originate
+      network 10.1.254.11/32
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-S-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.21 4 65201            183       185    0    0 02:15:19 Estab   3      3      9
+  10.1.254.22 4 65202            183       188    0    0 02:15:19 Estab   3      3      9
+  10.1.254.23 4 65203            183       187    0    0 02:15:19 Estab   3      3      9
+  10.1.254.24 4 65204            192       186    0    0 02:15:19 Estab   3      3      9
+RT-S-01#show bgp evpn
+BGP routing table information for VRF default
+Router identifier 10.1.254.11, local AS number 65100
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001
+                                 10.1.254.21           -       100     0       65201 i
+ * >      RD: 10.1.254.21:1010 mac-ip aabb.cc10.1001 192.168.10.1
+                                 10.1.254.21           -       100     0       65201 i
+ * >      RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003
+                                 10.1.254.23           -       100     0       65203 i
+ * >      RD: 10.1.254.23:1010 mac-ip aabb.cc10.1003 192.168.10.3
+                                 10.1.254.23           -       100     0       65203 i
+ * >      RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002
+                                 10.1.254.22           -       100     0       65202 i
+ * >      RD: 10.1.254.22:1020 mac-ip aabb.cc10.2002 192.168.20.2
+                                 10.1.254.22           -       100     0       65202 i
+ * >      RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004
+                                 10.1.254.24           -       100     0       65204 i
+ * >      RD: 10.1.254.24:1020 mac-ip aabb.cc10.2004 192.168.20.4
+                                 10.1.254.24           -       100     0       65204 i
+ * >      RD: 10.1.254.21:1010 imet 10.1.254.21
+                                 10.1.254.21           -       100     0       65201 i
+ * >      RD: 10.1.254.22:1020 imet 10.1.254.22
+                                 10.1.254.22           -       100     0       65202 i
+ * >      RD: 10.1.254.23:1010 imet 10.1.254.23
+                                 10.1.254.23           -       100     0       65203 i
+ * >      RD: 10.1.254.24:1020 imet 10.1.254.24
+                                 10.1.254.24           -       100     0       65204 i
+RT-S-01#disable
+RT-S-01>exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-L-03
+     4: RT-L-04
+     5: RT-S-01
+     6: RT-S-02
+     7: SV-01
+     8: SV-02
+     9: SV-03
+    10: SV-04
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

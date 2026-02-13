@@ -1,0 +1,98 @@
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 nc_hig-002-gz7v4@203.0.113.1
+Warning: Permanently added '[203.0.113.1]:2222' (RSA) to the list of known hosts.
+Session ID: fe07dd1dd197d6c7dd92d864e02cd35c9c89bc524f0ef931e2dce05973063aeb
+Trace ID: f037d1456465a4788374f7d8ed3a5471
+nc_hig-002-gz7v4@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: 2
+RT-02>enable
+RT-02#terminal length 0
+Pagination disabled.
+RT-02#servicein
+RT-02#configure terminal
+RT-02(config)#maintenance
+RT-02(config-maintenance)#unit System
+RT-02(config-builtin-unit-System)#profile ?
+  unit  Configure unit
+
+RT-02(config-builtin-unit-System)#profile 
+profile unit ?
+% Incomplete command
+RT-02(config-builtin-unit-System)#profile unit ?
+  WORD  name of the profile
+
+RT-02(config-builtin-unit-System)#profile unit 
+exit
+profile bgp Default
+% Incomplete command
+RT-02(config-builtin-unit-System)#exit
+initiator route-map MAINT_OUT inout
+RT-02(config-maintenance)#profile bgp Default
+exit
+% The profile name 'Default' is reserved.
+RT-02(config-maintenance)#initiator route-map MAINT_OUT inout
+exit
+% Invalid input
+RT-02(config-maintenance)#exit
+end
+RT-02(config)#exit
+
+===== RT-02 SHOW RUNNING-CONFIG SECTION MAINTENANCE =====
+show running-config section maintenance
+RT-02#end
+serviceout
+% Invalid input
+RT-02#show running-config section maintenance
+alias servicein
+   20 maintenance
+alias serviceout
+   20 maintenance
+maintenance
+   profile bgp MAINT_BGP
+      initiator route-map MAINT_OUT inout
+   !
+   unit System
+RT-02#serviceout
+RT-02#
+===== RT-02 SHOW MAINTENANCE UNIT System =====
+show maintenance unit System
+Unit Name: System
+   Origin: Built-in
+   Status: Entering Maintenance
+   Unit Profile: Default
+   Time Since Last State Change: 0:00:04 ago
+   Bgp Groups: 
+     AllBgpNeighborVrf-default
+   Interface Groups: 
+     AllEthernetInterface
+   History: 
+    2026-02-11 00:23:01  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:04 ago
+    2026-02-11 00:22:57  old state: 'maintenanceModeExit' to new state: 'active' 0:00:08 ago
+    2026-02-11 00:22:57  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:00:08 ago
+    2026-02-11 00:22:16  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:49 ago
+    2026-02-11 00:22:12  old state: 'maintenanceModeExit' to new state: 'active' 0:00:53 ago
+    2026-02-11 00:22:12  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:00:53 ago
+    2026-02-11 00:21:29  old state: 'active' to new state: 'maintenanceModeEnter' 0:01:36 ago
+    2026-02-11 00:18:24  old state: 'maintenanceModeExit' to new state: 'active' 0:04:40 ago
+    2026-02-11 00:18:24  old state: 'maintenanceModeEnter' to new state: 'maintenanceModeExit' 0:04:40 ago
+    2026-02-11 00:18:21  old state: 'active' to new state: 'maintenanceModeEnter' 0:04:44 ago
+    2026-02-11 00:16:51  old state: 'maintenanceModeExit' to new state: 'active' 0:06:13 ago
+    2026-02-11 00:16:51  old state: 'underMaintenance' to new state: 'maintenanceModeExit' 0:06:13 ago
+
+RT-02#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-01
+     2: RT-02
+     3: RT-03
+     4: RT-04
+     0: (exit)
+Your select: exit
+0
+Connection to 203.0.113.1 closed.

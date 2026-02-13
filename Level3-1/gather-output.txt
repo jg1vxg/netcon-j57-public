@@ -1,0 +1,221 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-007-jrwhn@203.0.113.1
+Session ID: f0227a070fda010d7923026a82c536c107e52d9d2f4a4c5948dd332dc3b6b2fd
+Trace ID: 4b345c2eef6df5c3a1a39899507ac3f8
+nc_nag-007-jrwhn@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: 1
+RT-L-01>enable
+RT-L-01#terminal length 0
+Pagination disabled.
+RT-L-01#show running-config
+! Command: show running-config
+! device: RT-L-01 (cEOSLab, EOS-4.34.3M-44102239.4343M (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$G3j4kCVyjWrQrAy0$SvduDC78MrtK0NN28M5xBQUuzWMZwAC6wZwLm.KBtd4f8Ne57b2XRctbwz6u1CH/ShIrBkHm6YtMvaLH43KUH.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname RT-L-01
+!
+spanning-tree mode rapid-pvst
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name VLAN10
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ipv6 enable
+!
+interface Ethernet2
+   switchport access vlan 10
+!
+interface Loopback0
+   ip address 10.1.254.21/32
+!
+interface Management0
+   vrf MGMT
+   ip address 100.64.0.6/10
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 1010
+!
+ip routing ipv6 interfaces 
+no ip routing vrf MGMT
+!
+ip prefix-list PREFIX_LOOPBACK seq 5 permit 10.1.254.0/24 ge 32
+!
+ipv6 unicast-routing
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map ACCEPT_PREFIX_LOOPBACK permit 10
+   match ip address prefix-list PREFIX_LOOPBACK
+!
+router bgp 65201
+   router-id 10.1.254.21
+   no bgp default ipv4-unicast
+   bgp default ipv4-unicast transport ipv6
+   neighbor EVPN peer group
+   neighbor EVPN remote-as 65100
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN send-community extended
+   neighbor SPINE peer group
+   neighbor SPINE remote-as 65100
+   neighbor SPINE bfd
+   neighbor 10.1.254.11 peer group EVPN
+   neighbor interface Et1 peer-group SPINE
+   !
+   vlan 10
+      rd 10.1.254.21:1010
+      route-target both 10:1010
+      redistribute learned
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      neighbor SPINE activate
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK in
+      neighbor SPINE route-map ACCEPT_PREFIX_LOOPBACK out
+      neighbor SPINE next-hop address-family ipv6 originate
+      network 10.1.254.21/32
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+RT-L-01#show bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Neighbor                               AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc   NLRI Adv
+----------------------------- ----------- ------------- ----------------------- -------------- ---------- ---------- ----------
+10.1.254.11                         65100 Idle          L2VPN EVPN              Configured              0          0          0
+fe80::a8c1:abff:fe05:e3be%Et1       65100 Established   IPv4 Unicast            Negotiated              1          1          1
+RT-L-01#show bgp evpn summary
+BGP summary information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Neighbor Status Codes: m - Under maintenance
+  Neighbor    V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+  10.1.254.11 4 65100              0         0    0    0 14:31:26 Idle(NoIf)
+RT-L-01#show interfaces vxlan 1
+Vxlan1 is up, line protocol is up (connected)
+  Hardware is Vxlan
+  Source interface is Loopback0 and is active with 10.1.254.21
+  Listening on UDP port 4789
+  Replication/Flood Mode is headend with Flood List Source: EVPN
+  Remote MAC learning via EVPN
+  VNI mapping to VLANs
+  Static VLAN to VNI mapping is 
+    [10, 1010]       
+  Note: All Dynamic VLANs used by VCS are internal VLANs.
+        Use 'show vxlan vni' for details.
+  Static VRF to VNI mapping is not configured
+  Shared Router MAC is 0000.0000.0000
+RT-L-01#show vxlan vni
+VNI to VLAN Mapping for Vxlan1
+VNI        VLAN       Source       Interface       802.1Q Tag
+---------- ---------- ------------ --------------- ----------
+1010       10         static       Ethernet2       untagged  
+                                   Vxlan1          10        
+
+VNI to dynamic VLAN Mapping for Vxlan1
+VNI       VLAN       VRF       Source       
+--------- ---------- --------- ------------ 
+
+RT-L-01#show vxlan vtep
+Remote VTEPS for Vxlan1:
+
+VTEP       Tunnel Type(s)
+---------- --------------
+
+Total number of remote VTEPS:  0
+RT-L-01#show ip route
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, O IA - OSPF inter area, O E1 - OSPF external type 1,
+       O E2 - OSPF external type 2, O N1 - OSPF NSSA external type 1,
+       O N2 - OSPF NSSA external type2, O3 - OSPFv3,
+       O3 IA - OSPFv3 inter area, O3 E1 - OSPFv3 external type 1,
+       O3 E2 - OSPFv3 external type 2,
+       O3 N1 - OSPFv3 NSSA external type 1,
+       O3 N2 - OSPFv3 NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort is not set
+
+ C        10.1.254.21/32 [0/0]
+           via Loopback0, directly connected
+ B E      10.1.254.22/32 [200/0]
+           via fe80::a8c1:abff:fe05:e3be, Ethernet1
+
+RT-L-01#show ipv6 bgp summary
+BGP summary information for VRF default
+Router identifier 10.1.254.21, local AS number 65201
+Neighbor Status Codes: m - Under maintenance
+  Neighbor V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+RT-L-01#exit
+Enter the number of the node you want to access
+Nodes:
+     1: RT-L-01
+     2: RT-L-02
+     3: RT-S-01
+     4: SV-01
+     5: SV-02
+     0: (exit)
+Your select: exit
+2
+Connection to 203.0.113.1 closed.
+send: spawn id exp3 not open
+    while executing
+"send "enable\r""
+    (file "gather-configs.exp" line 48)

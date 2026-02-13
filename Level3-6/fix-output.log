@@ -1,0 +1,46 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_hir-004-q956q@203.0.113.1
+Session ID: 659b7994ccab04ac3f830311f1f06520174852c2cf2b1e25426ec63bc42d63d7
+Trace ID: 7a7d0b0e1cdd55de5a5c6bbfd72914c1
+nc_hir-004-q956q@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 2
+# timeout 3 openssl s_client -connect 203.0.113.53:853 </dev/null 2>&1 | head -20
+Terminated
+# ls -la /etc/unbound/certs/
+total 16
+drwxr-xr-x 1 root root 4096 Feb 11 01:22 .
+drwxr-xr-x 1 root root 4096 Jan 14 20:37 ..
+-rwxr-xr-x 1 root root 1212 Feb 11 01:22 ca.pem
+# cat /etc/unbound/certs/ca.pem | head -5
+-----BEGIN CERTIFICATE-----
+MIIDUzCCAjugAwIBAgIURsnZWLixBCpUfOQZ66wKkrRd+bcwDQYJKoZIhvcNAQEL
+BQAwOTEUMBIGA1UEAwwLRG9UIFRlc3QgQ0ExFDASBgNVBAoMC05ldENvbiBUZXN0
+MQswCQYDVQQGEwJKUDAeFw0yNjAxMTEwOTQzMDBaFw0yNzAxMTEwOTQzMDBaMDkx
+FDASBgNVBAMMC0RvVCBUZXN0IENBMRQwEgYDVQQKDAtOZXRDb24gVGVzdDELMAkG
+# nc -z -w3 203.0.113.53 853 2>&1; echo "EXIT_CODE=$?"
+/bin/sh: 4: nc: not found
+EXIT_CODE=127
+# nc -z -w3 203.0.113.53 53 2>&1; echo "EXIT_CODE=$?"
+/bin/sh: 5: nc: not found
+EXIT_CODE=127
+# dig @203.0.113.53 example.com +tcp +short 2>&1
+exit
+;; Connection to 203.0.113.53#53(203.0.113.53) for example.com failed: timed out.
+;; no servers could be reached
+;; Connection to 203.0.113.53#53(203.0.113.53) for example.com failed: timed out.
+;; no servers could be reached
+;; Connection to 203.0.113.53#53(203.0.113.53) for example.com failed: timed out.
+;; no servers could be reached
+# Enter the number of the node you want to access
+Nodes:
+     1: client
+     2: dns01
+     3: rt01
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

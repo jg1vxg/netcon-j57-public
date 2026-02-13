@@ -1,0 +1,116 @@
+#!/usr/bin/expect -f
+set timeout 60
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-7dkh5@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "1\r"
+
+# Wait for SR Linux prompt - could be various formats
+expect {
+    -re "A:.*#" { }
+    -re "-->.*#" { }
+    "#" { }
+    timeout { puts "TIMEOUT waiting for prompt"; exit 1 }
+}
+sleep 2
+
+send "show network-instance default protocols bgp neighbor\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /network-instance default protocols bgp\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /interface ethernet-1/1\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /network-instance default\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "q\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /routing-policy\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "quit\r"
+expect "Your select:"
+sleep 1
+
+send "2\r"
+expect {
+    -re "A:.*#" { }
+    -re "-->.*#" { }
+    "#" { }
+    timeout { puts "TIMEOUT waiting for RT-02 prompt"; exit 1 }
+}
+sleep 2
+
+send "show network-instance default protocols bgp neighbor\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /network-instance default protocols bgp\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /interface ethernet-1/1\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /network-instance default\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "q\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "info from running /routing-policy\r"
+expect {
+    -re "A:.*#" { }
+    -re "--\\{.*\\}--" { send "\r"; expect -re "A:.*#" }
+    "#" { }
+}
+sleep 1
+
+send "quit\r"
+expect "Your select:"
+send "0\r"
+expect eof

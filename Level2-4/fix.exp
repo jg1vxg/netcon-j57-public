@@ -1,0 +1,79 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/fix.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sdkw9@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# Fix RT-01
+send "1\r"
+expect {
+    -re "\x1b\\\[6n" { send "\x1b\[24;80R" }
+    timeout {}
+}
+sleep 3
+send "environment cli-engine type basic\r"
+sleep 3
+
+send "enter candidate\r"
+sleep 2
+send "set /interface ethernet-1/1 subinterface 0 ipv4 admin-state enable\r"
+sleep 2
+send "commit now\r"
+sleep 5
+send "quit\r"
+expect "Your select:"
+
+# Fix RT-02
+send "2\r"
+expect {
+    -re "\x1b\\\[6n" { send "\x1b\[24;80R" }
+    timeout {}
+}
+sleep 3
+send "environment cli-engine type basic\r"
+sleep 3
+
+send "enter candidate\r"
+sleep 2
+send "set /interface ethernet-1/1 subinterface 0 ipv4 admin-state enable\r"
+sleep 2
+send "commit now\r"
+sleep 5
+send "quit\r"
+expect "Your select:"
+
+# Wait for BGP to establish
+sleep 10
+
+# Verify RT-01
+send "1\r"
+expect {
+    -re "\x1b\\\[6n" { send "\x1b\[24;80R" }
+    timeout {}
+}
+sleep 3
+send "environment cli-engine type basic\r"
+sleep 3
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+send "quit\r"
+expect "Your select:"
+
+# Verify RT-02
+send "2\r"
+expect {
+    -re "\x1b\\\[6n" { send "\x1b\[24;80R" }
+    timeout {}
+}
+sleep 3
+send "environment cli-engine type basic\r"
+sleep 3
+send "show network-instance default protocols bgp neighbor\r"
+sleep 5
+send "quit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

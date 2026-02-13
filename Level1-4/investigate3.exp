@@ -1,0 +1,108 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_enk-001-vgshd@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === RT-01 (option 3) ===
+send "3\r"
+expect ">"
+sleep 1
+
+send "set cli screen-length 0\r"
+expect ">"
+
+send "show bgp summary\r"
+expect ">"
+
+send "show configuration protocols bgp\r"
+expect ">"
+
+send "show configuration policy-options\r"
+expect ">"
+
+send "show configuration routing-options\r"
+expect ">"
+
+send "show route\r"
+expect ">"
+
+send "show route advertising-protocol bgp 192.168.1.2\r"
+expect ">"
+
+send "show route receive-protocol bgp 192.168.1.2\r"
+expect ">"
+
+send "show interfaces terse\r"
+expect ">"
+
+send "exit\r"
+expect "Your select:"
+
+# === RT-02 (option 4) ===
+send "4\r"
+expect ">"
+sleep 1
+
+send "set cli screen-length 0\r"
+expect ">"
+
+send "show bgp summary\r"
+expect ">"
+
+send "show configuration protocols bgp\r"
+expect ">"
+
+send "show configuration policy-options\r"
+expect ">"
+
+send "show configuration routing-options\r"
+expect ">"
+
+send "show route\r"
+expect ">"
+
+send "show route advertising-protocol bgp 192.168.1.1\r"
+expect ">"
+
+send "show route receive-protocol bgp 192.168.1.1\r"
+expect ">"
+
+send "show interfaces terse\r"
+expect ">"
+
+send "exit\r"
+expect "Your select:"
+
+# === PC01 (option 1) ===
+send "1\r"
+expect "\\$"
+sleep 1
+
+send "ip addr\r"
+expect "\\$"
+
+send "ip route\r"
+expect "\\$"
+
+send "exit\r"
+expect "Your select:"
+
+# === PC02 (option 2) ===
+send "2\r"
+expect "\\$"
+sleep 1
+
+send "ip addr\r"
+expect "\\$"
+
+send "ip route\r"
+expect "\\$"
+
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

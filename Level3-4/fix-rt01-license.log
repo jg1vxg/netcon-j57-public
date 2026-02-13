@@ -1,0 +1,119 @@
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_nag-010-zdlmh@203.0.113.1
+Session ID: 695001848b72cfec9ac974f28235c81e98c83118f4357d187345e9877f99fcef
+Trace ID: a403b9a20a4b2bf3c8d2410b1a79d5bb
+nc_nag-010-zdlmh@203.0.113.1's password: 
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 2
+root@RT-01> show system license 
+License usage: none
+
+Licenses installed: none
+
+root@RT-01> request system license add /config/license/license.lic 
+|E20231213001: successfully added
+add license complete (no errors)
+
+root@RT-01> show system license 
+License usage: 
+                                 Licensed     Licensed    Licensed
+                                  Feature      Feature     Feature
+  Feature name                       used    installed      needed    Expiry
+  containerized-rpd-advanced            1            1           0    2026-08-10 03:19:47 UTC
+
+Licenses installed: 
+  License identifier: E20231213001
+  License version: 4
+  Order Type: trial
+  Software Serial Number: S-CRPD-10-A1-PF-5
+  Customer ID: “Juniper”
+  Features:
+    containerized-rpd-advanced - Containerized routing protocol daemon with advanced features
+      date-based, 2026-02-11 03:19:47 UTC - 2026-08-10 03:19:47 UTC
+
+root@RT-01> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 2 Peers: 2 Down peers: 1
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       0          0          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+10.0.254.2            66666          2          0       0       0           0 Establ
+  inet.0: 0/0/0/0
+172.16.10.2           65400          0          0       0       0     1:15:14 Active
+
+root@RT-01> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 4
+root@RT-03> show system license 
+License usage: none
+
+Licenses installed: none
+
+root@RT-03> request system license add /config/license/license.lic 
+|E20231213001: successfully added
+add license complete (no errors)
+
+root@RT-03> show system license 
+License usage: 
+                                 Licensed     Licensed    Licensed
+                                  Feature      Feature     Feature
+  Feature name                       used    installed      needed    Expiry
+  containerized-rpd-advanced            1            1           0    2026-08-10 03:19:53 UTC
+
+Licenses installed: 
+  License identifier: E20231213001
+  License version: 4
+  Order Type: trial
+  Software Serial Number: S-CRPD-10-A1-PF-5
+  Customer ID: “Juniper”
+  Features:
+    containerized-rpd-advanced - Containerized routing protocol daemon with advanced features
+      date-based, 2026-02-11 03:19:53 UTC - 2026-08-10 03:19:53 UTC
+
+root@RT-03> show bgp summary 
+Threading mode: BGP I/O
+Default eBGP mode: advertise - accept, receive - accept
+Groups: 1 Peers: 1 Down peers: 1
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0               
+                       0          0          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+172.16.30.2           65400          1          0       0       0     1:15:18 OpenConfirm
+
+root@RT-03> exit 
+
+Enter the number of the node you want to access
+Nodes:
+     1: ROA-Cache-Server
+     2: RT-01
+     3: RT-02
+     4: RT-03
+     5: RT-04
+     6: SV-01
+     7: SV-02
+     8: SV-03
+     0: (exit)
+Your select: 0
+Connection to 203.0.113.1 closed.

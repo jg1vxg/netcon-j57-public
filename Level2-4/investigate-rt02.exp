@@ -1,0 +1,48 @@
+#!/usr/bin/expect -f
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level2-4/investigate-rt02.log
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_inu-002-sczs4@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+send "2\r"
+expect -re {[#>]}
+sleep 1
+
+# SR Linux: disable paging
+send "environment cli-engine type basic\r"
+expect "#"
+sleep 1
+
+# BGP full config
+send "info network-instance default protocols bgp\r"
+expect "#"
+sleep 1
+
+# BGP neighbor status
+send "show network-instance default protocols bgp neighbor\r"
+expect "#"
+sleep 1
+
+# BGP summary
+send "show network-instance default protocols bgp summary\r"
+expect "#"
+sleep 1
+
+# Interface status
+send "show interface ethernet-1/1*\r"
+expect "#"
+sleep 1
+
+# Network instance config
+send "info network-instance default\r"
+expect "#"
+sleep 1
+
+# Routing policy
+send "info routing-policy\r"
+expect "#"
+sleep 1
+
+send "quit\r"
+expect eof

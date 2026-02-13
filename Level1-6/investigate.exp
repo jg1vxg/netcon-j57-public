@@ -1,0 +1,55 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_adc-003-q4v2s@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# ---- RT2 ----
+send "2\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show mlag\r"
+expect "#"
+send "show ip virtual-router\r"
+expect "#"
+send "show vlan\r"
+expect "#"
+send "show interfaces vlan 10\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+# ---- RT3 ----
+send "3\r"
+expect ">"
+send "enable\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "show running-config\r"
+expect "#"
+send "show mlag\r"
+expect "#"
+send "show ip virtual-router\r"
+expect "#"
+send "show vlan\r"
+expect "#"
+send "show interfaces vlan 10\r"
+expect "#"
+send "exit\r"
+expect ">"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

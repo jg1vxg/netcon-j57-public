@@ -1,0 +1,73 @@
+#!/usr/bin/expect -f
+set timeout 30
+log_user 1
+
+spawn ssh -o StrictHostKeyChecking=no -p 2222 nc_tan-001-9pf6z@203.0.113.1
+expect "password:"
+send "P@ssw0rd\r"
+expect "Your select:"
+
+# === Fix RT-02: Add VRF CUST_B with RT 57:2 ===
+send "3\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+send "configure terminal\r"
+expect "(config)#"
+send "vrf CUST_B\r"
+expect "(config-vrf)#"
+send "rd 2.2.2.2:2\r"
+expect "(config-vrf)#"
+send "address-family ipv4 unicast\r"
+expect "(config-vrf-af)#"
+send "import route-target\r"
+expect "(config-vrf-af-rt)#"
+send "57:2\r"
+expect "(config-vrf-af-rt)#"
+send "exit\r"
+expect "(config-vrf-af)#"
+send "export route-target\r"
+expect "(config-vrf-af-rt)#"
+send "57:2\r"
+expect "(config-vrf-af-rt)#"
+send "exit\r"
+expect "(config-vrf-af)#"
+send "exit\r"
+expect "(config-vrf)#"
+send "exit\r"
+expect "(config)#"
+
+# Add BGP VRF CUST_B config
+send "router bgp 57\r"
+expect "(config-bgp)#"
+send "vrf CUST_B\r"
+expect "(config-bgp-vrf)#"
+send "address-family ipv4 unicast\r"
+expect "(config-bgp-vrf-af)#"
+send "redistribute connected\r"
+expect "(config-bgp-vrf-af)#"
+send "commit\r"
+expect "#"
+send "end\r"
+expect "#"
+
+# Verify
+sleep 3
+send "show bgp vpnv4 unicast\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+# === Verify on RR1 ===
+send "1\r"
+expect "#"
+send "terminal length 0\r"
+expect "#"
+sleep 5
+send "show bgp vpnv4 unicast neighbors 2.2.2.2 advertised-routes\r"
+expect "#"
+send "exit\r"
+expect "Your select:"
+
+send "0\r"
+expect eof

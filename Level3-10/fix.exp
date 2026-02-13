@@ -1,0 +1,106 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "203.0.113.1"
+set port "2222"
+set user "nc_nag-011-6r6vz"
+set pass "P@ssw0rd"
+
+log_file -noappend /home/hoge/netcon-j57-9rn5/Level3-10/fix.log
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p $port $user@$host
+expect "password:"
+send "$pass\r"
+expect "Your select:"
+sleep 1
+
+# ============ Fix RT-01: Change IS-IS area from 0000 to 0001 ============
+send "1\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+send "configure terminal\r"
+expect "#"
+sleep 1
+
+# Change IS-IS NET address area from 0000 to 0001
+send "router isis 1\r"
+expect "#"
+sleep 1
+
+send "no net 49.0000.0000.0000.0001.00\r"
+expect "#"
+sleep 1
+
+send "net 49.0001.0000.0000.0001.00\r"
+expect "#"
+sleep 1
+
+send "commit\r"
+expect "#"
+sleep 3
+
+send "end\r"
+expect "#"
+sleep 1
+
+# Wait for IS-IS to converge and BGP to come up
+send "show isis neighbors\r"
+expect "#"
+sleep 3
+
+send "show isis neighbors\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# Wait a bit for BGP to establish
+send "1\r"
+expect "#"
+sleep 1
+
+send "terminal length 0\r"
+expect "#"
+sleep 1
+
+# Check BGP status
+send "show bgp vpnv4 unicast summary\r"
+expect "#"
+sleep 1
+
+# Check VRF routes
+send "show route vrf NETCON\r"
+expect "#"
+sleep 1
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+# ============ Test from SV-01 ============
+send "4\r"
+expect {
+    "#" {}
+    "$" {}
+}
+sleep 1
+
+send "ping -c 5 200.200.200.1\r"
+expect {
+    -re {[#$]} {}
+    timeout {}
+}
+sleep 6
+
+send "exit\r"
+expect "Your select:"
+sleep 1
+
+send "0\r"
+expect eof
