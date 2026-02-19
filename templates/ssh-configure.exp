@@ -1,0 +1,104 @@
+#!/usr/bin/expect -f
+#
+# SSH接続して設定を投入するテンプレート
+#
+# 使い方:
+#   expect ssh-configure.exp <host> <port> <user> <password> <node_number> <config_file> <platform>
+#
+# platform: "frr" (FRRouting) or "eos" (Arista EOS)
+# config_file: 1行1コマンドの設定ファイル
+#
+# 例 (FRR):
+#   cat > /tmp/config.txt << 'EOF'
+#   configure terminal
+#   router bgp 65100
+#   neighbor 2.2.2.2 remote-as 65100
+#   end
+#   write memory
+#   EOF
+#   expect ssh-configure.exp 1.2.3.4 2222 user pass 1 /tmp/config.txt frr
+#
+# 例 (EOS):
+#   cat > /tmp/config.txt << 'EOF'
+#   configure terminal
+#   ip route 1.1.1.1/32 Null0
+#   end
+#   write memory
+#   EOF
+#   expect ssh-configure.exp 1.2.3.4 2222 user pass 1 /tmp/config.txt eos
+
+set timeout 30
+
+set host [lindex $argv 0]
+set port [lindex $argv 1]
+set user [lindex $argv 2]
+set pass [lindex $argv 3]
+set node [lindex $argv 4]
+set config_file [lindex $argv 5]
+set platform [lindex $argv 6]
+
+# 設定ファイル読み込み
+set fp [open $config_file r]
+set commands [split [read $fp] "\n"]
+close $fp
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect {
+    "password:" { send "$pass\r" }
+    "Password:" { send "$pass\r" }
+}
+
+expect "Your select:"
+send "$node\r"
+
+# プラットフォームに応じたプロンプト待ち
+if {$platform eq "frr"} {
+    expect {
+        "#" { }
+        "$" { }
+    }
+    # bash → vtysh
+    send "vtysh\r"
+    expect "#"
+} elseif {$platform eq "eos"} {
+    expect {
+        ">" {
+            send "enable\r"
+            expect "#"
+        }
+        "#" { }
+    }
+}
+
+# 設定コマンド投入
+foreach cmd $commands {
+    set cmd [string trim $cmd]
+    if {$cmd eq ""} continue
+    send "$cmd\r"
+    sleep 1
+    expect {
+        "#" { }
+        ">" { }
+        timeout { }
+    }
+}
+
+# vtysh/EOS終了
+send "exit\r"
+expect {
+    "#" {
+        # bash prompt (FRR)
+        send "exit\r"
+    }
+    "Your select:" {
+        send "0\r"
+    }
+}
+
+expect {
+    "Your select:" {
+        send "0\r"
+    }
+    eof { }
+}
+expect eof

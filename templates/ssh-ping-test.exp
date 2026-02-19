@@ -1,0 +1,62 @@
+#!/usr/bin/expect -f
+#
+# SSH接続してping疎通確認するテンプレート
+#
+# 使い方:
+#   expect ssh-ping-test.exp <host> <port> <user> <password> <node_number> <target_ip> [count]
+#
+# 例:
+#   expect ssh-ping-test.exp 1.2.3.4 2222 user pass 5 192.168.20.200 5
+
+set timeout 60
+
+set host [lindex $argv 0]
+set port [lindex $argv 1]
+set user [lindex $argv 2]
+set pass [lindex $argv 3]
+set node [lindex $argv 4]
+set target [lindex $argv 5]
+set count [lindex $argv 6]
+if {$count eq ""} { set count 3 }
+
+spawn ssh -o StrictHostKeyChecking=no -p $port $user@$host
+expect {
+    "password:" { send "$pass\r" }
+    "Password:" { send "$pass\r" }
+}
+
+expect "Your select:"
+send "$node\r"
+
+expect {
+    "#" { }
+    "$" { }
+    ">" { }
+    "~" { }
+}
+
+send "ping -c $count $target\r"
+expect {
+    "statistics" { }
+    timeout { puts "\nPING TIMEOUT" }
+}
+sleep 1
+
+# tracerouteも実行
+send "traceroute $target\r"
+expect {
+    "#" { }
+    "$" { }
+    ">" { }
+    timeout { }
+}
+sleep 10
+
+send "exit\r"
+expect {
+    "Your select:" {
+        send "0\r"
+    }
+    timeout { }
+}
+expect eof
